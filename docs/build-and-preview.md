@@ -68,6 +68,10 @@ formats are ZIP, TAR, and compressed TAR (`.tar.gz` or `.tgz`). If the generator
 checks out the repository on a PR, use `${{ github.event.pull_request.head.sha || github.sha }}`
 as its checkout ref so its data comes from the same commit as the site.
 
+Set `archive_preview: true` for large sites with many generated files. The
+workflow uploads one archive, and the preview command extracts it before
+starting Docker.
+
 ## Preview a pull request
 
 Open the CI run summary and copy the PowerShell or Bash/Zsh command. GitHub CLI

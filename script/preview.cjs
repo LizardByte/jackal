@@ -18,6 +18,13 @@ function formatPreview({ owner, repo }, runId, sha, attempt) {
   const download = `gh run download ${runId} --repo ${owner}/${repo} --name ${artifact}`;
   const serve = 'docker run --rm -p 127.0.0.1:8080:80 ' +
     '--mount "type=bind,source=$preview,target=/usr/share/nginx/html,readonly" nginx:alpine';
+  const unpackPowerShell = '$archive = Join-Path $preview ".jackal-preview.tar"; ' +
+    'if (Test-Path -LiteralPath $archive) { ' +
+    'New-Item -ItemType Directory -Path "$preview/site" | Out-Null; ' +
+    'tar -xf "$archive" -C "$preview/site"; $preview = Join-Path $preview "site" }; ';
+  const unpackShell = 'if [ -f "$preview/.jackal-preview.tar" ]; then ' +
+    'mkdir "$preview/site" && tar -xf "$preview/.jackal-preview.tar" -C "$preview/site" && ' +
+    'preview="$preview/site"; fi';
 
   return [
     MARKER,
@@ -31,13 +38,14 @@ function formatPreview({ owner, repo }, runId, sha, attempt) {
     '',
     '```powershell',
     '$preview = Join-Path ([IO.Path]::GetTempPath()) ("jackal-" + [guid]::NewGuid()); ' +
-      `${download} --dir "$preview"; if ($LASTEXITCODE -eq 0) { ${serve} }`,
+      `${download} --dir "$preview"; if ($LASTEXITCODE -eq 0) { ${unpackPowerShell}` +
+      `if ($LASTEXITCODE -eq 0) { ${serve} } }`,
     '```',
     '',
     '**Bash or Zsh**',
     '',
     '```sh',
-    `preview="$(mktemp -d)" && ${download} --dir "$preview" && ${serve}`,
+    `preview="$(mktemp -d)" && ${download} --dir "$preview" && ${unpackShell} && ${serve}`,
     '```',
     '',
     'Open [localhost:8080](http://127.0.0.1:8080). Stop the server with Ctrl+C.',

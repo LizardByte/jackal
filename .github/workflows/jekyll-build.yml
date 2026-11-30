@@ -29,6 +29,10 @@ on:
         description: Optional ZIP, TAR, or TAR.GZ filename inside site_artifact
         type: string
         default: ''
+      archive_preview:
+        description: Upload the rendered preview as a single tar file for large sites
+        type: boolean
+        default: false
       upload_pages:
         description: Package the rendered site for GitHub Pages on non-PR runs
         type: boolean
@@ -112,12 +116,18 @@ jobs:
             echo "pages=github-pages-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Archive the rendered preview
+        if: steps.names.outputs.preview != '' && inputs.archive_preview
+        run: |
+          mkdir -p "$RUNNER_TEMP/jackal-archive"
+          tar -cf "$RUNNER_TEMP/jackal-archive/.jackal-preview.tar" -C "$RUNNER_TEMP/jackal-preview" .
+
       - name: Upload the rendered preview
         if: steps.names.outputs.preview != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: ${{ steps.names.outputs.preview }}
-          path: ${{ runner.temp }}/jackal-preview/
+          path: ${{ runner.temp }}/${{ inputs.archive_preview && 'jackal-archive' || 'jackal-preview' }}/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14

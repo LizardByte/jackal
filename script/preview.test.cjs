@@ -48,6 +48,8 @@ test('the local commands download one specific run attempt and mount it read-onl
   assert.equal(body.split(command).length - 1, 2);
   assert.match(body, /\b127\.0\.0\.1:8080:80\b/);
   assert.match(body, /target=\/usr\/share\/nginx\/html,readonly/);
+  assert.ok(body.includes('tar -xf "$archive" -C "$preview/site"'));
+  assert.ok(body.includes('tar -xf "$preview/.jackal-preview.tar" -C "$preview/site"'));
   assert.throws(() => formatPreview(repository, '45; echo wrong', commit, 2), /Invalid repository or run ID/);
 });
 
