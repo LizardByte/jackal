@@ -134,7 +134,7 @@ require_fragment(sitemap, "<loc>#{origin}#{baseurl}/#{showcase_path}</loc>")
 abort "Sitemap includes the 404 page" if sitemap.include?("/404.html")
 
 guide = read_page(site_dir, "getting-started/index.html")
-require_fragment(guide, "language-ruby")
+require_fragment(guide, "language-yaml")
 require_fragment(guide, "bundle exec jekyll serve")
 
 sunshine = read_page(site_dir, "sunshine/index.html")
