@@ -27,8 +27,7 @@ original publication dates, and canonical URLs as both links and GUIDs.
 Use `jackal.feed_description` and `jackal.feed_excerpt_length` to customize
 the feed description and the number of words in each entry's summary.
 
-The `blog` layout lists all posts by default. For pagination, add
-`gem "jekyll-paginate", "~> 1.1"` to your Gemfile, enable `jekyll-paginate` in
+The `blog` layout lists all posts by default. To paginate, list `jekyll-paginate` under
 `plugins`, place the blog layout in `blog/index.html`, and set `paginate: 10`
 and `paginate_path: /blog/page:num/` in `_config.yml`.
 

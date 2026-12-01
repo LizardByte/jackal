@@ -76,12 +76,15 @@ jobs:
     permissions:
       contents: read
     env:
-      JEKYLL_VERSION: '~> 3.10.0'
+      BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile.compatibility
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Prepare the compatibility Gemfile
+        run: sed 's/^gem "jekyll",.*/gem "jekyll", "~> 3.10.0"/' Gemfile > "$BUNDLE_GEMFILE"
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0  # v1.342.0

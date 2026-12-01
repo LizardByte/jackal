@@ -37,8 +37,12 @@ post metadata, opt-in integrations, and hooks for existing project pages.
 
 ## Use Jackal
 
-For a Jekyll build in GitHub Actions or on your machine, add Jackal to the site's
-`Gemfile`. Use a tag or commit that contains the theme:
+Set `theme: jekyll-theme-jackal` in the site's Jekyll configuration and use the
+[Jackal build workflow](docs/build-and-preview.md). The workflow installs the
+bundle from the Jackal revision you pin.
+
+For a custom Jekyll build that manages its own bundle, add the theme to that
+bundle's `Gemfile`.
 
 ```ruby
 gem "jekyll-theme-jackal", git: "https://github.com/LizardByte/jackal.git", ref: "YOUR_THEME_REF"

@@ -1,9 +1,10 @@
 # Build and preview a Jackal site
 
 Call Jackal's [Jekyll build workflow](../.github/workflows/jekyll-build.yml) from the site repository.
-Pin `REF` to a Jackal release or commit. The workflow uses Ruby 4.0 by default and builds
-with the site's own Gemfile and lockfile, so each site can select the latest Jekyll and plugins
-it supports. Set `ruby_version` if a site needs a different Ruby version.
+Pin `REF` to a Jackal release or commit. The workflow uses Ruby 4.0 by default and installs
+the Jekyll dependencies locked in that Jackal revision. The site repository supplies its
+content and Jekyll configuration. Set `ruby_version` to choose a Ruby version compatible
+with the locked gems.
 
 ## Build and publish
 
@@ -54,9 +55,19 @@ The workflow produces a Pages artifact only for pushes, scheduled runs, or manua
 runs on the default branch, with `upload_pages: true`. Add a `schedule` trigger if the
 site has a scheduled data update.
 
-Set `source_dir` for a site located below the checkout root. Use `bundle_dir` if its
-Gemfile is in a different directory. Optional `config_files` paths are relative to
-the bundle directory and apply from left to right.
+Set `source_dir` for a site located below the checkout root. Optional `config_files`
+paths are relative to the caller's checkout and apply from left to right. By default,
+Jekyll reads `_config.yml` from the source directory.
+
+To build locally, check out the same Jackal revision and run these commands from
+the Jackal checkout.
+
+```sh
+bundle install
+bundle exec jekyll serve --source /path/to/site
+```
+
+Use an absolute path with `--config` if the site uses a config outside its source directory.
 
 ### Generated sites and catalogs
 

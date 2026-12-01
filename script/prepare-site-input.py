@@ -15,6 +15,17 @@ def directory_inside(root, value):
     return path
 
 
+def configuration_paths(checkout, config_files):
+    """Resolve the caller's Jekyll configuration files in their declared order."""
+    paths = []
+    for name in filter(None, map(str.strip, config_files.split(","))):
+        path = (checkout / name).resolve()
+        if not path.is_relative_to(checkout) or not path.is_file() or "\n" in str(path) or "\r" in str(path):
+            raise SystemExit(f"Not a config file inside the checkout: {name!r}")
+        paths.append(str(path))
+    return ",".join(paths)
+
+
 def overlay_generated(source, generated):
     """Copy generated regular files into the site's source tree."""
     entries = list(generated.rglob("*"))
@@ -33,7 +44,6 @@ def main():
     """Validate paths and optionally unpack and overlay a same-run artifact."""
     checkout = (Path(os.environ["GITHUB_WORKSPACE"]) / "project").resolve()
     source = directory_inside(checkout, os.environ["SITE_SOURCE"])
-    bundle = directory_inside(checkout, os.environ["BUNDLE_DIR"])
     archive_name = os.environ["EXTRACT_ARCHIVE"]
     temp = Path(os.environ["RUNNER_TEMP"])
 
@@ -56,10 +66,9 @@ def main():
     elif archive_name:
         raise SystemExit("extract_archive requires site_artifact")
 
-    if not (bundle / "Gemfile").is_file():
-        raise SystemExit(f"No Gemfile found in {bundle.relative_to(checkout)}")
+    config_files = configuration_paths(checkout, os.environ["CONFIG_FILES"])
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-        output.write(f"source_dir={source}\nbundle_dir={bundle}\n")
+        output.write(f"source_dir={source}\nconfig_files={config_files}\n")
 
 
 if __name__ == "__main__":

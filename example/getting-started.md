@@ -7,17 +7,6 @@ permalink: /getting-started/
 
 ## Add the theme
 
-Add Jackal to your site's `Gemfile`. Replace `YOUR_THEME_REF` with a tag or commit that contains the theme.
-
-```ruby
-source "https://rubygems.org"
-
-gem "jekyll", "~> 4.4"
-gem "jekyll-theme-jackal",
-    git: "https://github.com/LizardByte/jackal.git",
-    ref: "YOUR_THEME_REF"
-```
-
 Select the theme in your `_config.yml` and give the site a title.
 
 ```yaml
@@ -40,8 +29,9 @@ hero:
 ---
 ```
 
-Run `bundle install`, then `bundle exec jekyll serve`. Open the address printed
-by Jekyll to see your site.
+Use the [Jackal build workflow](https://github.com/LizardByte/jackal/blob/master/docs/build-and-preview.md)
+to build your site in CI. For a local build, run `bundle install` in a Jackal
+checkout and serve the site with `bundle exec jekyll serve --source /path/to/site`.
 
 ## Make it your own
 
