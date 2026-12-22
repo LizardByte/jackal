@@ -1,5 +1,6 @@
 <!doctype html>
 {% assign jackal_product = page.product | default: site.jackal.product %}
+{% assign jackal_covers = page.cover | default: page['cover-img'] %}
 <html lang="{{ page.lang | default: site.lang | default: 'en' | escape }}"
       data-jackal-container="{{ jackal_product.container | default: 'standard' | escape }}"
       data-jackal-density="{{ jackal_product.density | default: 'comfortable' | escape }}"
@@ -16,6 +17,7 @@
     {% include jackal/landing/header.html %}
     <main id="main"{% unless page.layout == 'landing' or page.layout == 'home' %} class="jackal-main"{% endunless %}
           tabindex="-1">
+      {% if jackal_covers or page.dynamic_cover %}{% include jackal/cover.html %}{% endif %}
       {{ content }}
     </main>
     {% include jackal/landing/footer.html %}

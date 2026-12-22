@@ -71,6 +71,43 @@ The theme control uses monitor, sun, and moon icons for System, Light, and Dark.
 One button cycles through all three modes. Set `jackal.code.light` and `jackal.code.dark` independently to
 `default`, `ayu`, or `slate`. A page can override either under `code`.
 
+## Covers and screenshot galleries
+
+Set `cover` to a path or URL on a page or post to place a full-width image below
+the main navigation. The legacy `cover-img` field also works. Supply a list of
+paths or image records for a carousel with previous and next buttons, keyboard
+navigation and touch scrolling. The first image becomes the social preview
+unless you set a separate share image.
+
+```yaml
+cover:
+  - src: /assets/ridge.jpg
+    alt: Morning light over the ridge
+  - src: /assets/creek.jpg
+    alt: The creek below the bridge
+```
+
+Use `cover_alt` for a single path. The default crops the artwork to fill the
+banner. Set `cover_fit: contain` to show a whole graphic or logo. For artwork
+loaded by JavaScript, set `dynamic_cover: true` and append image elements to
+`[data-jackal-cover] [data-carousel-track]`. An empty track stays hidden,
+and controls appear only when there are multiple images.
+
+Enable `lightbox: true` in page front matter to turn a `gallery` section into
+thumbnails. To add a gallery inside an article, use the same option and include
+the gallery directly.
+
+```liquid
+{% include jackal/gallery.html items=page.screenshots label="Screenshots" %}
+```
+
+Each item has a `src` and descriptive `alt`. Add `thumbnail`, `caption` or
+`dark_src` when needed. For a gallery populated at runtime, wrap thumbnail
+links in a container with `class="jackal-gallery" data-jackal-gallery="Screenshots"`.
+Each direct child is an anchor linking to the full-size image and containing
+an image with alt text. Add `data-caption` to the anchor for an optional caption.
+The links work without JavaScript. See the [working example](../example/getting-started.md).
+
 Add a `carousel` section to a home or product layout to let readers browse
 screenshots. Use the same `src`, `alt`, `caption`, `width`, `height`, and
 optional `dark_src` fields as a gallery. Carousel controls never advance on

@@ -33,6 +33,7 @@ pages.each do |path|
     require_fragment(html, %(href="#{baseurl}/assets/example/#{product}-brand.css"))
     require_fragment(html, %(href="#{baseurl}/#{product}/"))
     require_fragment(html, 'class="footer-top"')
+    abort "Expected a shared header action in #{path}" unless html.scan('class="header-action"').size == 1
     require_fragment(html, %(href="#{umbrella_url.sub(%r{/$}, "")}/support/"))
   else
     require_fragment(html, %(href="#{baseurl}/assets/jackal/jackal.css"))
@@ -55,6 +56,12 @@ require_fragment(home, %(href="#{baseurl}/getting-started/"))
 require_fragment(home, %(href="#{baseurl}/assets/jackal/social.svg#github"))
 require_fragment(home, %(href="#{baseurl}/assets/jackal/social.svg#rss"))
 
+guide = read_page(site_dir, "getting-started/index.html")
+require_fragment(guide, 'data-jackal-gallery="Example layouts"')
+require_fragment(guide, %(href="#{baseurl}/assets/example/trail-ledger-preview.jpg"))
+require_fragment(guide, %(src="#{baseurl}/assets/jackal/lightbox.js"))
+abort "Lightbox loaded on a page without a gallery" if home.include?('lightbox.js')
+
 gallery = read_page(site_dir, "examples/index.html")
 %W[sunshine/ themerr/ koko/ examples/community/ examples/product/ #{showcase_path} catalog/].each do |path|
   require_fragment(gallery, %(href="#{baseurl}/#{path}"))
@@ -75,12 +82,21 @@ require_fragment(product, %(href="#{baseurl}/assets/example/trail-ledger.css"))
 require_fragment(product, 'class="jackal-faq"')
 require_fragment(product, %(href="#{baseurl}/#{showcase_path}"))
 
+multi_cover = read_page(site_dir, "#{post_path}index.html")
+require_fragment(multi_cover, 'data-jackal-cover')
+require_fragment(multi_cover, 'data-carousel-controls')
+require_fragment(multi_cover, %(src="#{baseurl}/assets/jackal/carousel.js"))
+require_fragment(multi_cover, %(property="og:image" content="#{origin}#{baseurl}/assets/example/maple-makers-preview.jpg"))
+require_fragment(multi_cover, 'alt="The Trail Ledger site"')
+
 showcase = read_page(site_dir, "#{showcase_path}index.html")
 %w[<blockquote> <table> <pre <sup].each { |fragment| require_fragment(showcase, fragment) }
 require_fragment(showcase, %(src="#{jackal_icon}"))
 require_fragment(showcase, %(property="og:image" content="#{origin}#{baseurl}/assets/example/jackal-theme.jpg"))
 require_fragment(showcase, 'name="twitter:card" content="summary_large_image"')
-require_fragment(showcase, 'class="jackal-post-cover"')
+require_fragment(showcase, 'data-jackal-cover')
+require_fragment(showcase, %(src="#{baseurl}/assets/example/jackal-theme.jpg"))
+abort "Single cover has navigation" if showcase.include?("data-carousel-controls")
 require_fragment(showcase, "Jackal maintainers")
 require_fragment(showcase, "Trail Ledger")
 require_fragment(showcase, " min read")
@@ -180,7 +196,7 @@ abort "Catalog JSON contains unexpected organizations" unless orgs.sort == %w[Ko
    assets/example/themerr-brand.css assets/example/koko-brand.css assets/example/maple-makers.css
    assets/example/trail-ledger.css assets/example/jackal-theme.jpg assets/jackal/search.js
    assets/example/maple-makers-preview.jpg assets/example/trail-ledger-preview.jpg assets/jackal/social.svg
-   assets/jackal/carousel.js].each do |path|
+   assets/jackal/carousel.js assets/jackal/lightbox.js assets/jackal/lightbox.css assets/jackal/cover.css].each do |path|
   abort "Missing static asset #{path}" unless File.file?(File.join(site_dir, path))
 end
 

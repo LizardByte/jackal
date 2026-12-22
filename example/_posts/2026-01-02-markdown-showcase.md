@@ -9,6 +9,7 @@ authors:
   - name: Trail Ledger
     url: /examples/product/
 cover: /assets/example/jackal-theme.jpg
+cover_fit: contain
 cover_alt: Jackal’s homepage with a row of project links.
 thumbnail: /assets/example/jackal-theme.jpg
 tags: [markdown, examples]

@@ -1,0 +1,47 @@
+.jackal-cover {
+  position: relative;
+  background: var(--jackal-muted-surface);
+}
+.jackal-cover [data-carousel-track] {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+}
+.jackal-cover [data-carousel-track]:focus-visible { outline-offset: -4px; }
+.jackal-cover [data-carousel-track] > img {
+  display: block;
+  width: 100%;
+  height: clamp(10rem, 32vw, 34rem);
+  max-height: 52vh;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+.jackal-cover--contain [data-carousel-track] > img { object-fit: contain; }
+.jackal-cover[data-enhanced] [data-carousel-track] { scrollbar-width: none; }
+.jackal-cover [data-carousel-controls] {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  position: absolute;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+  margin: 0;
+  padding: .2rem;
+  border-radius: .65rem;
+  color: white;
+  background: #101010db;
+}
+.jackal-cover [data-carousel-controls] output { color: inherit; font-size: .9rem; }
+.jackal-cover [data-carousel-controls] button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.2rem;
+  background: transparent;
+  border: 0;
+}
+.jackal-cover [data-carousel-controls] button:hover { background: #ffffff24; }

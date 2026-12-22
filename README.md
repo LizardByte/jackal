@@ -154,6 +154,9 @@ Product and home pages build their content using these section types:
 
 - `cards` for features, linked projects, or platform downloads.
 - `gallery` for screenshots, with optional alternate images for dark mode.
+  Enable `lightbox: true` on a page for thumbnails and a keyboard-accessible viewer.
+  See [covers and screenshot galleries](docs/publishing.md#covers-and-screenshot-galleries)
+  for full-width cover images, carousels and galleries loaded by JavaScript.
 - `carousel` for a browsable row of screenshots using the same image fields as `gallery`.
 - `faq` for expandable questions and answers.
 - `callout` for a highlighted action such as sponsorship or installation help.

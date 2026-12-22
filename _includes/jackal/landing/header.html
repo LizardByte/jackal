@@ -1,9 +1,5 @@
 {%- assign jackal_brand_size = jackal_product.logo_size | default: 40 -%}
 {%- assign jackal_action = jackal_product.action -%}
-{%- assign jackal_action_class = 'button button-outline header-action' -%}
-{%- if jackal_action.emphasis -%}
-  {%- assign jackal_action_class = 'button button-outline header-action header-action--emphasized' -%}
-{%- endif -%}
 {%- assign jackal_navigation = jackal_product.nav | default: site.jackal.nav -%}
 <header class="site-header">
   <div class="wrap header-inner">
@@ -32,7 +28,7 @@
     <div class="header-actions">
       {% include jackal/theme-control.html %}
       {% if jackal_action %}
-        <a class="{{ jackal_action_class }}"
+        <a class="header-action"
            href="{% include jackal/url.html url=jackal_action.url scope=jackal_action.scope %}">
           {%- if jackal_action.icon_position == 'start' -%}
             {% include jackal/landing/icon.html name=jackal_action.icon %}

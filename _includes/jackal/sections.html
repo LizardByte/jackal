@@ -22,11 +22,15 @@
           {% endfor %}
         </div>
       {% when 'gallery' %}
-        <div class="jackal-grid">
-          {% for jackal_gallery_image in jackal_section.items %}
-            {% include jackal/media.html image=jackal_gallery_image %}
-          {% endfor %}
-        </div>
+        {% if page.lightbox %}
+          {% include jackal/gallery.html items=jackal_section.items label=jackal_section.title %}
+        {% else %}
+          <div class="jackal-grid">
+            {% for jackal_gallery_image in jackal_section.items %}
+              {% include jackal/media.html image=jackal_gallery_image %}
+            {% endfor %}
+          </div>
+        {% endif %}
       {% when 'carousel' %}
         {% include jackal/carousel.html items=jackal_section.items label=jackal_section.title %}
       {% when 'faq' %}

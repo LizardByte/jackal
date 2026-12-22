@@ -6,7 +6,7 @@
     if (!controls) return;
 
     const track = carousel.querySelector('[data-carousel-track]');
-    const slides = Array.from(track.children);
+    const slides = track.children;
     const previous = controls.querySelector('[data-carousel-prev]');
     const next = controls.querySelector('[data-carousel-next]');
     const counter = controls.querySelector('[data-carousel-position]');
@@ -31,6 +31,7 @@
     }
 
     function syncPosition() {
+      if (slides.length < 2) return;
       const step = slides[1].offsetLeft - slides[0].offsetLeft;
       if (!step) return;
 
@@ -38,10 +39,21 @@
     }
 
     track.setAttribute('aria-label', carousel.dataset.carouselLabel);
-    track.tabIndex = 0;
-    carousel.dataset.enhanced = 'true';
-    controls.hidden = false;
-    showPosition(0);
+    function refresh() {
+      carousel.hidden = slides.length === 0;
+      controls.hidden = slides.length < 2;
+      track.tabIndex = controls.hidden ? -1 : 0;
+      carousel.dataset.enhanced = 'true';
+      if (slides.length) {
+        track.scrollLeft = 0;
+        showPosition(0);
+      }
+    }
+
+    refresh();
+    if (carousel.hasAttribute('data-jackal-cover')) {
+      new MutationObserver(refresh).observe(track, { childList: true });
+    }
     previous.addEventListener('click', () => reveal(active - 1));
     next.addEventListener('click', () => reveal(active + 1));
     track.addEventListener('scrollend', syncPosition);

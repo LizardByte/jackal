@@ -198,14 +198,15 @@
 .jackal-prose > h2 + p, .jackal-prose > h3 + p, .jackal-meta + .jackal-prose { margin-top: .75em; }
 .jackal-post-card h3 { margin-top: .45rem; }
 .jackal-post-card h3 a:hover { color: var(--jackal-accent); }
-.jackal-post-cover, .jackal-post-thumbnail {
+.jackal-post-thumbnail {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: .7rem;
   display: block;
   width: 100%;
   border: 1px solid var(--jackal-border);
   border-radius: .65rem;
 }
-.jackal-post-cover { margin-block: 1.5rem; }
-.jackal-post-thumbnail { aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: .7rem; }
 .jackal-authors, .jackal-tags, .jackal-badges, .jackal-share, .jackal-pagination {
   display: flex;
   flex-wrap: wrap;

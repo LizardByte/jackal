@@ -13,10 +13,6 @@ layout: jackal
   </p>
   {% include jackal/authors.html %}
   {% include jackal/github-badges.html %}
-  {% assign covers = page.cover | default: page['cover-img'] %}
-  {% for cover in covers %}
-    <img class="jackal-post-cover" src="{% include jackal/url.html url=cover %}" alt="{{ page.cover_alt | default: '' | escape }}">
-  {% endfor %}
   {% include jackal/prose.html content=content %}
   {% include jackal/post-tags.html tags=page.tags %}
   {% include jackal/affiliate.html %}

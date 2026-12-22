@@ -3,6 +3,14 @@ layout: page
 title: Getting started
 description: Build a small Jackal site with Jekyll and Bundler.
 permalink: /getting-started/
+lightbox: true
+screenshots:
+  - src: /assets/example/maple-makers-preview.jpg
+    alt: Maple Makers community homepage
+    caption: A community site with links to workshops and membership.
+  - src: /assets/example/trail-ledger-preview.jpg
+    alt: Trail Ledger product homepage
+    caption: A product site with features and frequently asked questions.
 ---
 
 ## Add the theme
@@ -38,3 +46,5 @@ checkout and serve the site with `bundle exec jekyll serve --source /path/to/sit
 Use the [examples gallery]({{ '/examples/' | relative_url }}) to choose a layout.
 The [Jackal README](https://github.com/LizardByte/jackal#configure-a-site)
 describes how to configure a logo, navigation, styles, and links to a parent site.
+
+{% include jackal/gallery.html items=page.screenshots label="Example layouts" %}

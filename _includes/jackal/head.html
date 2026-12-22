@@ -20,6 +20,7 @@
   {% assign social_media = page.share_image | default: page['share-img'] | default: page.cover
     | default: page['cover-img'] | default: site.jackal.share_image %}
   {% assign social_image = social_media | first | default: social_media %}
+  {% assign social_image = social_image.src | default: social_image %}
   <meta property="og:site_name" content="{{ jackal_title | escape }}">
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ social_title | escape }}">
@@ -48,6 +49,12 @@
   {% unless page.layout == 'landing' %}
     <link rel="stylesheet" href="{{ '/assets/jackal/jackal.css' | relative_url }}">
   {% endunless %}
+  {% if jackal_covers or page.dynamic_cover %}
+    <link rel="stylesheet" href="{{ '/assets/jackal/cover.css' | relative_url }}">
+  {% endif %}
+  {% if page.lightbox %}
+    <link rel="stylesheet" href="{{ '/assets/jackal/lightbox.css' | relative_url }}">
+  {% endif %}
   {% if page.layout == 'product' %}
     <link rel="stylesheet" href="{{ '/assets/jackal/product.css' | relative_url }}">
   {% endif %}

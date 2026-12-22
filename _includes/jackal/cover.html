@@ -1,0 +1,14 @@
+<div class="jackal-cover{% if page.cover_fit == 'contain' %} jackal-cover--contain{% endif %}"
+     data-jackal-cover data-jackal-carousel data-carousel-label="Cover images"{% unless jackal_covers %} hidden{% endunless %}>
+  <div data-carousel-track role="group">
+    {% for cover in jackal_covers %}
+      {% assign jackal_cover_count = forloop.length %}
+      {% assign source = cover.src | default: cover %}
+      <img src="{% include jackal/url.html url=source %}" alt="{{ cover.alt | default: page.cover_alt | escape }}"
+           {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+    {% endfor %}
+  </div>
+  {% if jackal_cover_count > 1 or page.dynamic_cover %}
+    {% include jackal/carousel-controls.html %}
+  {% endif %}
+</div>
