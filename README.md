@@ -111,6 +111,29 @@ jackal:
   `--jackal-on-accent`, and `--jackal-accent-soft` together so buttons and links
   remain readable in both modes.
 
+For a cards section, supply an inline `items` list or set `data: features` to
+read the same list from `_data/features.yml`.
+
+Set `hide_title: true` on a page that supplies its own heading.
+
+### Shared components and branding
+
+Use the same layouts and navigation across sites. Each site chooses its own
+logo, links, and color variables. If you omit the icon, the logo becomes
+the favicon. A project under a subpath can use its own logo and link back
+to a parent through the optional umbrella configuration.
+
+For application pages, load the optional grid, card, button, form, and
+pagination styles before your local overrides. These rules are scoped to
+page content and use the site's color variables.
+
+```yaml
+jackal:
+  styles:
+    - /assets/jackal/components.css
+    - /assets/css/site.css
+```
+
 ## Layouts
 
 - `home` displays the shared landing hero, project sections, and recent posts. The hero
@@ -167,9 +190,9 @@ can show a list of `highlights`. Build the rest of the page with the shared
 section styles shown in the examples below.
 
 - `product.container` selects `narrow`, `standard`, or `wide` page gutters.
-- `product.density: compact` uses tighter body and navigation styles.
+- `product.density: compact` uses tighter body and footer styles.
 - `product.typography: editorial` uses editorial headings and button styling.
-- `product.navigation: menu` collapses the navigation behind a menu button on mobile.
+- Navigation automatically collapses behind a menu button on smaller screens.
 - `product.wordmark`, `wordmark_suffix`, and `logo_size` customize the brand lockup.
   Set `product.icons` to a site-owned SVG sprite include or `icon_style: glyph` for text icons.
 - `product.footer` supplies `tagline`, `action`, and `links`. It accepts

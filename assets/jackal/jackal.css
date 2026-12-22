@@ -158,6 +158,7 @@
 .jackal-prose > h3 { margin-top: 1.55em; }
 .jackal-prose > :last-child { margin-bottom: 0; }
 .jackal-prose img { max-width: 100%; height: auto; }
+.jackal-prose :is(p, a) > img[width][height] { display: inline-block; vertical-align: middle; }
 .jackal-prose pre { padding: 1rem; overflow: auto; }
 
 .jackal-prose pre, .jackal-prose :not(pre) > code {

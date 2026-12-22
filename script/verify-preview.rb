@@ -26,6 +26,8 @@ pages.each do |path|
   html = read_page(site_dir, path)
   require_fragment(html, %(href="#{baseurl}/assets/jackal/landing.css"))
   require_fragment(html, %(src="#{baseurl}/assets/jackal/landing/theme.js"))
+  require_fragment(html, 'class="wrap header-inner"')
+  abort "Expected a single theme button in #{path}" unless html.scan('class="theme-toggle"').size == 1
   product = path.split("/").first
   if %w[sunshine themerr koko].include?(product)
     require_fragment(html, %(href="#{baseurl}/assets/example/#{product}-brand.css"))
@@ -100,6 +102,11 @@ abort "Pagination repeated a newer post" if older_posts.include?(%(href="#{baseu
 
 archive = read_page(site_dir, "tags/index.html")
 require_fragment(archive, 'id="markdown"')
+abort "Expected one examples tag" unless archive.scan(/<section id="examples">/i).size == 1
+examples = archive[/<section id="examples">.*?<\/section>/m].to_s
+require_fragment(examples, %(href="#{baseurl}/#{post_path}"))
+require_fragment(examples, %(href="#{baseurl}/#{showcase_path}"))
+require_fragment(read_page(site_dir, "#{post_path}index.html"), %(href="#{baseurl}/tags/#examples"))
 require_fragment(archive, %(href="#{baseurl}/#{showcase_path}"))
 not_found = read_page(site_dir, "404.html")
 require_fragment(not_found, 'name="robots" content="noindex"')
@@ -108,9 +115,7 @@ require_fragment(not_found, %(href="#{baseurl}/">Return home</a>))
 require_fragment(not_found, %(href="#{baseurl}/search/"))
 search = read_page(site_dir, "search/index.html")
 require_fragment(search, %(data-search-index="#{baseurl}/search-index.json"))
-require_fragment(search, '<legend class="jackal-visually-hidden">Color theme</legend>')
 %w[system light dark].each do |mode|
-  require_fragment(search, %(data-theme-mode="#{mode}"))
   require_fragment(search, %(data-theme-icon="#{mode}"))
 end
 require_fragment(search, '<output id="jackal-search-status" for="jackal-query">')
@@ -169,7 +174,7 @@ require_fragment(catalog, "Download catalog JSON")
 orgs = JSON.parse(File.read(File.join(site_dir, "catalog/index.json"))).map { |entry| entry.fetch("organization") }
 abort "Catalog JSON contains unexpected organizations" unless orgs.sort == %w[KokoStreamTV SunshineStream Themerr]
 
-%w[assets/jackal/jackal.css assets/jackal/landing/theme.js assets/jackal/landing.css
+%w[assets/jackal/jackal.css assets/jackal/components.css assets/jackal/landing/theme.js assets/jackal/landing.css
    assets/jackal/landing/chrome.css assets/jackal/landing/sections.css assets/jackal/fonts/manrope.woff2
    assets/example/jackal.svg assets/example/catalog.js assets/example/sunshine.js assets/example/sunshine-brand.css
    assets/example/themerr-brand.css assets/example/koko-brand.css assets/example/maple-makers.css

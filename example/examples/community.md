@@ -8,7 +8,6 @@ product:
   name: Maple Makers
   url: /examples/community/
   brand_styles: /assets/example/maple-makers.css
-  navigation: menu
   nav:
     - label: Workshops
       url: '#workshops'

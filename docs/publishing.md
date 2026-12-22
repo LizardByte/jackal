@@ -64,9 +64,11 @@ Use `share_title`, `share_description`, and `share_image` to override them, or
 `jackal.share_image` for a site-wide fallback image. A post cover also works as a
 share image.
 
+The tag archive groups names without regard to capitalization or surrounding
+whitespace. Post links use the lowercase form of the tag.
+
 The theme control uses monitor, sun, and moon icons for System, Light, and Dark.
-Set `jackal.theme_control: button` for a single icon that cycles through the
-three modes in a compact header. Set `jackal.code.light` and `jackal.code.dark` independently to
+One button cycles through all three modes. Set `jackal.code.light` and `jackal.code.dark` independently to
 `default`, `ayu`, or `slate`. A page can override either under `code`.
 
 Add a `carousel` section to a home or product layout to let readers browse

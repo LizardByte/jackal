@@ -8,7 +8,9 @@
     {% case jackal_section.type %}
       {% when 'cards' %}
         <div class="{% if include.landing %}client-grid jackal-section-cards{% else %}jackal-grid{% endif %}">
-          {% for jackal_card in jackal_section.items %}
+          {% assign cards = jackal_section.items %}
+          {% if jackal_section.data %}{% assign cards = site.data[jackal_section.data] %}{% endif %}
+          {% for jackal_card in cards %}
             <article class="{% if include.landing %}client-card{% else %}jackal-card{% endif %}">
               {% if jackal_card.logo %}
                 <img class="jackal-card-logo" src="{% include jackal/url.html url=jackal_card.logo %}" width="38" height="38" alt="">

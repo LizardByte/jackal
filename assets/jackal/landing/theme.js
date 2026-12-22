@@ -35,9 +35,6 @@
       toggle.querySelector('[data-theme-label]').textContent = label;
       toggle.title = label;
     }
-    for (const choice of document.querySelectorAll('[data-theme-mode]')) {
-      choice.setAttribute('aria-pressed', String(choice.dataset.themeMode === mode));
-    }
   }
 
   function saveMode(selection) {
@@ -56,20 +53,44 @@
     const nav = document.getElementById('navigation');
     if (!toggle || !nav) return;
 
+    const groups = nav.querySelectorAll('.navigation-group');
+    const closeGroups = except => {
+      for (const group of groups) {
+        if (group !== except) group.open = false;
+      }
+    };
+
     function setOpen(open) {
       nav.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
+      if (!open) closeGroups();
     }
 
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-    nav.addEventListener('click', event => {
-      if (event.target.closest('a')) setOpen(false);
-    });
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+    function dismiss(event) {
+      if (toggle.contains(event.target)) return;
+      if (!nav.contains(event.target) || (event.type === 'click' && event.target.closest('a'))) {
+        setOpen(false);
+      } else {
+        closeGroups(event.target.closest('.navigation-group'));
+      }
+    }
+
+    document.addEventListener('click', dismiss);
+    document.addEventListener('focusin', dismiss);
     document.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
-      setOpen(false);
-      toggle.focus();
+      if (event.key !== 'Escape') return;
+      const expanded = nav.querySelector('.navigation-group[open]');
+      if (expanded) {
+        expanded.open = false;
+        expanded.querySelector('summary').focus();
+      } else if (nav.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
     });
+    window.matchMedia('(max-width: 64rem)').addEventListener('change', () => setOpen(false));
   }
 
   applyTheme();
@@ -78,13 +99,6 @@
     if (toggle) {
       toggle.addEventListener('click', () => saveMode(nextMode()));
       toggle.hidden = false;
-    }
-    const picker = document.querySelector('.theme-picker');
-    if (picker) {
-      for (const choice of picker.querySelectorAll('[data-theme-mode]')) {
-        choice.addEventListener('click', () => saveMode(choice.dataset.themeMode));
-      }
-      picker.hidden = false;
     }
     applyTheme();
     updateControls();

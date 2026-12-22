@@ -29,8 +29,6 @@ jackal:
       url: /feed.xml
   product:
     logo: /assets/example/jackal.svg
-    icon: /assets/example/jackal.svg
-    navigation: menu
   nav:
     - label: Getting started
       url: /getting-started/

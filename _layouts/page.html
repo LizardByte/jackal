@@ -2,7 +2,7 @@
 layout: jackal
 ---
 <article class="jackal-wrap jackal-reading{% if page.full_width or page['full-width'] %} jackal-full-width{% endif %}">
-  {% include jackal/page-header.html %}
+  {% unless page.hide_title %}{% include jackal/page-header.html %}{% endunless %}
   {% include jackal/prose.html content=content %}
   {% include jackal/affiliate.html %}
   {% include jackal/comments.html %}

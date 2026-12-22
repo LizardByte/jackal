@@ -7,7 +7,6 @@ product:
   name: Trail Ledger
   url: /examples/product/
   brand_styles: /assets/example/trail-ledger.css
-  navigation: menu
   nav:
     - label: Features
       url: '#features'

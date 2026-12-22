@@ -38,7 +38,7 @@
     <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}"
           href="{{ site.jackal.feed | relative_url | escape }}">
   {% endif %}
-  {% assign jackal_icon = jackal_product.icon | default: site.jackal.icon %}
+  {% assign jackal_icon = jackal_product.icon | default: site.jackal.icon | default: jackal_product.logo | default: site.jackal.logo %}
   {% if jackal_icon %}
     <link rel="icon" href="{% include jackal/url.html url=jackal_icon %}">
   {% endif %}

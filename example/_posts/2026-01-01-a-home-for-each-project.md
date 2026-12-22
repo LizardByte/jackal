@@ -3,6 +3,7 @@ layout: post
 title: A home for each project
 description: Give several sites a shared design and their own identities.
 author: Jackal
+tags: [Examples]
 ---
 
 Each project can publish its own website and choose its own colors, navigation, and content.
