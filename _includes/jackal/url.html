@@ -17,4 +17,7 @@
   {{- jackal_url | escape -}}
 {%- else -%}
   {{- jackal_url | relative_url | escape -}}
+  {%- if include.asset -%}
+    {%- unless jackal_url contains '?' or jackal_url contains '#' -%}?v={{ site.time | date: '%s' }}{%- endunless -%}
+  {%- endif -%}
 {%- endif -%}

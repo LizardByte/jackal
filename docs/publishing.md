@@ -151,6 +151,9 @@ scripts:
 
 Set `jackal.icon_include` to the name of a local include that renders
 `include.name` to enable an `icon` on the introduction, its actions and notices.
+Jackal adds a build timestamp to local stylesheet and platform icon URLs.
+Remote styles and URLs with a query string or fragment keep their original URLs.
+
 Classic scripts are deferred by default. Use `type: module` for ES modules.
 
 Use these includes in a Markdown page with `page.platforms` set to a list

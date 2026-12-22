@@ -244,7 +244,7 @@ section styles shown in the examples below.
   `style: inline` and an optional `logo_size`.
 
 Use `{% include jackal/platform-icon.html name="freebsd" %}` beside a platform
-label. The shared sprite includes `windows`, `linux`, `apple`, and `freebsd`.
+label. The shared sprite includes `windows`, `linux`, `apple`, `freebsd`, and `android`.
 Each icon inherits the surrounding text color and accepts an optional `class`.
 
 Links with `scope: umbrella` resolve against the umbrella site, including under

@@ -22,22 +22,26 @@ pages = %w[index.html sunshine/index.html themerr/index.html koko/index.html cat
            examples/community/index.html examples/product/index.html blog/page2/index.html
            search/index.html tags/index.html 404.html] + ["#{post_path}index.html", "#{showcase_path}index.html"]
 
+home = read_page(site_dir, "index.html")
+version = home[%r{/assets/jackal/landing\.css\?v=(\d+)"}, 1]
+abort "Missing version on local styles" unless version
+
 pages.each do |path|
   html = read_page(site_dir, path)
-  require_fragment(html, %(href="#{baseurl}/assets/jackal/landing.css"))
+  require_fragment(html, %(href="#{baseurl}/assets/jackal/landing.css?v=#{version}"))
   require_fragment(html, %(src="#{baseurl}/assets/jackal/landing/theme.js"))
   require_fragment(html, %(src="#{baseurl}/assets/jackal/links.js"))
   require_fragment(html, 'class="wrap header-inner"')
   abort "Expected a single theme button in #{path}" unless html.scan('class="theme-toggle"').size == 1
   product = path.split("/").first
   if %w[sunshine themerr koko].include?(product)
-    require_fragment(html, %(href="#{baseurl}/assets/example/#{product}-brand.css"))
+    require_fragment(html, %(href="#{baseurl}/assets/example/#{product}-brand.css?v=#{version}"))
     require_fragment(html, %(href="#{baseurl}/#{product}/"))
     require_fragment(html, 'class="footer-top"')
     abort "Expected a shared header action in #{path}" unless html.scan('class="header-action"').size == 1
     require_fragment(html, %(href="#{umbrella_url.sub(%r{/$}, "")}/support/"))
   else
-    require_fragment(html, %(href="#{baseurl}/assets/jackal/jackal.css"))
+    require_fragment(html, %(href="#{baseurl}/assets/jackal/jackal.css?v=#{version}"))
     abort "Unexpected umbrella branding in #{path}" if html.include?('class="umbrella"')
   end
   public_path = path.delete_suffix("index.html")
@@ -45,7 +49,6 @@ pages.each do |path|
   require_fragment(html, %(href="#{baseurl}/feed.xml"))
 end
 
-home = read_page(site_dir, "index.html")
 jackal_icon = "#{baseurl}/assets/example/jackal.svg"
 require_fragment(home, %(<link rel="icon" href="#{jackal_icon}">))
 require_fragment(home, %(src="#{jackal_icon}"))
@@ -77,12 +80,12 @@ require_fragment(gallery, %(src="#{baseurl}/assets/example/trail-ledger-preview.
 abort "Carousel script loaded outside the gallery" if home.include?("carousel.js")
 
 community = read_page(site_dir, "examples/community/index.html")
-require_fragment(community, %(href="#{baseurl}/assets/example/maple-makers.css"))
+require_fragment(community, %(href="#{baseurl}/assets/example/maple-makers.css?v=#{version}"))
 require_fragment(community, 'id="workshops"')
 require_fragment(community, 'id="membership"')
 
 product = read_page(site_dir, "examples/product/index.html")
-require_fragment(product, %(href="#{baseurl}/assets/example/trail-ledger.css"))
+require_fragment(product, %(href="#{baseurl}/assets/example/trail-ledger.css?v=#{version}"))
 require_fragment(product, 'class="jackal-faq"')
 require_fragment(product, %(href="#{baseurl}/#{showcase_path}"))
 
@@ -186,9 +189,12 @@ require_fragment(sunshine, %(href="#download"))
 platforms = read_page(site_dir, "assets/jackal/platforms.svg")
 %w[windows linux apple freebsd].each do |platform|
   require_fragment(platforms, %(<symbol id="#{platform}"))
-  reference = %(href="#{baseurl}/assets/jackal/platforms.svg##{platform}")
+  reference = %(href="#{baseurl}/assets/jackal/platforms.svg?v=#{version}##{platform}")
   abort "Missing #{platform} icon on the platform strip or download card" unless sunshine.scan(reference).size >= 2
 end
+
+require_fragment(platforms, '<symbol id="android"')
+require_fragment(sunshine, %(href="#{baseurl}/assets/jackal/platforms.svg?v=#{version}#android"))
 
 themerr = read_page(site_dir, "themerr/index.html")
 require_fragment(themerr, %(data-default-theme="dark"))
@@ -206,14 +212,14 @@ require_fragment(koko, 'class="shell project-strip"')
 require_fragment(koko, 'class="media-grid"')
 require_fragment(koko, 'Movies &amp; shows')
 require_fragment(themerr, 'Connect your server')
-require_fragment(themerr, %(href="#{baseurl}/assets/jackal/palettes/coral.css"))
+require_fragment(themerr, %(href="#{baseurl}/assets/jackal/palettes/coral.css?v=#{version}"))
 require_fragment(sunshine, 'Do I need an NVIDIA graphics card?')
 require_fragment(koko, 'class="development-panel"')
 
 catalog = read_page(site_dir, "catalog/index.html")
 require_fragment(catalog, %(src="#{baseurl}/assets/example/catalog.js"))
 require_fragment(catalog, %(href="#{baseurl}/catalog/index.json"))
-require_fragment(catalog, "jackal-catalog")
+require_fragment(catalog, 'class="jackal-wrap jackal-catalog jackal-full-width"')
 require_fragment(catalog, 'class="jackal-prose"')
 require_fragment(catalog, 'data-catalog-toolbar')
 require_fragment(catalog, "Download catalog JSON")

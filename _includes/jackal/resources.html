@@ -6,7 +6,7 @@
     {% elsif resource.crossorigin %}crossorigin="{{ resource.crossorigin | escape }}"{% endif %}
   {% endcapture %}
   {% if include.kind == 'style' %}
-    <link rel="stylesheet" href="{% include jackal/url.html url=path %}"{% if integrity or resource.crossorigin %} {{ attributes | strip }}{% endif %}>
+    <link rel="stylesheet" href="{% include jackal/url.html url=path asset=true %}"{% if integrity or resource.crossorigin %} {{ attributes | strip }}{% endif %}>
   {% else %}
     <script src="{% include jackal/url.html url=path %}"{% if integrity or resource.crossorigin %} {{ attributes | strip }}{% endif %}{% if resource.type == 'module' %} type="module"{% else %} defer{% endif %}></script>
   {% endif %}

@@ -150,7 +150,7 @@
 
 .jackal-reading { max-width: 51rem; }
 .jackal-reading.jackal-full-width { max-width: var(--jackal-landing-width); }
-:is(.jackal-full-width, .jackal-catalog) > .jackal-prose { max-width: none; }
+.jackal-full-width > .jackal-prose { max-width: none; }
 .jackal-page-header { margin-block: clamp(2rem, 6vw, 4.75rem) 1.5rem; }
 .jackal-page-header h1 { font-size: clamp(2.4rem, 6vw, 4.75rem); }
 .jackal-page-header.jackal-intro {

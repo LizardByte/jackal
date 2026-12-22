@@ -45,29 +45,30 @@
   {% endif %}
   <script src="{{ '/assets/jackal/landing/theme.js' | relative_url }}"
           data-default-theme="{{ jackal_product.default_theme | default: site.jackal.product.default_theme | default: 'system' | escape }}"></script>
-  <link rel="stylesheet" href="{{ '/assets/jackal/landing.css' | relative_url }}">
+  <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/landing.css' asset=true %}">
   {% if content contains 'class="jackal-tabs"' or content contains 'class="jackal-notice ' %}
-    <link rel="stylesheet" href="{{ '/assets/jackal/reader.css' | relative_url }}">
+    <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/reader.css' asset=true %}">
   {% endif %}
   {% if page.layout != 'landing' or page.sections %}
-    <link rel="stylesheet" href="{{ '/assets/jackal/jackal.css' | relative_url }}">
+    <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/jackal.css' asset=true %}">
   {% endif %}
   {% if jackal_covers or page.dynamic_cover %}
-    <link rel="stylesheet" href="{{ '/assets/jackal/cover.css' | relative_url }}">
+    <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/cover.css' asset=true %}">
   {% endif %}
   {% if page.lightbox %}
-    <link rel="stylesheet" href="{{ '/assets/jackal/lightbox.css' | relative_url }}">
+    <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/lightbox.css' asset=true %}">
   {% endif %}
   {% if page.layout == 'product' %}
-    <link rel="stylesheet" href="{{ '/assets/jackal/product.css' | relative_url }}">
+    <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/product.css' asset=true %}">
   {% endif %}
   {% assign palette = jackal_product.palette | default: site.jackal.product.palette %}
   {% if palette %}
-    <link rel="stylesheet" href="{{ '/assets/jackal/palettes/' | append: palette | append: '.css' | relative_url | escape }}">
+    {% assign palette_path = '/assets/jackal/palettes/' | append: palette | append: '.css' %}
+    <link rel="stylesheet" href="{% include jackal/url.html url=palette_path asset=true %}">
   {% endif %}
   {% assign brand_styles = jackal_product.brand_styles | default: site.jackal.product.brand_styles %}
   {% if brand_styles %}
-    <link rel="stylesheet" href="{% include jackal/url.html url=brand_styles %}">
+    <link rel="stylesheet" href="{% include jackal/url.html url=brand_styles asset=true %}">
   {% endif %}
   {% include jackal/resources.html kind='style' resources=site.jackal.styles %}
   {% assign external_styles = page['ext-css'] %}
