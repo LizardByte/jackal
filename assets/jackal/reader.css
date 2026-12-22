@@ -1,0 +1,21 @@
+.jackal-tabs [role="tablist"] { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.jackal-tabs [role="tab"] {
+  border: 1px solid var(--jackal-border);
+  border-radius: .5rem;
+  background: var(--jackal-surface);
+  color: inherit;
+  padding: .4rem .75rem;
+  font: inherit;
+  cursor: pointer;
+}
+.jackal-tabs [aria-selected="true"] { background: var(--jackal-accent-soft); color: var(--jackal-accent); }
+
+:where(.jackal-notice) {
+  margin-block: 1.5rem;
+  border-inline-start: .25rem solid var(--jackal-accent);
+  padding: .75rem 1rem;
+  background: var(--jackal-accent-soft);
+}
+:where(.jackal-notice) .admonition-title { font-weight: 700; }
+:where(.jackal-notice) > :first-child { margin-top: 0; }
+:where(.jackal-notice) > :last-child { margin-bottom: 0; }

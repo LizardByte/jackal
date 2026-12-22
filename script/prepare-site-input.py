@@ -1,6 +1,7 @@
 """Prepare checkout and generated artifact inputs for the Jekyll build."""
 
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -19,6 +20,15 @@ def configuration_paths(checkout, config_files):
     """Resolve the caller's Jekyll configuration files in their declared order."""
     paths = []
     for name in filter(None, map(str.strip, config_files.split(","))):
+        if name.startswith("profile:"):
+            profile = name.removeprefix("profile:")
+            if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", profile):
+                raise SystemExit(f"Invalid profile name: {profile!r}")
+            path = Path(__file__).resolve().parents[1] / "profiles" / f"{profile}.yml"
+            if not path.is_file() or path.is_symlink():
+                raise SystemExit(f"Unknown Jackal profile: {profile!r}")
+            paths.append(str(path))
+            continue
         path = (checkout / name).resolve()
         if not path.is_relative_to(checkout) or not path.is_file() or "\n" in str(path) or "\r" in str(path):
             raise SystemExit(f"Not a config file inside the checkout: {name!r}")

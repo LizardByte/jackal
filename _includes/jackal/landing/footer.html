@@ -1,4 +1,4 @@
-{%- assign jackal_footer = jackal_product.footer -%}
+{%- assign jackal_footer = jackal_product.footer | default: site.jackal.product.footer -%}
 {%- assign jackal_footer_links = jackal_footer.links | default: site.jackal.footer -%}
 {%- assign jackal_parent = page.umbrella | default: site.jackal.umbrella -%}
 {%- assign jackal_footer_brand_size = jackal_footer.logo_size | default: 38 -%}

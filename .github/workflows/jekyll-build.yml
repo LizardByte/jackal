@@ -14,7 +14,7 @@ on:
         type: string
         default: '.'
       config_files:
-        description: Optional comma-separated Jekyll config files, relative to the caller's checkout
+        description: Ordered, comma-separated config files in the caller checkout or profile:name entries
         type: string
         default: ''
       site_artifact:

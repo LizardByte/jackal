@@ -2,6 +2,6 @@
 layout: jackal
 ---
 <div class="jackal-wrap jackal-catalog">
-  {% include jackal/page-header.html %}
-  {{ content }}
+  {% unless page.hide_title %}{% include jackal/page-header.html %}{% endunless %}
+  {% include jackal/prose.html content=content %}
 </div>

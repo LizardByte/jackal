@@ -6,6 +6,7 @@ description: >-
   collections using the community-powered ThemerrDB.
 permalink: /themerr/
 product:
+  palette: coral
   social: []
   name: Themerr
   brand_styles: /assets/example/themerr-brand.css
@@ -89,14 +90,7 @@ hero:
     <p class="eyebrow">From setup to soundtrack</p>
     <h2 id="workflow-title">How Themerr works</h2>
   </div>
-  <ol class="steps">
-    <li><span class="step-number" aria-hidden="true">01</span><h3>Connect your server</h3>
-      <p>Run Themerr alongside Plex or Jellyfin and choose the libraries you want to give theme music.</p></li>
-    <li><span class="step-number" aria-hidden="true">02</span><h3>Find a theme</h3>
-      <p>Themerr matches titles against the community-maintained ThemerrDB. Explore matches and preview themes in the app.</p></li>
-    <li><span class="step-number" aria-hidden="true">03</span><h3>Keep it in sync</h3>
-      <p>Respond to Plex library updates or schedule scans to add theme music to your growing collection.</p></li>
-  </ol>
+  {% include jackal/steps.html items=site.data.setup_steps %}
 </section>
 
 <section class="shell getting-started" id="get-themerr" aria-labelledby="get-title">

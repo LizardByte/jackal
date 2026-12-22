@@ -26,7 +26,7 @@
 
 .jackal-main { min-height: 56vh; padding-bottom: clamp(3rem, 9vw, 8rem); }
 
-.jackal-main a:not(.button), .jackal-prose a:not(.button) {
+.jackal-main a:not(.button, .btn, .page-link), .jackal-prose a:not(.button, .btn, .page-link) {
   color: var(--jackal-accent);
   text-decoration: underline;
   text-underline-offset: .2em;
@@ -73,7 +73,7 @@
 .jackal-hero__accent { color: var(--jackal-accent); }
 .jackal-hero__copy > :last-child, .jackal-page-header > :last-child { margin-bottom: 0; }
 .jackal-main h2 { margin: 0 0 1.4rem; font-size: clamp(1.85rem, 4.5vw, 3rem); }
-.jackal-main h3 { margin: 0; font-size: 1.35rem; }
+.jackal-main h3, .jackal-main .jackal-post-card h2 { margin: 0; font-size: 1.35rem; }
 
 .jackal-lede {
   max-width: 56ch;
@@ -150,9 +150,27 @@
 
 .jackal-reading { max-width: 51rem; }
 .jackal-reading.jackal-full-width { max-width: var(--jackal-landing-width); }
-.jackal-full-width > .jackal-prose { max-width: none; }
+:is(.jackal-full-width, .jackal-catalog) > .jackal-prose { max-width: none; }
 .jackal-page-header { margin-block: clamp(2rem, 6vw, 4.75rem) 1.5rem; }
 .jackal-page-header h1 { font-size: clamp(2.4rem, 6vw, 4.75rem); }
+.jackal-page-header.jackal-intro {
+  max-width: 54rem;
+  margin: clamp(2rem, 4vw, 4rem) auto 1.75rem;
+  text-align: center;
+}
+.jackal-intro h1 { margin: .65rem 0 1rem; font-size: clamp(2rem, 4.25vw, 3.75rem); text-wrap: balance; }
+.jackal-intro .jackal-lede { max-width: 64ch; margin-inline: auto; text-wrap: balance; }
+.jackal-intro .jackal-eyebrow {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  color: var(--jackal-accent);
+  font-weight: 750;
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.jackal-intro .jackal-actions { justify-content: center; margin-top: 1.5rem; }
 .jackal-prose { max-width: var(--jackal-prose-width); overflow-wrap: break-word; }
 .jackal-prose > h2 { margin-top: 1.6em; font-size: clamp(1.6rem, 4vw, 2.25rem); }
 .jackal-prose > h3 { margin-top: 1.55em; }
@@ -196,8 +214,8 @@
 
 .jackal-prose p + p, .jackal-prose > :is(ul, ol, pre, blockquote) { margin-block: 1em; }
 .jackal-prose > h2 + p, .jackal-prose > h3 + p, .jackal-meta + .jackal-prose { margin-top: .75em; }
-.jackal-post-card h3 { margin-top: .45rem; }
-.jackal-post-card h3 a:hover { color: var(--jackal-accent); }
+.jackal-post-card :is(h2, h3) { margin-top: .45rem; }
+.jackal-post-card :is(h2, h3) a:hover { color: var(--jackal-accent); }
 .jackal-post-thumbnail {
   aspect-ratio: 16 / 9;
   object-fit: cover;

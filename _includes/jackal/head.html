@@ -1,8 +1,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% assign jackal_title = jackal_product.name | default: site.jackal.name | default: site.title %}
-  {% assign jackal_description = page.description | default: page.hero.description | default: page.excerpt | default: site.description %}
+  {% assign jackal_title = jackal_product.name | default: site.jackal.product.name | default: site.jackal.name | default: site.title %}
+  {% assign jackal_description = page.description | default: page.intro.description | default: page.subtitle | default: page.hero.description | default: page.excerpt | default: site.description %}
   {% if page.layout == 'landing' %}
     <title>{{ page.title | default: jackal_title | escape }}</title>
   {% else %}
@@ -39,16 +39,19 @@
     <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}"
           href="{{ site.jackal.feed | relative_url | escape }}">
   {% endif %}
-  {% assign jackal_icon = jackal_product.icon | default: site.jackal.icon | default: jackal_product.logo | default: site.jackal.logo %}
+  {% assign jackal_icon = jackal_product.icon | default: site.jackal.product.icon | default: site.jackal.icon | default: jackal_product.logo | default: site.jackal.product.logo | default: site.jackal.logo %}
   {% if jackal_icon %}
     <link rel="icon" href="{% include jackal/url.html url=jackal_icon %}">
   {% endif %}
   <script src="{{ '/assets/jackal/landing/theme.js' | relative_url }}"
-          data-default-theme="{{ jackal_product.default_theme | default: 'system' | escape }}"></script>
+          data-default-theme="{{ jackal_product.default_theme | default: site.jackal.product.default_theme | default: 'system' | escape }}"></script>
   <link rel="stylesheet" href="{{ '/assets/jackal/landing.css' | relative_url }}">
-  {% unless page.layout == 'landing' %}
+  {% if content contains 'class="jackal-tabs"' or content contains 'class="jackal-notice ' %}
+    <link rel="stylesheet" href="{{ '/assets/jackal/reader.css' | relative_url }}">
+  {% endif %}
+  {% if page.layout != 'landing' or page.sections %}
     <link rel="stylesheet" href="{{ '/assets/jackal/jackal.css' | relative_url }}">
-  {% endunless %}
+  {% endif %}
   {% if jackal_covers or page.dynamic_cover %}
     <link rel="stylesheet" href="{{ '/assets/jackal/cover.css' | relative_url }}">
   {% endif %}
@@ -58,8 +61,13 @@
   {% if page.layout == 'product' %}
     <link rel="stylesheet" href="{{ '/assets/jackal/product.css' | relative_url }}">
   {% endif %}
-  {% if jackal_product.brand_styles %}
-    <link rel="stylesheet" href="{% include jackal/url.html url=jackal_product.brand_styles %}">
+  {% assign palette = jackal_product.palette | default: site.jackal.product.palette %}
+  {% if palette %}
+    <link rel="stylesheet" href="{{ '/assets/jackal/palettes/' | append: palette | append: '.css' | relative_url | escape }}">
+  {% endif %}
+  {% assign brand_styles = jackal_product.brand_styles | default: site.jackal.product.brand_styles %}
+  {% if brand_styles %}
+    <link rel="stylesheet" href="{% include jackal/url.html url=brand_styles %}">
   {% endif %}
   {% include jackal/resources.html kind='style' resources=site.jackal.styles %}
   {% assign external_styles = page['ext-css'] %}

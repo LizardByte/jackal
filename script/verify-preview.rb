@@ -136,6 +136,11 @@ require_fragment(not_found, '<h1>Page not found</h1>')
 require_fragment(not_found, %(href="#{baseurl}/">Return home</a>))
 require_fragment(not_found, %(href="#{baseurl}/search/"))
 search = read_page(site_dir, "search/index.html")
+reader = read_page(site_dir, "getting-started/index.html")
+require_fragment(reader, 'role="tablist"')
+require_fragment(reader, 'class="jackal-notice admonition tip')
+require_fragment(reader, %(src="#{baseurl}/assets/jackal/tabs.js"))
+abort "Unexpected tabs on search page" if search.include?("/assets/jackal/tabs.js")
 require_fragment(search, %(data-search-index="#{baseurl}/search-index.json"))
 %w[system light dark].each do |mode|
   require_fragment(search, %(data-theme-icon="#{mode}"))
@@ -148,6 +153,14 @@ search_paths = search_entries.map { |entry| entry.fetch("url") }
 abort "Search index contains duplicate URLs" unless search_paths.uniq == search_paths
 search_post = search_entries.find { |entry| entry.fetch("url") == "#{baseurl}/#{showcase_path}" }
 abort "Search index is missing post content" unless search_post&.fetch("text")&.include?("Morning loop")
+community_entry = search_entries.find { |entry| entry.fetch("url") == "#{baseurl}/examples/community/" }
+abort "Missing card text" unless community_entry&.fetch("text")&.include?("Woodworking")
+["/search/", "/blog/page2/"].each do |path|
+  abort "Unexpected search result #{path}" if search_paths.include?("#{baseurl}#{path}")
+end
+catalog_entry = search_entries.find { |entry| entry.fetch("url") == "#{baseurl}/catalog/" }
+abort "Missing data in search" unless catalog_entry&.fetch("text")&.include?("Sunshine")
+abort "Liquid in search" if catalog_entry.fetch("text").include?("site.data.catalog")
 abort "Search index is missing pages" unless search_paths.include?("#{baseurl}/about/")
 
 feed = read_page(site_dir, "feed.xml")
@@ -193,12 +206,18 @@ require_fragment(koko, 'class="hero-art"')
 require_fragment(koko, 'class="wrap hero hero--illustrated"')
 require_fragment(koko, 'class="shell project-strip"')
 require_fragment(koko, 'class="media-grid"')
+require_fragment(koko, 'Movies &amp; shows')
+require_fragment(themerr, 'Connect your server')
+require_fragment(themerr, %(href="#{baseurl}/assets/jackal/palettes/coral.css"))
+require_fragment(sunshine, 'Do I need an NVIDIA graphics card?')
 require_fragment(koko, 'class="development-panel"')
 
 catalog = read_page(site_dir, "catalog/index.html")
 require_fragment(catalog, %(src="#{baseurl}/assets/example/catalog.js"))
 require_fragment(catalog, %(href="#{baseurl}/catalog/index.json"))
-require_fragment(catalog, "jackal-full-width")
+require_fragment(catalog, "jackal-catalog")
+require_fragment(catalog, 'class="jackal-prose"')
+require_fragment(catalog, 'data-catalog-toolbar')
 require_fragment(catalog, "Download catalog JSON")
 
 orgs = JSON.parse(File.read(File.join(site_dir, "catalog/index.json"))).map { |entry| entry.fetch("organization") }

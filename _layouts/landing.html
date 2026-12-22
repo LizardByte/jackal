@@ -4,3 +4,4 @@ layout: jackal
 {% assign jackal_product = page.product | default: site.jackal.product %}
 {% if page.hero %}{% include jackal/landing/hero.html hero=page.hero %}{% endif %}
 {{ content }}
+{% include jackal/sections.html sections=page.sections landing=true %}

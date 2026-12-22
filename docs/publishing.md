@@ -21,6 +21,12 @@ pages and posts, including their text and tags. Set `search: false` to exclude
 a page from search, or `noindex: true` to exclude it from search and the sitemap.
 Use `sitemap: false` to exclude a page from the sitemap alone.
 
+The index skips search pages and secondary blog listings. It includes hero,
+introduction and section text. For pages that loop over a data file, set
+`search_data: products` to include the name, title, category, tagline and
+description of each entry in `_data/products.yml`. Set `search_text` to replace
+the page body in the index when a custom template needs a plain-text summary.
+
 When migrating an existing blog, keep its `url`, `baseurl`, `timezone`, post permalinks, and
 `/feed.xml` route. The feed publishes the latest 20 posts with their titles,
 original publication dates, and canonical URLs as both links and GUIDs.
@@ -122,6 +128,43 @@ optional `dark_src` fields as a gallery. A section carousel is manual by default
 Add `interval: 5` to the section to rotate every five seconds. The full-size
 screenshot viewer always stays manual. Without JavaScript, all images appear in a list.
 See the [examples gallery configuration](../example/examples/index.md).
+
+## Page introductions and reader tools
+
+The `page` and `catalog` layouts accept an optional `intro` block. The header
+falls back to the page title, description and subtitle. The catalog layout also
+supports the `before_content` and `after_content` include lists.
+
+```yaml
+intro:
+  eyebrow: Getting started
+  title: Choose your platform
+  description: Follow the instructions for your device.
+  actions:
+    - label: View releases
+      url: /releases/
+      primary: true
+scripts:
+  - src: /assets/install.js
+    type: module
+```
+
+Set `jackal.icon_include` to the name of a local include that renders
+`include.name` to enable an `icon` on the introduction, its actions and notices.
+Classic scripts are deferred by default. Use `type: module` for ES modules.
+
+Use these includes in a Markdown page with `page.platforms` set to a list
+of `name` and Markdown `content` pairs in front matter.
+
+```liquid
+{% include jackal/tabs.html tabs=page.platforms label="Platform" %}
+{% include jackal/admonition.html type="note" title="Before installing" body="Save your work." %}
+```
+
+Groups with matching tab names in the same order stay synchronized. Use the
+arrow keys, Home or End to switch tabs. Pass `index=0` to show the first
+entry when each tab contains a list of Markdown strings. The script only loads
+on pages with tabs. All panel content remains readable without JavaScript.
 
 ## Optional integrations
 

@@ -1,6 +1,6 @@
-{%- assign jackal_brand_size = jackal_product.logo_size | default: 40 -%}
-{%- assign jackal_action = jackal_product.action -%}
-{%- assign jackal_navigation = jackal_product.nav | default: site.jackal.nav -%}
+{%- assign jackal_brand_size = jackal_product.logo_size | default: site.jackal.product.logo_size | default: 40 -%}
+{%- assign jackal_action = jackal_product.action | default: site.jackal.product.action -%}
+{%- assign jackal_navigation = jackal_product.nav | default: site.jackal.product.nav | default: site.jackal.nav -%}
 <header class="site-header">
   <div class="wrap header-inner">
     {% include jackal/landing/brand.html size=jackal_brand_size %}

@@ -76,29 +76,7 @@ hero:
     <div><p class="eyebrow">A collection of your own</p><h2 id="collection-title">Watch. Listen. Read.</h2></div>
     <p>Koko is taking shape around your library, from the movies you return to to the books you have yet to open.</p>
   </div>
-  <div class="media-grid">
-    <article class="media-category">
-      <span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#film"/></svg></span>
-      <p class="category-number" aria-hidden="true">01 / WATCH</p>
-      <h3>Movies &amp; shows</h3>
-      <p>A browser experience for your video library, with artwork, metadata, and playback progress.</p>
-      <span class="category-detail">Your next movie night starts here.</span>
-    </article>
-    <article class="media-category">
-      <span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#music"/></svg></span>
-      <p class="category-number" aria-hidden="true">02 / LISTEN</p>
-      <h3>Music &amp; podcasts</h3>
-      <p>Explore albums and artists, build playlists, and follow podcasts alongside the rest of your collection.</p>
-      <span class="category-detail">Find something to put on repeat.</span>
-    </article>
-    <article class="media-category">
-      <span class="category-icon"><svg class="icon" aria-hidden="true"><use href="#book"/></svg></span>
-      <p class="category-number" aria-hidden="true">03 / READ</p>
-      <h3>Books &amp; audiobooks</h3>
-      <p>Bring ebooks, comics, PDFs, and audiobooks into your library, with reading and listening progress.</p>
-      <span class="category-detail">A little more room on your bookshelf.</span>
-    </article>
-  </div>
+  {% include jackal/media-cards.html items=site.data.media_categories %}
 </section>
 
 <section class="shell development section" id="development" aria-labelledby="development-title">

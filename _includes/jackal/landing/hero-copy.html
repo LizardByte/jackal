@@ -30,23 +30,8 @@
   {%- endif -%}
 </h1>
 {% if jackal_hero.description %}<p class="{{ jackal_description_class }}">{{ jackal_hero.description | escape }}</p>{% endif %}
-{% if jackal_hero.actions.size > 0 %}
-  <div class="{{ jackal_actions_class }}">
-    {% for jackal_link in jackal_hero.actions %}
-      <a class="{% if jackal_link.primary %}{{ jackal_primary_class }}{% else %}text-link{% endif %}"
-         href="{% include jackal/url.html url=jackal_link.url scope=jackal_link.scope %}">
-        {{- jackal_link.label | escape -}}
-        {%- if jackal_link.icon -%}
-          {% if jackal_composition == 'devices' and jackal_link.primary != true %}
-            {% include jackal/landing/icon.html name=jackal_link.icon small=true %}
-          {% else %}
-            {% include jackal/landing/icon.html name=jackal_link.icon %}
-          {% endif %}
-        {%- endif -%}
-      </a>
-    {% endfor %}
-  </div>
-{% endif %}
+{% include jackal/actions.html actions=jackal_hero.actions class=jackal_actions_class
+   primary=jackal_primary_class text=true hero=true composition=jackal_composition %}
 {% if jackal_hero.note %}
   <p class="{% if jackal_composition == 'devices' %}hero-footnote{% else %}development-note{% endif %}">
     {% if jackal_hero.note_check %}<span class="checkmark" aria-hidden="true">✓</span>{% endif %}

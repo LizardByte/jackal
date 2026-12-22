@@ -1,0 +1,20 @@
+{% capture tabs_id %}jackal-tabs-{% increment jackal_tabs_counter %}{% endcapture %}
+<div class="jackal-tabs" id="{{ tabs_id }}">
+  <div role="tablist" aria-label="{{ include.label | default: 'Options' | escape }}">
+    {% for tab in include.tabs %}
+      <button type="button" role="tab" id="{{ tabs_id }}-tab-{{ forloop.index0 }}"
+              data-tab-name="{{ tab.name | escape }}" aria-selected="{{ forloop.first }}"
+              aria-controls="{{ tabs_id }}-pane-{{ forloop.index0 }}">{{ tab.name | escape }}</button>
+    {% endfor %}
+  </div>
+  {% for tab in include.tabs %}
+    <div id="{{ tabs_id }}-pane-{{ forloop.index0 }}" role="tabpanel" tabindex="0"
+         aria-labelledby="{{ tabs_id }}-tab-{{ forloop.index0 }}">
+      {% if include.index and include.index >= 0 %}
+        {{ tab.content[include.index] | markdownify }}
+      {% else %}
+        {{ tab.content | markdownify }}
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>

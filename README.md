@@ -134,6 +134,23 @@ jackal:
     - /assets/css/site.css
 ```
 
+### Shared settings across pages and sites
+
+Put the logo, brand stylesheet, navigation, actions and footer under `jackal.product`
+in `_config.yml` so error pages inherit them. Page-level `product` fields can override
+individual settings. Use `/#download` for links back to the homepage from other pages.
+Select `palette: forest` or `palette: coral` under `jackal.product` for an optional
+color scheme. The site stylesheet loads afterward and can override either palette.
+
+The reusable workflow can load an optional YAML profile from the pinned Jackal
+checkout. For example, `config_files: profile:lizardbyte-community,_config_jackal.yml`
+loads [community links](profiles/lizardbyte-community.yml) before the local settings.
+The equivalent local build uses
+`--config ../jackal/profiles/lizardbyte-community.yml,_config_jackal.yml`.
+Jekyll merges mappings in order and replaces lists such as `jackal.footer` in full.
+For your own shared settings, supply comma-separated files from your site checkout.
+No profile is applied by default.
+
 ## Layouts
 
 - `home` displays the shared landing hero, project sections, and recent posts. The hero
@@ -150,7 +167,10 @@ jackal:
 - `jackal` provides the shared navigation, footer, typography, and theme controls
   for all layouts and custom pages.
 
-Product and home pages build their content using these section types:
+Home, product and landing pages render `sections` after the page body.
+Provide an inline `items` list or set `data: setup_steps` to read the list from
+`_data/setup_steps.yml`. A custom template receives the resolved list in
+`include.items`. The section types are as follows.
 
 - `cards` for features, linked projects, or platform downloads.
 - `gallery` for screenshots, with optional alternate images for dark mode.
@@ -158,10 +178,17 @@ Product and home pages build their content using these section types:
   See [covers and screenshot galleries](docs/publishing.md#covers-and-screenshot-galleries)
   for full-width cover images, carousels and galleries loaded by JavaScript.
 - `carousel` for a browsable row of screenshots using the same image fields as `gallery`.
-- `faq` for expandable questions and answers.
+- `steps` for a numbered sequence with a `title` and Markdown `description` per step.
+- `media` for illustrated cards with an optional `icon`, `label` and `detail`.
+- `faq` for expandable `question` and `answer` pairs. Use `variant: split` to put
+  the introduction and an optional `action` beside the questions.
 - `callout` for a highlighted action such as sponsorship or installation help.
 - `custom` for a site-owned template in `_includes`. Set `template` to its
   filename and read any section fields with `include.section`.
+
+For custom page bodies, call the same includes in place. The [Themerr
+example](example/sites/themerr.html) uses
+`{% include jackal/steps.html items=site.data.setup_steps %}` between other sections.
 
 Use [the catalog example](example/catalog/index.html) as a starting point for a
 project with its own generated data.

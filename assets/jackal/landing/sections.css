@@ -323,7 +323,7 @@
 }
 .card-link { margin-top: auto; display: flex; gap: 10px; align-items: center; font-size: 10px; font-weight: 700; }
 .more-clients { margin-top: 25px; border-block: 1px solid var(--jackal-border); }
-summary {
+:is(.more-clients, .faq-list) summary {
   list-style: none;
   cursor: pointer;
   display: flex;
@@ -331,10 +331,10 @@ summary {
   align-items: center;
   gap: 20px;
 }
-summary::-webkit-details-marker { display: none; }
+:is(.more-clients, .faq-list) summary::-webkit-details-marker { display: none; }
 .more-clients summary { padding-block: 20px; font-size: 12px; font-weight: 700; }
-summary > span { font-size: 20px; font-weight: 400; transition: transform .2s; }
-details[open] > summary > span { transform: rotate(45deg); }
+:is(.more-clients, .faq-list) summary > span[aria-hidden] { font-size: 20px; font-weight: 400; transition: transform .2s; }
+:is(.more-clients, .faq-list details)[open] > summary > span[aria-hidden] { transform: rotate(45deg); }
 .more-clients-intro { font-size: 11px; color: var(--jackal-muted); line-height: 1.9; max-width: 620px; }
 .client-catalog {
   list-style: none;

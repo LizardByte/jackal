@@ -1,0 +1,22 @@
+{% assign faq = include.section %}
+<section class="questions wrap section-space"{% if faq.id %} id="{{ faq.id | escape }}"{% endif %}>
+  <div>
+    {% if faq.eyebrow %}<p class="eyebrow">{{ faq.eyebrow | escape }}</p>{% endif %}
+    <h2>{{ faq.title | escape | newline_to_br }}</h2>
+    {% if faq.description or faq.action %}
+      <p>{{ faq.description | escape }}
+        {% if faq.action %}
+          <br><a class="text-link" href="{% include jackal/url.html url=faq.action.url scope=faq.action.scope %}">{{ faq.action.label | escape }}</a>
+        {% endif %}
+      </p>
+    {% endif %}
+  </div>
+  <div class="faq-list">
+    {% for item in include.items %}
+      <details>
+        <summary>{{ item.question | escape }}<span aria-hidden="true">+</span></summary>
+        {{ item.answer | markdownify }}
+      </details>
+    {% endfor %}
+  </div>
+</section>

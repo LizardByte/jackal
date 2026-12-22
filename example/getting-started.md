@@ -4,6 +4,11 @@ title: Getting started
 description: Build a small Jackal site with Jekyll and Bundler.
 permalink: /getting-started/
 lightbox: true
+build_modes:
+  - name: Local preview
+    content: "Run `bundle exec jekyll serve` to preview your changes."
+  - name: Static output
+    content: "Run `bundle exec jekyll build` to generate the site in `_site`."
 screenshots:
   - src: /assets/example/maple-makers-preview.jpg
     alt: Maple Makers community homepage
@@ -48,3 +53,9 @@ The [Jackal README](https://github.com/LizardByte/jackal#configure-a-site)
 describes how to configure a logo, navigation, styles, and links to a parent site.
 
 {% include jackal/gallery.html items=page.screenshots label="Example layouts" %}
+
+## Build the site
+
+{% include jackal/tabs.html tabs=page.build_modes label="Build mode" %}
+
+{% include jackal/admonition.html type="tip" body="Restart the preview server after editing `_config.yml`." %}

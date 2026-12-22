@@ -1,4 +1,13 @@
-<header class="jackal-page-header">
-  <h1>{{ page.title | default: site.title | escape }}</h1>
-  {% if page.description %}<p class="jackal-lede">{{ page.description | escape }}</p>{% endif %}
+{% assign intro = page.intro %}
+<header class="jackal-page-header{% if intro %} jackal-intro{% endif %}"{% if intro.id %} id="{{ intro.id | escape }}"{% endif %}>
+  {% if intro.eyebrow %}
+    <p class="jackal-eyebrow">
+      {% if intro.icon and site.jackal.icon_include %}{% include {{ site.jackal.icon_include }} name=intro.icon %}{% endif %}
+      {{ intro.eyebrow | escape }}
+    </p>
+  {% endif %}
+  <h1>{{ intro.title | default: page.title | default: site.title | escape }}</h1>
+  {% assign lede = intro.description | default: page.description | default: page.subtitle %}
+  {% if lede %}<p class="jackal-lede">{{ lede | escape }}</p>{% endif %}
+  {% include jackal/actions.html actions=intro.actions %}
 </header>

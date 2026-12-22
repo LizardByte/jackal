@@ -1,4 +1,5 @@
 {% assign profiles = jackal_product.social %}
+{% if profiles == nil %}{% assign profiles = site.jackal.product.social %}{% endif %}
 {% if profiles == nil %}{% assign profiles = site.jackal.social %}{% endif %}
 {% if profiles.size > 0 %}
   {% assign icons = 'bluesky,discord,facebook,github,instagram,linkedin,mastodon,patreon,reddit,rss,x,youtube' | split: ',' %}

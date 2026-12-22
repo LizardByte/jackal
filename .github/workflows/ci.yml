@@ -110,5 +110,6 @@ jobs:
 
       - name: Check the preview comment and build the gem
         run: |
-          node --test script/preview.test.cjs
+          node --test script/preview.test.cjs script/tabs.test.cjs
+          python3 script/test_prepare_site_input.py
           gem build jekyll-theme-jackal.gemspec
