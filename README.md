@@ -186,15 +186,16 @@ an optional `label` to show one image on a monitor and handheld.
 
 Jackal automatically adds an accent-colored ↗ to external HTTP and HTTPS links in
 the main navigation, header and footer actions, text links and buttons. This works
-on every layout, including links inserted or updated by JavaScript. The current
-origin and the canonical site's origin both count as local during previews.
+on every layout, including links inserted or updated by JavaScript. Arrows appear
+only when the hostname changes. Same-page jumps, sibling paths, port changes
+and HTTP-to-HTTPS links on the same host stay unmarked. During previews, both
+the preview hostname and the site's canonical hostname count as local.
 
 Use `class="jackal-action"` on a custom link to opt into the same detection.
 The built-in `button`, `btn`, `text-link` classes and `role="button"` already
 opt in. Ordinary prose links and icon-only controls are left alone.
-To show the arrow on a local action, set `icon: arrow` on a landing page action
-or add `data-jackal-arrow` to the link. Use `data-jackal-arrow="false"` to
-suppress automatic decoration. Links keep their original targets and labels.
+Use `data-jackal-arrow="false"` to suppress automatic decoration. Links keep
+their original targets and labels.
 
 ### Landing pages
 

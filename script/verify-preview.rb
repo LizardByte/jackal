@@ -185,7 +185,8 @@ require_fragment(themerr, 'class="hero hero--centered"')
 require_fragment(themerr, 'class="wrap hero-content"')
 require_fragment(themerr, 'class="start-panel"')
 require_fragment(themerr, %(href="https://themerr.lizardbyte.dev/ThemerrDB/"))
-abort "Expected explicit arrows on both Get Themerr links" unless themerr.scan(/Get Themerr\s*<span data-jackal-arrow/).size == 2
+abort "Expected two plain Get Themerr links" unless themerr.scan(/href="#get-themerr">\s*Get Themerr\s*<\/a>/).size == 2
+abort "Link arrows must depend on the destination" if [sunshine, themerr].any? { |html| html.include?("data-jackal-arrow") }
 
 koko = read_page(site_dir, "koko/index.html")
 require_fragment(koko, 'class="hero-art"')
@@ -210,7 +211,7 @@ abort "Catalog JSON contains unexpected organizations" unless orgs.sort == %w[Ko
    assets/example/trail-ledger.css assets/example/jackal-theme.jpg assets/jackal/search.js
    assets/example/maple-makers-preview.jpg assets/example/trail-ledger-preview.jpg assets/jackal/social.svg
    assets/jackal/carousel.js assets/jackal/lightbox.js assets/jackal/lightbox.css assets/jackal/cover.css
-   assets/jackal/links.js assets/jackal/link-arrow.svg].each do |path|
+   assets/jackal/links.js].each do |path|
   abort "Missing static asset #{path}" unless File.file?(File.join(site_dir, path))
 end
 

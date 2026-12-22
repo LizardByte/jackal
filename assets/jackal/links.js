@@ -1,16 +1,16 @@
 (() => {
-  const actions = 'a:is(.button, .btn, .header-action, .text-link, .jackal-action, [role="button"]), ' +
+  const actions = 'a:is(.button, .btn, .header-action, .text-link, .jackal-action, .client-card, [role="button"]), ' +
     '.navigation a, .footer-top > a:not(.brand)';
-  // A preview can serve the same site from a different origin.
+  // Both the preview and its published hostname count as local, regardless of port or scheme.
   const site = document.querySelector('link[rel="canonical"]')?.href || location.href;
-  const localOrigins = new Set([location.origin, new URL(site).origin]);
+  const localHosts = new Set([location.hostname, new URL(site).hostname]);
 
   function needsArrow(link) {
-    if (!link.matches(actions) || link.dataset.jackalArrow !== undefined) return false;
-    if (!['http:', 'https:'].includes(link.protocol) || localOrigins.has(link.origin)) return false;
+    if (!link.matches(actions) || link.dataset.jackalArrow === 'false') return false;
+    if (!['http:', 'https:'].includes(link.protocol) || localHosts.has(link.hostname)) return false;
     const label = link.textContent.trim();
     return label.length > 0 && !/[↗→]$/.test(label) &&
-      !link.querySelector('[data-jackal-arrow], use[href="#external"], use[href="#arrow"]');
+      !link.querySelector('use[href="#external"], use[href="#arrow"]');
   }
 
   function update(link) {

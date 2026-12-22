@@ -109,22 +109,19 @@
   text-align: center;
 }
 
-/* One decorative mark for automatic and explicitly marked actions. */
-:where([data-jackal-external], [data-jackal-arrow]:not([data-jackal-arrow="false"]))::after {
-  content: "";
+/* Request a text glyph instead of an emoji and keep it out of the accessible label. */
+:where([data-jackal-external]:not(.client-card), .client-card[data-jackal-external] .card-link)::after {
+  content: "↗\FE0E" / "";
   display: inline-block;
   flex: none;
-  width: .875rem;
-  height: .875rem;
+  font: 650 .85rem/1.5 Manrope, system-ui, sans-serif;
+  font-synthesis: none;
   margin-inline-start: .35em;
-  vertical-align: -.12em;
   color-scheme: var(--jackal-arrow-scheme, inherit);
-  background: var(--jackal-arrow-color, var(--jackal-accent));
-  mask: url("../link-arrow.svg") center / contain no-repeat;
+  color: var(--jackal-arrow-color, var(--jackal-accent));
 }
-:is(.button, .text-link, .header-action, .navigation a, .footer-top a):is([data-jackal-external], [data-jackal-arrow])::after,
-span[data-jackal-arrow]::after { margin-inline-start: 0; }
-span[data-jackal-arrow] { display: inline-flex; align-items: center; }
+:is(.button, .text-link, .header-action, .navigation a, .footer-top a)[data-jackal-external]::after,
+.client-card[data-jackal-external] .card-link::after { margin-inline-start: 0; }
 /* Filled buttons and the hovered header action reverse the page's colors. */
 :root[data-theme="dark"] { --jackal-inverse-scheme: light; }
 .button:is(.primary, .button-primary), .btn:is(.btn-primary, .btn-warning),

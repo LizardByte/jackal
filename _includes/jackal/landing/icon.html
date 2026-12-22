@@ -1,6 +1,6 @@
 {%- if include.name -%}
   {%- if include.name == 'external' or include.name == 'arrow' and include.directional != true -%}
-    <span data-jackal-arrow aria-hidden="true"></span>
+    {%- comment -%}Link arrows depend on the destination and are handled by links.js.{%- endcomment -%}
   {%- elsif jackal_product.icon_style == 'glyph' -%}
     <span aria-hidden="true">{% if include.name == 'arrow' %}→{% else %}↗{% endif %}</span>
   {%- else -%}
