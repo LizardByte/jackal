@@ -4,7 +4,9 @@ title: Jackal
 hero:
   title: Build a site
   accent: with Jackal.
-  description: A Jekyll theme for project sites, communities, blogs, and catalogs. Choose your layouts, add your brand, and publish.
+  description: >-
+    A Jekyll theme for project sites, communities, blogs, and catalogs. Choose your layouts, add your
+    brand, and publish.
   actions:
     - label: Explore examples
       url: /examples/
