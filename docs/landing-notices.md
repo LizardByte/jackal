@@ -12,8 +12,11 @@ The example pages identify the original source of their content and icons.
 
 ## Brand icons
 
-The brand glyphs in [the social sprite](../assets/jackal/social.svg) and
-[the platform sprite](../assets/jackal/platforms.svg) are from
+The [platform sprite](../assets/jackal/platforms.svg) uses the Windows, Linux
+and Apple drawings from [Sunshine's original homepage](https://github.com/SunshineStream/SunshineStream.github.io/blob/master/index.html)
+and a matching FreeBSD outline drawn for Jackal.
+
+The brand glyphs in [the social sprite](../assets/jackal/social.svg) are from
 [Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/tree/7.3.1),
 copyright Fonticons, Inc., and licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their paths are

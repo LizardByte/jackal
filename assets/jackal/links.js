@@ -6,7 +6,7 @@
   const localOrigins = new Set([location.origin, new URL(site).origin]);
 
   function needsArrow(link) {
-    if (!link.matches(actions) || link.hasAttribute('data-jackal-arrow')) return false;
+    if (!link.matches(actions) || link.dataset.jackalArrow !== undefined) return false;
     if (!['http:', 'https:'].includes(link.protocol) || localOrigins.has(link.origin)) return false;
     const label = link.textContent.trim();
     return label.length > 0 && !/[↗→]$/.test(label) &&
