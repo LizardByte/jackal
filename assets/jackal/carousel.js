@@ -1,6 +1,52 @@
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  function setupRotation(carousel, controls, advance) {
+    const toggle = controls.querySelector('[data-carousel-interval]');
+    if (!toggle) return;
+
+    const delay = Number(toggle.dataset.carouselInterval) * 1000;
+    const counter = controls.querySelector('[data-carousel-position]');
+    let paused = reducedMotion.matches;
+    let visible = false;
+    let hovering = false;
+    let timer;
+
+    function schedule() {
+      clearTimeout(timer);
+      if (!paused && visible && !hovering && !document.hidden && !controls.hidden) {
+        timer = setTimeout(advance, delay);
+      }
+    }
+
+    function setPaused(value) {
+      paused = value;
+      toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      toggle.querySelector('[data-pause]').hidden = paused;
+      toggle.querySelector('[data-play]').hidden = !paused;
+      counter.setAttribute('aria-live', paused ? 'polite' : 'off');
+      schedule();
+    }
+
+    setPaused(paused);
+    toggle.addEventListener('click', () => setPaused(!paused));
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) setPaused(true);
+    });
+    carousel.addEventListener('focusin', event => {
+      if (!carousel.contains(event.relatedTarget) && event.target.matches(':focus-visible')) setPaused(true);
+    });
+    const track = carousel.querySelector('[data-carousel-track]');
+    track.addEventListener('pointerenter', () => { hovering = true; schedule(); });
+    track.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+    document.addEventListener('visibilitychange', schedule);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }).observe(carousel);
+    return schedule;
+  }
+
   function setupCarousel(carousel) {
     const controls = carousel.querySelector('[data-carousel-controls]');
     if (!controls) return;
@@ -11,22 +57,22 @@
     const next = controls.querySelector('[data-carousel-next]');
     const counter = controls.querySelector('[data-carousel-position]');
     let active = 0;
+    const schedule = setupRotation(carousel, controls, () => reveal(active + 1));
 
     function showPosition(index) {
       active = index;
       counter.value = `${index + 1} / ${slides.length}`;
-      previous.setAttribute('aria-disabled', String(index === 0));
-      next.setAttribute('aria-disabled', String(index === slides.length - 1));
+      schedule?.();
     }
 
-    function reveal(index) {
-      const slide = slides[index];
-      if (!slide) return;
-
+    function reveal(position) {
+      if (slides.length < 2) return;
+      const index = (position + slides.length) % slides.length;
       showPosition(index);
       track.scrollTo({
-        left: slide.offsetLeft - slides[0].offsetLeft,
-        behavior: reducedMotion.matches ? 'instant' : 'smooth',
+        left: slides[index].offsetLeft - slides[0].offsetLeft,
+        // Jump across the seam without scrolling past every intervening slide.
+        behavior: reducedMotion.matches || index !== position ? 'instant' : 'smooth',
       });
     }
 
@@ -47,6 +93,8 @@
       if (slides.length) {
         track.scrollLeft = 0;
         showPosition(0);
+      } else {
+        schedule?.();
       }
     }
 

@@ -41,8 +41,7 @@ html:has(.jackal-lightbox[open]) { overflow: hidden; }
 }
 .jackal-lightbox-toolbar strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .jackal-lightbox-toolbar form { justify-self: end; margin: 0; }
-.jackal-lightbox-controls { display: flex; align-items: center; gap: .6rem; }
-.jackal-lightbox-controls output { min-width: 7ch; text-align: center; font-variant-numeric: tabular-nums; }
+.jackal-lightbox output { min-width: 7ch; text-align: center; font-variant-numeric: tabular-nums; }
 .jackal-lightbox button {
   width: 44px;
   height: 44px;
@@ -55,12 +54,23 @@ html:has(.jackal-lightbox[open]) { overflow: hidden; }
 .jackal-lightbox button:hover { border-color: var(--jackal-accent); }
 .jackal-lightbox figure {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-rows: minmax(0, 1fr) auto;
   margin: 0;
 }
-.jackal-lightbox img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.jackal-lightbox figure button { grid-row: 1; align-self: center; }
+.jackal-lightbox [data-previous] { grid-column: 1; margin-inline-end: .75rem; }
+.jackal-lightbox [data-next] { grid-column: 3; margin-inline-start: .75rem; }
+.jackal-lightbox img {
+  grid-area: 1 / 2;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
 .jackal-lightbox figcaption {
+  grid-area: 2 / 1 / 3 / -1;
   margin-top: .6rem;
   color: var(--jackal-muted);
   max-height: 20dvh;
@@ -71,7 +81,13 @@ html:has(.jackal-lightbox[open]) { overflow: hidden; }
 @media (max-width: 40rem) {
   .jackal-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
   .jackal-lightbox { height: min(94dvh, 110vw); }
-  .jackal-lightbox-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
-  .jackal-lightbox-toolbar strong { position: absolute; clip-path: inset(50%); width: 1px; }
-  .jackal-lightbox-controls { justify-self: start; }
+  .jackal-lightbox-toolbar { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .jackal-lightbox img { grid-column: 1 / -1; }
+  .jackal-lightbox figure button {
+    z-index: 1;
+    margin-inline: .25rem;
+    color: white;
+    background: #101010c9;
+    border-color: #ffffff70;
+  }
 }

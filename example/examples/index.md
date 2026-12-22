@@ -71,6 +71,7 @@ sections:
             url: /404.html
   - type: carousel
     id: layout-gallery
+    interval: 7
     title: Community and product layouts
     items:
       - src: /assets/example/maple-makers-preview.jpg

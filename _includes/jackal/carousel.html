@@ -9,7 +9,7 @@
       {% endfor %}
     </ul>
     {% if include.items.size > 1 %}
-      {% include jackal/carousel-controls.html %}
+      {% include jackal/carousel-controls.html interval=include.interval %}
     {% endif %}
   </div>
 {% endif %}

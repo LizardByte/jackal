@@ -9,6 +9,7 @@
     {% endfor %}
   </div>
   {% if jackal_cover_count > 1 or page.dynamic_cover %}
-    {% include jackal/carousel-controls.html %}
+    {% assign cover_interval = page.cover_interval | default: site.jackal.cover_interval | default: 5 %}
+    {% include jackal/carousel-controls.html interval=cover_interval %}
   {% endif %}
 </div>

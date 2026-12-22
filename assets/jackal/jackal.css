@@ -257,7 +257,7 @@
 }
 .jackal-carousel-controls[hidden] { display: none; }
 .jackal-carousel-controls .button { min-width: 44px; padding: .3rem .4rem; }
-.jackal-carousel-controls [aria-disabled="true"] { opacity: .5; cursor: default; }
+.jackal-carousel-controls svg { display: block; }
 .jackal-carousel-controls output { min-width: 3ch; color: var(--jackal-muted); font-variant-numeric: tabular-nums; }
 .jackal-error { min-height: 55vh; display: grid; place-items: center; padding-block: clamp(3rem, 9vw, 7rem); }
 .jackal-error-card {

@@ -88,8 +88,16 @@ cover:
 ```
 
 Use `cover_alt` for a single path. The default crops the artwork to fill the
-banner. Set `cover_fit: contain` to show a whole graphic or logo. For artwork
-loaded by JavaScript, set `dynamic_cover: true` and append image elements to
+banner. Set `cover_fit: contain` to show a whole graphic or logo.
+
+Multiple covers advance every five seconds and loop back to the first image.
+Set `cover_interval` in front matter or `jackal.cover_interval` in site settings
+to change the delay in seconds. Use `0` for manual navigation only. Readers
+can pause and resume the slideshow. Hovering over the image suspends the timer,
+as does scrolling it out of view or switching tabs. The slideshow starts
+paused for readers who prefer reduced motion and pauses on keyboard focus.
+
+For artwork loaded by JavaScript, set `dynamic_cover: true` and append image elements to
 `[data-jackal-cover] [data-carousel-track]`. An empty track stays hidden,
 and controls appear only when there are multiple images.
 
@@ -110,8 +118,9 @@ The links work without JavaScript. See the [working example](../example/getting-
 
 Add a `carousel` section to a home or product layout to let readers browse
 screenshots. Use the same `src`, `alt`, `caption`, `width`, `height`, and
-optional `dark_src` fields as a gallery. Carousel controls never advance on
-their own. Without JavaScript, all images appear in a list.
+optional `dark_src` fields as a gallery. A section carousel is manual by default.
+Add `interval: 5` to the section to rotate every five seconds. The full-size
+screenshot viewer always stays manual. Without JavaScript, all images appear in a list.
 See the [examples gallery configuration](../example/examples/index.md).
 
 ## Optional integrations
