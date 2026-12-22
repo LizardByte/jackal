@@ -2,15 +2,19 @@
 - icon: "film"
   label: "WATCH"
   title: "Movies & shows"
-  description: "A browser experience for your video library, with artwork, metadata, and playback progress."
+  description: >-
+    A browser experience for your video library, with artwork, metadata, and playback progress.
   detail: "Your next movie night starts here."
 - icon: "music"
   label: "LISTEN"
   title: "Music & podcasts"
-  description: "Explore albums and artists, build playlists, and follow podcasts alongside the rest of your collection."
+  description: >-
+    Explore albums and artists, build playlists, and follow podcasts alongside the rest of your
+    collection.
   detail: "Find something to put on repeat."
 - icon: "book"
   label: "READ"
   title: "Books & audiobooks"
-  description: "Bring ebooks, comics, PDFs, and audiobooks into your library, with reading and listening progress."
+  description: >-
+    Bring ebooks, comics, PDFs, and audiobooks into your library, with reading and listening progress.
   detail: "A little more room on your bookshelf."

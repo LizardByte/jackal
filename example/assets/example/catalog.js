@@ -1,6 +1,6 @@
 const toolbar = document.querySelector('[data-catalog-toolbar]');
 const search = toolbar.querySelector('[data-catalog-search]');
-const status = toolbar.querySelector('[data-catalog-status]');
+const resultCount = toolbar.querySelector('[data-catalog-status]');
 const rows = [...document.querySelectorAll('[data-catalog-row]')];
 
 function updateCatalog() {
@@ -10,7 +10,7 @@ function updateCatalog() {
     row.hidden = !row.textContent.toLowerCase().includes(query);
     if (!row.hidden) matches += 1;
   }
-  status.textContent = matches === 1 ? '1 result' : `${matches} results`;
+  resultCount.textContent = matches === 1 ? '1 result' : `${matches} results`;
 }
 
 search.addEventListener('input', updateCatalog);
