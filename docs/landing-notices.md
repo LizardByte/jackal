@@ -10,10 +10,11 @@ The shared CSS derived from the Sunshine and Koko designs is distributed under
 
 The example pages identify the original source of their content and icons.
 
-## Social icons
+## Brand icons
 
-The brand glyphs in [the social sprite](../assets/jackal/social.svg) are from
+The brand glyphs in [the social sprite](../assets/jackal/social.svg) and
+[the platform sprite](../assets/jackal/platforms.svg) are from
 [Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/tree/7.3.1),
 copyright Fonticons, Inc., and licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their paths are
-unchanged and packaged together as SVG symbols.
+unchanged and packaged as SVG symbols.

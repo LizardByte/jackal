@@ -104,12 +104,13 @@
     align-items: center;
     justify-content: center;
     gap: 1rem;
-    min-height: 52px;
-    padding: .85rem 1.3rem;
+    min-height: 50px;
+    padding: .75rem 1.2rem;
     border: 1px solid transparent;
     border-radius: .55rem;
-    font-size: .85rem;
+    font-size: .82rem;
     font-weight: 750;
+    line-height: 1.4;
   }
   .button-primary, .button.primary { background: var(--jackal-button); color: var(--jackal-on-button); }
   .button-primary:hover, .button.primary:hover { background: var(--jackal-button-hover); }
@@ -121,7 +122,8 @@
     gap: .5rem;
     min-height: 44px;
     font-weight: 750;
-    font-size: .85rem;
+    font-size: .82rem;
+    line-height: 1.4;
   }
   .text-link:hover { color: var(--jackal-accent); }
   .text-link .icon { width: 19px; height: 19px; }
@@ -133,20 +135,11 @@
   :where(:root[data-jackal-density="compact"]) body { line-height: 1.6; }
   :where(:root[data-jackal-density="compact"]) :focus-visible { outline-offset: 4px; }
   :where(:root[data-jackal-density="compact"]) [id] { scroll-margin-block-start: 1.5rem; }
-  :where(:root[data-jackal-density="compact"]) .button {
-    min-height: 50px;
-    padding-inline: 1.25rem;
-    border-radius: .5rem;
-    font-size: .82rem;
-    white-space: nowrap;
-  }
   :where(:root[data-jackal-density="compact"]) .button-outline { background: var(--jackal-surface); }
   :where(:root[data-jackal-density="compact"]) .button-outline:hover {
     background: var(--jackal-raised-surface);
     border-color: var(--jackal-border);
   }
-  :where(:root[data-jackal-density="compact"]) .text-link { font-size: .82rem; }
-  :where(:root[data-jackal-density="compact"]) .text-link span, .navigation a span { color: var(--jackal-accent); }
 
   :root[data-jackal-type="editorial"] {
   font-family: Manrope, sans-serif;
@@ -166,31 +159,7 @@
     vertical-align: middle;
   }
   :where(:root[data-jackal-type="editorial"]) .icon.small { width: 18px; height: 18px; }
-  :where(:root[data-jackal-type="editorial"]) .button {
-    border: 0;
-    min-height: 50px;
-    border-radius: 8px;
-    padding: 14px 20px;
-    gap: 18px;
-    font-size: 13px;
-    font-weight: 700;
-    transition: background .2s, transform .2s;
-  }
-  :where(:root[data-jackal-type="editorial"]) .button:hover { transform: translateY(-2px); }
   :where(:root[data-jackal-type="editorial"]) .button.donation-secondary { border: 1px solid var(--jackal-ink); }
-  :where(:root[data-jackal-type="editorial"]) .text-link {
-    min-height: 0;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    padding-block: 8px;
-  }
-  :where(:root[data-jackal-type="editorial"]) .text-link .icon.small { width: 18px; height: 18px; }
-  :where(:root[data-jackal-type="editorial"]) .text-link:hover {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 5px;
-  }
 
   .eyebrow {
     display: flex;
@@ -253,7 +222,6 @@
 
   @media (max-width: 420px) {
     :root[data-jackal-container="wide"] { --jackal-landing-gutter: 18px; }
-    :where(:root[data-jackal-type="editorial"]) .button { font-size: 12px; padding-inline: 16px; }
     :where(:root[data-jackal-type="editorial"]) h2 { font-size: 37px; }
   }
 }

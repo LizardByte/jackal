@@ -353,7 +353,7 @@ details[open] > summary > span { transform: rotate(45deg); }
   padding-block: 10px;
 }
 .client-catalog a:hover { color: var(--jackal-accent); }
-.client-catalog .community { font-size: 9px; font-weight: 500; color: var(--jackal-muted); }
+.client-catalog .community { margin-inline-start: auto; font-size: 9px; font-weight: 500; color: var(--jackal-muted); }
 .catalog-note { margin-top: 18px; font-size: 9px; line-height: 1.8; color: var(--jackal-muted); }
 .catalog-note a { text-decoration: underline; text-underline-offset: 3px; }
 .download-section { background: var(--jackal-muted-surface); padding-block: 82px; }
@@ -582,7 +582,6 @@ details[open] > summary > span { transform: rotate(45deg); }
   gap: .7rem 1.25rem;
   margin-top: 1.8rem;
 }
-.hero--centered .intro-actions .button { min-height: 49px; padding-inline: 1.15rem; }
 .platforms { display: flex; gap: .6rem; flex-wrap: wrap; padding: 0; margin: 1.65rem 0 0; list-style: none; }
 .platforms li {
   display: inline-flex;
@@ -808,8 +807,6 @@ details[open] > summary > span { transform: rotate(45deg); }
   .hero--illustrated h1 { font-size: clamp(3.4rem, 8vw, 5.5rem); }
   .hero--illustrated .eyebrow { max-width: 18rem; font-size: .59rem; }
   .hero--illustrated .hero-actions { gap: .5rem 1rem; }
-  .hero--illustrated .hero-actions .button { padding-inline: 1rem; font-size: .78rem; }
-  .hero--illustrated .hero-actions .text-link { font-size: .78rem; }
   .media-grid { gap: 1.5rem; }
   .development-panel, .support { gap: 2rem; }
 }

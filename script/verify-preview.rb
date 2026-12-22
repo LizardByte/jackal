@@ -26,6 +26,7 @@ pages.each do |path|
   html = read_page(site_dir, path)
   require_fragment(html, %(href="#{baseurl}/assets/jackal/landing.css"))
   require_fragment(html, %(src="#{baseurl}/assets/jackal/landing/theme.js"))
+  require_fragment(html, %(src="#{baseurl}/assets/jackal/links.js"))
   require_fragment(html, 'class="wrap header-inner"')
   abort "Expected a single theme button in #{path}" unless html.scan('class="theme-toggle"').size == 1
   product = path.split("/").first
@@ -171,6 +172,12 @@ require_fragment(sunshine, 'class="download-grid"')
 require_fragment(sunshine, %(src="#{baseurl}/assets/example/sunshine.js"))
 require_fragment(sunshine, "sunshine-web-ui-dark.jpg")
 require_fragment(sunshine, %(href="#download"))
+platforms = read_page(site_dir, "assets/jackal/platforms.svg")
+%w[windows linux apple freebsd].each do |platform|
+  require_fragment(platforms, %(<symbol id="#{platform}"))
+  reference = %(href="#{baseurl}/assets/jackal/platforms.svg##{platform}")
+  abort "Missing #{platform} icon on the platform strip or download card" unless sunshine.scan(reference).size >= 2
+end
 
 themerr = read_page(site_dir, "themerr/index.html")
 require_fragment(themerr, %(data-default-theme="dark"))
@@ -178,6 +185,7 @@ require_fragment(themerr, 'class="hero hero--centered"')
 require_fragment(themerr, 'class="wrap hero-content"')
 require_fragment(themerr, 'class="start-panel"')
 require_fragment(themerr, %(href="https://themerr.lizardbyte.dev/ThemerrDB/"))
+abort "Expected explicit arrows on both Get Themerr links" unless themerr.scan(/Get Themerr\s*<span data-jackal-arrow/).size == 2
 
 koko = read_page(site_dir, "koko/index.html")
 require_fragment(koko, 'class="hero-art"')
@@ -201,7 +209,8 @@ abort "Catalog JSON contains unexpected organizations" unless orgs.sort == %w[Ko
    assets/example/themerr-brand.css assets/example/koko-brand.css assets/example/maple-makers.css
    assets/example/trail-ledger.css assets/example/jackal-theme.jpg assets/jackal/search.js
    assets/example/maple-makers-preview.jpg assets/example/trail-ledger-preview.jpg assets/jackal/social.svg
-   assets/jackal/carousel.js assets/jackal/lightbox.js assets/jackal/lightbox.css assets/jackal/cover.css].each do |path|
+   assets/jackal/carousel.js assets/jackal/lightbox.js assets/jackal/lightbox.css assets/jackal/cover.css
+   assets/jackal/links.js assets/jackal/link-arrow.svg].each do |path|
   abort "Missing static asset #{path}" unless File.file?(File.join(site_dir, path))
 end
 

@@ -182,6 +182,20 @@ centered hero. Use `image` for a screenshot or illustration, with optional
 on the image to omit its frame. Use `devices` with `src`, `alt`, and
 an optional `label` to show one image on a monitor and handheld.
 
+### Link arrows
+
+Jackal automatically adds an accent-colored ↗ to external HTTP and HTTPS links in
+the main navigation, header and footer actions, text links and buttons. This works
+on every layout, including links inserted or updated by JavaScript. The current
+origin and the canonical site's origin both count as local during previews.
+
+Use `class="jackal-action"` on a custom link to opt into the same detection.
+The built-in `button`, `btn`, `text-link` classes and `role="button"` already
+opt in. Ordinary prose links and icon-only controls are left alone.
+To show the arrow on a local action, set `icon: arrow` on a landing page action
+or add `data-jackal-arrow` to the link. Use `data-jackal-arrow="false"` to
+suppress automatic decoration. Links keep their original targets and labels.
+
 ### Landing pages
 
 Use `layout: landing` for a product homepage. Set `hero.layout` to `devices`,
@@ -194,12 +208,16 @@ section styles shown in the examples below.
 
 - `product.container` selects `narrow`, `standard`, or `wide` page gutters.
 - `product.density: compact` uses tighter body and footer styles.
-- `product.typography: editorial` uses editorial headings and button styling.
+- `product.typography: editorial` uses editorial headings.
 - Navigation automatically collapses behind a menu button on smaller screens.
 - `product.wordmark`, `wordmark_suffix`, and `logo_size` customize the brand lockup.
   Set `product.icons` to a site-owned SVG sprite include or `icon_style: glyph` for text icons.
 - `product.footer` supplies `tagline`, `action`, and `links`. It accepts
   `style: inline` and an optional `logo_size`.
+
+Use `{% include jackal/platform-icon.html name="freebsd" %}` beside a platform
+label. The shared sprite includes `windows`, `linux`, `apple`, and `freebsd`.
+Each icon inherits the surrounding text color and accepts an optional `class`.
 
 Links with `scope: umbrella` resolve against the umbrella site, including under
 a nested preview URL.

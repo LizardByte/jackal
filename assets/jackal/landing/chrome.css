@@ -101,13 +101,37 @@
   background: var(--jackal-ink);
   color: var(--jackal-paper);
 }
-.header-action > :is(.icon, span[aria-hidden]) {
+.header-action > .icon {
   width: 18px;
   height: 18px;
   font-size: 18px;
   line-height: 1;
   text-align: center;
 }
+
+/* One decorative mark for automatic and explicitly marked actions. */
+:where([data-jackal-external], [data-jackal-arrow]:not([data-jackal-arrow="false"]))::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: .875rem;
+  height: .875rem;
+  margin-inline-start: .35em;
+  vertical-align: -.12em;
+  color-scheme: var(--jackal-arrow-scheme, inherit);
+  background: var(--jackal-arrow-color, var(--jackal-accent));
+  mask: url("../link-arrow.svg") center / contain no-repeat;
+}
+:is(.button, .text-link, .header-action, .navigation a, .footer-top a):is([data-jackal-external], [data-jackal-arrow])::after,
+span[data-jackal-arrow]::after { margin-inline-start: 0; }
+span[data-jackal-arrow] { display: inline-flex; align-items: center; }
+/* Filled buttons and the hovered header action reverse the page's colors. */
+:root[data-theme="dark"] { --jackal-inverse-scheme: light; }
+.button:is(.primary, .button-primary), .btn:is(.btn-primary, .btn-warning),
+.header-action:is(:hover, :focus-visible) {
+  --jackal-arrow-scheme: var(--jackal-inverse-scheme, dark);
+}
+.button.light { --jackal-arrow-scheme: light; }
 
 .menu-toggle { display: none; }
 
