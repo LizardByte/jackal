@@ -1,5 +1,4 @@
-{% assign measurement_id = site.jackal.analytics | default: site.gtag %}
-{% if jekyll.environment == 'production' and measurement_id and site.jackal.analytics != false %}
+{% if jekyll.environment == 'production' and site.jackal.analytics %}
   <script src="{{ '/assets/jackal/analytics.js' | relative_url | escape }}"
-          data-measurement-id="{{ measurement_id | escape }}" defer></script>
+          data-measurement-id="{{ site.jackal.analytics | escape }}" defer></script>
 {% endif %}

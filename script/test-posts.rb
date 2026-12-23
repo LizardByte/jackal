@@ -15,8 +15,24 @@ Dir.mktmpdir("jackal-posts") do |dir|
   {
     "first" => "tags: [2026, day]\nauthor: {name: Charles Jones, github: charles}",
     "second" => "tags: [DAY, day]\nauthor: Alex",
-    "team" => "authors: [Alex, Morgan]",
-    "anonymous" => ""
+    "team" => "authors: [Alex, Morgan]\nshare_image: /team.jpg",
+    "anonymous" => <<~YAML
+      cover-img:
+        - /legacy-cover.jpg: Legacy caption
+      thumbnail-img: /legacy-thumb.jpg
+      share-img: /legacy-share.jpg
+      share-title: Legacy title
+      share-description: Legacy description
+      gh-repo: legacy-org/repo
+      gh-badge: [star]
+      full-width: true
+      readtime: true
+      last-updated: 2020-01-02
+      css: [/legacy-style.css]
+      js: [/legacy-script.js]
+      ext-js: [/legacy-dependency.js]
+      after-content: legacy-hook.html
+    YAML
   }.each do |slug, metadata|
     File.write(File.join(posts, "2020-01-01-#{slug}.md"), <<~POST)
       ---
@@ -31,7 +47,7 @@ Dir.mktmpdir("jackal-posts") do |dir|
   end
   config = Jekyll.configuration(
     "source" => dir, "destination" => dest, "quiet" => true,
-    "theme" => "jekyll-theme-jackal", "baseurl" => "/project"
+    "theme" => "jekyll-theme-jackal", "baseurl" => "/project", "url" => "https://example.org"
   )
   Jekyll::Site.new(config).process
 
@@ -74,6 +90,8 @@ Dir.mktmpdir("jackal-posts") do |dir|
     layout: post
     permalink: /offset/
     last_updated: '2020-01-05T00:30:00+02:00'
+    cover: /offset.jpg
+    cover_caption: Dawn & dusk
     ---
     Updated across midnight
   POST
@@ -83,19 +101,55 @@ Dir.mktmpdir("jackal-posts") do |dir|
     permalink: /news/
     subtitle: Weekly roundup
     author: Alex
-    last-updated: 2020-01-04
+    last_updated: 2020-01-04
     tags: [news]
+    cover:
+      - src: /banner.jpg
+        caption: Weekly news
     thumbnail: /news.png
+    share_image: [/share.jpg, /other.jpg]
+    full_width: true
+    reading_time: true
+    github_repository: example/news
+    github_badges: [stars]
+    styles: [/news.css]
+    scripts:
+      - src: /dependency.js
+        integrity: test-integrity
+      - /news.js
     ---
     Hidden summary
   POST
   config["jackal"] = {
     "tags" => "/tags/", "date_format" => "%Y/%m/%d",
+    "share_image" => [{ "src" => "/site.jpg" }, { "src" => "/alternate.jpg" }],
     "blog" => { "show_authors" => true, "show_reading_time" => true, "show_read_more" => true,
                 "show_subtitle" => true, "show_excerpt" => false, "show_tags" => false }
   }
   Jekyll::Site.new(config).process
   blog = File.read(File.join(dest, "blog.html"))
+  anonymous = post.call("anonymous")
+  if anonymous.match?(/data-jackal-cover|legacy-|Legacy |jackal-full-width|min read|Updated <time/)
+    abort "Unexpected Beautiful Jekyll Next front matter"
+  end
+  abort "Legacy front matter produced a thumbnail" if blog.include?("legacy-")
+  news = post.call("news")
+  ["jackal-full-width", "1 min read", "github/stars/example/news", "/project/news.css?",
+   'integrity="test-integrity" crossorigin="anonymous"'].each do |fragment|
+    abort "Missing post detail #{fragment}" unless news.include?(fragment)
+  end
+  abort "Script order changed" unless news.match?(%r{/project/dependency\.js\?.*?/project/news\.js\?}m)
+  abort "Missing single cover caption" unless post.call("offset").include?("<figcaption>Dawn &amp; dusk</figcaption>")
+  { "offset" => "offset.jpg", "news" => "news.png" }.each do |slug, thumbnail|
+    abort "Wrong thumbnail for #{slug}" unless blog.include?(%(src="/project/#{thumbnail}"))
+  end
+  social_images = { "offset" => "offset.jpg", "news" => "share.jpg", "team" => "team.jpg", "anonymous" => "site.jpg" }
+  social_images.each do |slug, share|
+    %w[og:image twitter:image].each do |key|
+      expected = %(="#{key}" content="https://example.org/project/#{share}")
+      abort "Wrong #{key} for #{slug}" unless post.call(slug).include?(expected)
+    end
+  end
   [blog, post.call("offset")].each do |html|
     unless html.include?('Updated <time datetime="2020-01-04T22:30:00+00:00">2020/01/04</time>')
       abort "Updated date does not match the UTC timestamp"

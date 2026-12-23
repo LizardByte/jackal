@@ -1,5 +1,5 @@
-{% assign date_format = site.jackal.date_format | default: site.date_format | default: '%d %b %Y' %}
-{% assign updated = include.post.last_updated | default: include.post['last-updated'] %}
+{% assign date_format = site.jackal.date_format | default: '%d %b %Y' %}
+{% assign updated = include.post.last_updated %}
 <div class="jackal-meta">
   <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: date_format | escape }}</time>
   {% if updated %}

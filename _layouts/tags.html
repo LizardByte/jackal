@@ -6,7 +6,7 @@ layout: page
   {% assign tag_names = tag_names | push: entry[0] %}
 {% endfor %}
 {% assign groups = tag_names | sort_natural | group_by_exp: 'tag', 'tag | strip | downcase' | sort: 'name' %}
-{% assign date_format = site.jackal.date_format | default: site.date_format | default: '%d %b %Y' %}
+{% assign date_format = site.jackal.date_format | default: '%d %b %Y' %}
 {% assign sizes = '' | split: '' %}
 {% capture tag_sections %}
 {% for group in groups %}

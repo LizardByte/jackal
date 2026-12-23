@@ -1,10 +1,9 @@
 ---
 layout: jackal
 ---
-<article class="jackal-wrap jackal-reading{% if page.full_width or page['full-width'] %} jackal-full-width{% endif %}">
+<article class="jackal-wrap jackal-reading{% if page.full_width %} jackal-full-width{% endif %}">
   {% include jackal/page-header.html %}
-  {% assign read_time = page.reading_time | default: page.readtime %}
-  {% include jackal/post-meta.html post=page body=content reading_time=read_time %}
+  {% include jackal/post-meta.html post=page body=content reading_time=page.reading_time %}
   {% include jackal/authors.html %}
   {% include jackal/github-badges.html %}
   {% include jackal/prose.html content=content %}

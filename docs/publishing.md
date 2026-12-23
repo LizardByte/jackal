@@ -46,7 +46,7 @@ The `blog` layout lists one post per row with an optional thumbnail on the right
 It falls back to the first cover image. Set a post's `description` to choose the
 preview text. Otherwise Jackal uses the excerpt, skips introductory headings
 and callout markers, and previews the first two items of a leading list.
-`excerpt_length` defaults to 32 words, with a 220-character cap.
+`jackal.blog.excerpt_length` defaults to 32 words, with a 220-character cap.
 
 Thumbnails open the article. Choose which details appear on blog rows and
 post cards in the site configuration. These are the defaults.
@@ -55,6 +55,7 @@ post cards in the site configuration. These are the defaults.
 jackal:
   date_format: "%d %b %Y"
   blog:
+    excerpt_length: 32
     show_authors: false
     show_reading_time: false
     show_subtitle: false
@@ -63,9 +64,8 @@ jackal:
     show_tags: true
 ```
 
-Set `last_updated` or `last-updated` on a post for a second date. Article
-reading time remains independent of listing preferences. The top-level
-`date_format`, `feed_show_excerpt` and `feed_show_tags` settings are fallbacks.
+Set `last_updated` on a post for a second date. Use `reading_time: true`
+on the post to show its reading time independently of listing preferences.
 
 For pagination, enable `jekyll-paginate` under `plugins` and put the blog layout
 in `blog/index.html`. The example uses `paginate: 10` and
@@ -96,19 +96,20 @@ share: true
 Use `author` for a single author or `authors` for a list. Author names can be
 keys in `_data/authors.yml`. Profiles accept `name`, `avatar`, `url`, and
 `github`. Jackal uses the GitHub avatar when a profile sets `github` and omits
-`avatar`. GitHub badges support stars, forks, open issues, license, and the
-owner's follower count.
+`avatar`. The `github_badges` list accepts `stars`, `forks`, `watchers`,
+`issues`, `license`, and `follow` for the owner's follower count.
 
 Post tags link to the configured tag archive. Posts link to adjacent posts.
 Open Graph and Twitter cards use the page title and description by default.
-Use `share_title`, `share_description`, and `share_image` to override them, or
-`jackal.share_image` for a site-wide fallback image. A post cover also works as a
-share image.
+Use `share_title` and `share_description` to override the text. For the image,
+Jackal checks the page's `share_image`, then its `cover`, then the site-wide
+`jackal.share_image`. Each accepts a path, a URL, or a list of paths or
+image records. For a list, Jackal uses the first path or the first record's `src`.
 
 The tag archive groups names without regard to capitalization or surrounding
 whitespace. Post links use the lowercase form of the tag. The original case
 of each tag remains a valid bookmark. Counts include each post once, even
-if it has two variants of a tag. Dates use `jackal.date_format` or `date_format`.
+if it has two variants of a tag. Dates use `jackal.date_format`.
 
 The theme control uses monitor, sun, and moon icons for System, Light, and Dark.
 One button cycles through all three modes. Set `jackal.code.light` and `jackal.code.dark` independently to
@@ -117,21 +118,27 @@ One button cycles through all three modes. Set `jackal.code.light` and `jackal.c
 ## Covers and screenshot galleries
 
 Set `cover` to a path or URL on a page or post to place a full-width image below
-the main navigation. The legacy `cover-img` field also works. Supply a list of
-paths or image records for a carousel with previous and next buttons, keyboard
-navigation and touch scrolling. The first image becomes the social preview
-unless you set a separate share image.
+the main navigation. Supply a list of paths or image records for a carousel
+with previous and next buttons, keyboard navigation and touch scrolling.
+The first image also supplies the post thumbnail and social preview. Set
+`thumbnail` or `share_image` to override either image independently.
 
 ```yaml
 cover:
   - src: /assets/ridge.jpg
     alt: Morning light over the ridge
+    caption: Looking east from the first rest stop.
   - src: /assets/creek.jpg
     alt: The creek below the bridge
 ```
 
-Use `cover_alt` for a single path. The default crops the artwork to fill the
-banner. Set `cover_fit: contain` to show a whole graphic or logo.
+Use `cover_alt` and `cover_caption` for a single path. Each caption overlays
+the bottom of its image and moves with it, including when scrolling by touch.
+Keep captions short so they fit beside the controls on small screens.
+Provide separate alternative text for the image.
+
+The default crops the artwork to fill the banner. Set `cover_fit: contain`
+to show a whole graphic or logo.
 
 Multiple covers advance every five seconds and loop back to the first image.
 Set `cover_interval` in front matter or `jackal.cover_interval` in site settings
@@ -248,17 +255,36 @@ on pages with tabs. All panel content remains readable without JavaScript.
 
 ## Moving a Beautiful Jekyll Next site
 
-Jackal accepts existing front matter for `cover-img`, `thumbnail-img`,
-`share-title`, `share-description`, `share-img`, `gh-repo`, `gh-badge`, and
-`readtime`. It also accepts `full-width`, `before-content`, `after-content`,
-`head-extra`, `footer-extra`, `css`, `js`, `ext-css`, and `ext-js` on an
-individual page. The modern hook names use underscores. Put hook files in the
-site's `_includes` directory and specify their filenames as a list.
+Convert these settings in front matter, site defaults, and any generators
+that write pages. Jackal ignores the old keys.
 
-Asset lists accept URL strings or mappings with `href` for styles, `src` for
-scripts, and optional `integrity` and `crossorigin` fields. `sri` is accepted as
-an alias for `integrity`. Dependencies in `ext-js` load before the page's
-`js` and `scripts` files.
+| Beautiful Jekyll Next | Jackal |
+| --- | --- |
+| `cover-img` | `cover` with paths or [image records](#covers-and-screenshot-galleries) |
+| `thumbnail-img`, `share-img` | `thumbnail`, `share_image` |
+| `share-title`, `share-description` | `share_title`, `share_description` |
+| `gh-repo`, `gh-badge` | `github_repository`, `github_badges` (use [badge names](#posts-and-appearance) such as `stars`) |
+| `readtime`, `last-updated`, `full-width` | `reading_time`, `last_updated`, `full_width` |
+| `before-content`, `after-content` | `before_content`, `after_content` |
+| `head-extra`, `footer-extra` | `head_extra`, `footer_extra` |
+| `ext-css` and `css` | One ordered `styles` list |
+| `ext-js` and `js` | One ordered `scripts` list |
+| `site-css`, `site-js` | `jackal.styles`, `jackal.scripts` |
+| `avatar` | `jackal.product.logo` |
+| `date_format` | `jackal.date_format` |
+| `feed_show_excerpt`, `feed_show_tags` | `jackal.blog.show_excerpt`, `jackal.blog.show_tags` |
+| `excerpt_length` | `jackal.blog.excerpt_length` and `jackal.feed_excerpt_length` |
+| `rss-description`, `gtag` | `jackal.feed_description`, `jackal.analytics` |
+| `giscus` | `jackal.giscus` with `repo`, `repo_id`, `category_id`, `reactions_enabled` and `input_position` |
+
+Convert path-to-caption pairs to records with `src` and `caption`. Omit
+image overrides that match the first cover. Put hook files in the site's
+`_includes` directory and specify their filenames as a list.
+
+List dependencies before the files that use them. Supply URL strings or
+records with `href` for styles and `src` for scripts. Rename `sri` to
+`integrity` and preserve any `crossorigin` value. Put site-wide assets under
+`jackal.styles` and `jackal.scripts`.
 
 Use `layout: page` with `full_width: true` for a wide page with content hooks,
 or `layout: catalog` for a data browser. Migrate existing markup to Jackal's
