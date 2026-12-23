@@ -6,23 +6,37 @@ layout: page
   {% assign tag_names = tag_names | push: entry[0] %}
 {% endfor %}
 {% assign groups = tag_names | sort_natural | group_by_exp: 'tag', 'tag | strip | downcase' | sort: 'name' %}
-<ul class="jackal-tags">
-  {% for group in groups %}
-    <li><a href="#{{ group.name | url_encode | replace: '+', '%20' | escape }}">{{ group.items.first | escape }}</a></li>
-  {% endfor %}
-</ul>
+{% assign date_format = site.jackal.date_format | default: site.date_format | default: '%d %b %Y' %}
+{% assign sizes = '' | split: '' %}
+{% capture tag_sections %}
 {% for group in groups %}
   {% assign posts = '' | split: '' %}
   {% for tag in group.items %}
     {% assign posts = posts | concat: site.tags[tag] %}
   {% endfor %}
   {% assign posts = posts | uniq | sort: 'date' | reverse %}
+  {% assign sizes = sizes | push: posts.size %}
   <section id="{{ group.name | escape }}">
+    {% comment %}Preserve existing case-sensitive links to the old archive.{% endcomment %}
+    {% for tag in group.items %}
+      {% assign original = tag | append: '' %}
+      {% unless original == group.name %}<span id="{{ original | escape }}"></span>{% endunless %}
+    {% endfor %}
     <h2>{{ group.items.first | escape }}</h2>
     <ul>
       {% for post in posts %}
-        <li><a href="{{ post.url | relative_url | escape }}">{{ post.title | escape }}</a></li>
+        <li>
+          <a href="{{ post.url | relative_url | escape }}">{{ post.title | escape }}</a>
+          <time class="jackal-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format | escape }}</time>
+        </li>
       {% endfor %}
     </ul>
   </section>
 {% endfor %}
+{% endcapture %}
+<ul class="jackal-tags">
+  {% for group in groups %}
+    <li><a href="#{{ group.name | url_encode | replace: '+', '%20' | escape }}">{{ group.items.first | escape }} ({{ sizes[forloop.index0] }})</a></li>
+  {% endfor %}
+</ul>
+{{ tag_sections }}
