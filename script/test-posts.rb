@@ -4,6 +4,8 @@ require "jekyll"
 require "json"
 require "tmpdir"
 
+ENV["TZ"] = "UTC"
+
 Dir.mktmpdir("jackal-posts") do |dir|
   posts = File.join(dir, "_posts")
   dest = File.join(dir, "_site")
@@ -63,6 +65,14 @@ Dir.mktmpdir("jackal-posts") do |dir|
   abort "Unexpected byline" if byline.call(post.call("anonymous"))
 
   File.write(File.join(dir, "blog.html"), "---\nlayout: blog\n---\n")
+  File.write(File.join(posts, "2020-01-02-offset.md"), <<~POST)
+    ---
+    layout: post
+    permalink: /offset/
+    last_updated: '2020-01-05T00:30:00+02:00'
+    ---
+    Updated across midnight
+  POST
   File.write(File.join(posts, "2020-01-03-news.md"), <<~POST)
     ---
     layout: post
@@ -82,6 +92,12 @@ Dir.mktmpdir("jackal-posts") do |dir|
   }
   Jekyll::Site.new(config).process
   blog = File.read(File.join(dest, "blog.html"))
+  [blog, post.call("offset")].each do |html|
+    unless html.include?('Updated <time datetime="2020-01-04T22:30:00+00:00">2020/01/04</time>')
+      abort "Updated date does not match the UTC timestamp"
+    end
+  end
+  abort "Date-only update changed day" unless post.call("news").include?('>2020/01/04</time>')
   ['class="jackal-post-thumbnail" href="/project/news/"', "2020/01/03", "2020/01/04",
    "Weekly roundup", "Alex", "1 min read", "Read more"].each do |fragment|
     abort "Missing blog detail #{fragment}" unless blog.include?(fragment)

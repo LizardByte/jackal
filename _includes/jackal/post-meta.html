@@ -3,7 +3,8 @@
 <div class="jackal-meta">
   <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: date_format | escape }}</time>
   {% if updated %}
-    · Updated <time datetime="{{ updated | date_to_xmlschema }}">{{ updated | date: date_format | escape }}</time>
+    {% assign updated_iso = updated | date_to_xmlschema %}
+    · Updated <time datetime="{{ updated_iso }}">{{ updated_iso | date: date_format | escape }}</time>
   {% endif %}
   {% if include.reading_time %}
     {% assign words = include.body | default: include.post.content | strip_html | number_of_words %}
