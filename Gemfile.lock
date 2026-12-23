@@ -2,7 +2,7 @@ PATH
   remote: .
   specs:
     jekyll-theme-jackal (0.1.0)
-      jekyll (>= 3.10, < 5)
+      jekyll (~> 4.0)
 
 GEM
   remote: https://rubygems.org/
@@ -129,7 +129,7 @@ PLATFORMS
 DEPENDENCIES
   base64 (~> 0.3)
   bigdecimal (>= 3.0, < 5)
-  jekyll (~> 4.4.0)
+  jekyll (= 4.4.1)
   jekyll-paginate (~> 1.1)
   jekyll-redirect-from (~> 0.16)
   jekyll-sitemap (~> 1.4)

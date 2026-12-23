@@ -30,7 +30,7 @@ jobs:
     name: Publish the example site
     needs:
       - site
-      - compatibility
+      - test
     if: >-
       github.ref == 'refs/heads/master' && github.event_name != 'pull_request' &&
       needs.site.outputs.pages_artifact != ''
@@ -88,26 +88,23 @@ jobs:
           test "$status" = 404
           cmp "$RUNNER_TEMP/preview/404.html" "$RUNNER_TEMP/missing.html"
 
-  compatibility:
-    name: Check Jekyll 3 compatibility
+  test:
+    name: Test the theme
     runs-on: ubuntu-latest
     permissions:
       contents: read
     env:
-      BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile.compatibility
+      BUNDLE_FROZEN: 'true'
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Prepare the compatibility Gemfile
-        run: sed 's/^gem "jekyll",.*/gem "jekyll", "~> 3.10.0"/' Gemfile > "$BUNDLE_GEMFILE"
-
       - name: Set up Ruby
         uses: ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0  # v1.342.0
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.0'
           bundler-cache: true
 
       - name: Build and verify the root site
@@ -128,7 +125,7 @@ jobs:
           cmp "$preview/404.html" "$preview/jackal/404.html"
           grep -F 'url=/jackal/' "$preview/index.html"
 
-      - name: Check the preview comment and build the gem
+      - name: Run the test suites and build the gem
         run: |
           bundle exec ruby script/test-landing.rb
           bundle exec ruby script/test-posts.rb

@@ -43,7 +43,8 @@ post metadata, opt-in integrations, and hooks for existing project pages.
 
 Set `theme: jekyll-theme-jackal` in the site's Jekyll configuration and use the
 [Jackal build workflow](docs/build-and-preview.md). The workflow installs the
-bundle from the Jackal revision you pin.
+Jekyll 4 bundle from the Jackal revision you pin. For GitHub Pages, select
+**GitHub Actions** as the publishing source.
 
 For a custom Jekyll build that manages its own bundle, add the theme to that
 bundle's `Gemfile`.
@@ -54,11 +55,6 @@ gem "jekyll-theme-jackal", git: "https://github.com/LizardByte/jackal.git", ref:
 
 Set `theme: jekyll-theme-jackal` in `_config.yml` and run `bundle install`.
 During development, use `path: "../jackal"` in place of `git:` and `ref:`.
-
-GitHub Pages' branch builds can instead use
-[`jekyll-remote-theme`](https://github.com/benbalter/jekyll-remote-theme).
-Set `remote_theme: LizardByte/jackal@YOUR_THEME_REF`, enable `jekyll-remote-theme`
-in `plugins`, and omit `theme`. Jackal's layouts require no custom plugins.
 
 ## Configure a site
 

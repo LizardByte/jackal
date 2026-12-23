@@ -2,13 +2,13 @@
 name: Build Jekyll site
 permissions: {}
 
+# The Gemfile reads this pin for local builds and CI.
+env:
+  JEKYLL_VERSION: '4.4.1'
+
 on:
   workflow_call:
     inputs:
-      ruby_version:
-        description: Ruby version for the site build
-        type: string
-        default: '4.0'
       source_dir:
         description: Jekyll source directory, relative to the caller's checkout
         type: string
@@ -91,7 +91,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0  # v1.342.0
         with:
-          ruby-version: ${{ inputs.ruby_version }}
+          ruby-version: '4.0'
           working-directory: jackal-tools
           bundler-cache: true
 

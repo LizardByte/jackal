@@ -1,8 +1,12 @@
+require "yaml"
+
 source "https://rubygems.org"
 
 gemspec
 
-gem "jekyll", "~> 4.4.0"
+# Use the same version as the pinned workflow, even outside GitHub Actions.
+workflow = YAML.safe_load(File.read(File.join(__dir__, ".github/workflows/jekyll-build.yml")))
+gem "jekyll", workflow.fetch("env").fetch("JEKYLL_VERSION")
 gem "jekyll-paginate", "~> 1.1"
 gem "jekyll-redirect-from", "~> 0.16"
 gem "jekyll-sitemap", "~> 1.4"
