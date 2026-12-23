@@ -1,6 +1,12 @@
 <!doctype html>
 {% assign jackal_product = page.product | default: site.jackal.product %}
 {% assign jackal_icon_style = jackal_product.icon_style | default: site.jackal.product.icon_style %}
+{% if site.jackal.search_mode == 'overlay' and site.jackal.search and page.layout != 'search' %}
+  {% unless content contains 'id="jackal-query"' %}
+    {% assign jackal_overlay = true %}
+    {% assign jackal_has_search = true %}
+  {% endunless %}
+{% endif %}
 {% if page.layout == 'catalog' or content contains 'type="search"' or content contains "type='search'" %}
   {% assign jackal_has_search = true %}
 {% endif %}
@@ -32,6 +38,12 @@
     <main id="main"{% unless page.layout == 'landing' or page.layout == 'home' %} class="jackal-main"{% endunless %}
           tabindex="-1">
       {% if page.cover or page.dynamic_cover %}{% include jackal/cover.html %}{% endif %}
+      {% if jackal_overlay %}
+        <dialog class="jackal-search-dialog" aria-label="Site search">
+          <form method="dialog"><button class="button button-outline" type="submit">Close</button></form>
+          {% include jackal/search.html action=site.jackal.search overlay=true %}
+        </dialog>
+      {% endif %}
       {{ content }}
     </main>
     {% if page.layout == 'minimal' %}
