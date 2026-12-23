@@ -1,0 +1,31 @@
+{% assign modes = 'light,dark' | split: ',' %}
+{% assign tokens = 'background,text,muted,accent,accent-soft,surface,muted-surface,raised-surface,border,button,on-button,button-hover' | split: ',' %}
+{% assign regions = 'page,navbar,footer' | split: ',' %}
+{% assign selectors = 'body,.site-header,.site-footer' | split: ',' %}
+<style>
+  {% for mode in modes %}
+    {% assign colors = site.jackal.colors[mode] %}
+    {% if colors %}
+      :root[data-theme="{{ mode }}"] {
+        {% for token in tokens %}
+          {% assign value = colors[token] %}
+          {% if value %}
+            {% assign property = token | replace: 'background', 'paper' | replace: 'text', 'ink' %}
+            --jackal-{{ property }}: {{ value | escape }};
+          {% endif %}
+        {% endfor %}
+      }
+    {% endif %}
+  {% endfor %}
+  {% for region in regions %}
+    {% assign image = page.backgrounds[region] %}
+    {% if image == nil %}{% assign image = site.jackal.backgrounds[region] %}{% endif %}
+    {% if image %}
+      {{ selectors[forloop.index0] }} {
+        background-image: url("{{ image | relative_url | uri_escape }}");
+        background-position: center;
+        background-size: cover;
+      }
+    {% endif %}
+  {% endfor %}
+</style>

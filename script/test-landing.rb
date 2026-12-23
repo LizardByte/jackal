@@ -18,6 +18,9 @@ Dir.mktmpdir("jackal-landing") do |dir|
         wordmark: Sample
         wordmark_suffix: "."
         palette: coral
+        logo: /logo.svg
+        logo_only: true
+        round_logo: true
         default_theme: dark
         action: {label: Install, url: '#install'}
         footer:
@@ -45,12 +48,18 @@ Dir.mktmpdir("jackal-landing") do |dir|
   config = Jekyll.configuration(
     "source" => dir, "destination" => File.join(dir, "_site"), "quiet" => true,
     "theme" => "jekyll-theme-jackal", "baseurl" => "/parent/example",
-    "jackal" => { "external_links_new_tab" => false }
+    "jackal" => { "external_links_new_tab" => false,
+                  "colors" => { "light" => { "background" => "#fff" }, "dark" => { "accent" => "#fd6" } },
+                  "backgrounds" => { "footer" => "/footer.png" } }
   )
   Jekyll::Site.new(config).process
   markers = { "centered" => "wrap hero-content", "illustrated" => "hero-art", "devices" => "stream-scene" }
   markers.each do |layout, marker|
     html = File.read(File.join(dir, "_site", "#{layout}.html"))
+    ["--jackal-paper: #fff;", "--jackal-accent: #fd6;", 'url("/parent/example/footer.png")',
+     "data-round-logo", "data-wordmark", 'class="jackal-visually-hidden">Sample'].each do |fragment|
+      abort "Missing branding #{fragment}" unless html.include?(fragment)
+    end
     abort "Unexpected landing title" unless html.scan(%r{<title>(.*?)</title>}).flatten == ["Sample"]
     abort "Brand link overrides the wordmark" if html.match?(/<a class="brand"[^>]*aria-label=/)
     abort "Missing illustration alt" if layout == "illustrated" && !html.include?('alt="Sunrise &amp; mountains"')
