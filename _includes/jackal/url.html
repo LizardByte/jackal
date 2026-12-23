@@ -2,7 +2,8 @@
 {%- assign jackal_url_start = jackal_url | slice: 0, 1 -%}
 {%- assign jackal_url_pair = jackal_url | slice: 0, 2 -%}
 {%- assign jackal_url_scheme = jackal_url | split: ':' | first -%}
-{%- if jackal_url == empty or jackal_url contains '://' or jackal_url_start == '#' or jackal_url_start == '?'
+{%- assign jackal_url_path = jackal_url | split: '?' | first | split: '#' | first -%}
+{%- if jackal_url == empty or jackal_url_path contains '://' or jackal_url_start == '#' or jackal_url_start == '?'
       or jackal_url_pair == '//' or jackal_url_scheme == 'mailto' or jackal_url_scheme == 'tel' -%}
   {{- jackal_url | escape -}}
 {%- elsif include.scope == 'umbrella' -%}

@@ -104,6 +104,7 @@ jobs:
       - name: Check the preview comment and build the gem
         run: |
           bundle exec ruby script/test-landing.rb
+          bundle exec ruby script/test-posts.rb
           bundle exec ruby script/test-post-summary.rb
           node --test script/*.test.cjs
           python3 script/test_prepare_site_input.py

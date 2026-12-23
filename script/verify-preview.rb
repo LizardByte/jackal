@@ -192,6 +192,8 @@ end
 catalog_entry = search_entries.find { |entry| entry.fetch("url") == "#{baseurl}/catalog/" }
 abort "Missing data in search" unless catalog_entry&.fetch("text")&.include?("Sunshine")
 abort "Liquid in search" if catalog_entry.fetch("text").include?("site.data.catalog")
+abort "Missing catalog introduction" unless catalog_entry.fetch("text").include?("release links")
+abort "Markup in catalog search text" if catalog_entry.fetch("text").include?("href")
 abort "Search index is missing pages" unless search_paths.include?("#{baseurl}/about/")
 
 feed = read_page(site_dir, "feed.xml")

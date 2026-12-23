@@ -23,6 +23,9 @@ Dir.mktmpdir("jackal-landing") do |dir|
         footer:
           links:
             - {label: Support, url: /support/, scope: umbrella}
+            - {label: Project, url: '/go/?to=https://example.org'}
+            - {label: Parent, url: '/go/?to=https://example.org', scope: umbrella}
+            - {label: Section, url: '/go/#https://example.org'}
       hero:
         layout: #{layout}
         image: {src: /banner.jpg, alt: "Sunrise & mountains"}
@@ -55,6 +58,8 @@ Dir.mktmpdir("jackal-landing") do |dir|
       abort "Expected one accessible description of the device scene"
     end
     [marker, "hero--#{layout}", 'class="header-action"', 'href="#install"', 'href="/parent/support/"',
+     'href="/parent/example/go/?to=https://example.org"', 'href="/parent/go/?to=https://example.org"',
+     'href="/parent/example/go/#https://example.org"',
      'data-default-theme="dark"', 'class="steps"', "Films &amp; shows", 'data-external-links-new-tab="false"',
      "/parent/example/assets/jackal/palettes/coral.css", "/parent/example/assets/jackal/platforms.svg?v=",
      '#android"'].each do |fragment|

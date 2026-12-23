@@ -1,5 +1,8 @@
-{% assign authors = page.authors | default: page.author %}
-{% if authors %}
+{% assign authors = page.authors %}
+{% if authors == nil and page.author %}
+  {% assign authors = '' | split: '' | push: page.author %}
+{% endif %}
+{% if authors.size > 0 %}
   <ul class="jackal-authors" aria-label="Authors">
     {% for author in authors %}
       {% assign profile = site.data.authors[author] | default: author %}

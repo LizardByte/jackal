@@ -5,7 +5,7 @@ layout: page
 {% for entry in site.tags %}
   {% assign tag_names = tag_names | push: entry[0] %}
 {% endfor %}
-{% assign groups = tag_names | sort | group_by_exp: 'tag', 'tag | strip | downcase' | sort: 'name' %}
+{% assign groups = tag_names | sort_natural | group_by_exp: 'tag', 'tag | strip | downcase' | sort: 'name' %}
 <ul class="jackal-tags">
   {% for group in groups %}
     <li><a href="#{{ group.name | url_encode | replace: '+', '%20' | escape }}">{{ group.items.first | escape }}</a></li>

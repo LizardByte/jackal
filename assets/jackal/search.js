@@ -9,7 +9,7 @@
   function renderResults(index, terms) {
     let count = 0;
     for (const entry of index) {
-      const text = [entry.title, entry.description, entry.text, ...(entry.tags ?? [])].join(' ').toLowerCase();
+      const text = [entry.title, entry.description, entry.text].concat(entry.tags ?? []).join(' ').toLowerCase();
       if (!terms.every(term => text.includes(term))) continue;
 
       const url = new URL(entry.url, location.href);
@@ -61,13 +61,14 @@
   input.value = params.get('q') ?? '';
   if (input.value) void search(input.value);
   input.addEventListener('input', () => {
-    if (input.value) return;
     searchId += 1;
-    const url = new URL(location.href);
-    url.searchParams.delete('q');
-    history.replaceState(null, '', url);
     results.replaceChildren();
     message.value = '';
+    const url = new URL(location.href);
+    if (url.searchParams.has('q')) {
+      url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    }
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
