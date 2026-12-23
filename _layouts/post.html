@@ -3,14 +3,8 @@ layout: jackal
 ---
 <article class="jackal-wrap jackal-reading{% if page.full_width or page['full-width'] %} jackal-full-width{% endif %}">
   {% include jackal/page-header.html %}
-  <p class="jackal-meta">
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date_to_string }}</time>
-    {% if page.reading_time or page.readtime %}
-      {% assign words = content | strip_html | number_of_words %}
-      {% assign minutes = words | plus: 199 | divided_by: 200 | at_least: 1 %}
-      <span> · {{ minutes }} min read</span>
-    {% endif %}
-  </p>
+  {% assign read_time = page.reading_time | default: page.readtime %}
+  {% include jackal/post-meta.html post=page body=content reading_time=read_time %}
   {% include jackal/authors.html %}
   {% include jackal/github-badges.html %}
   {% include jackal/prose.html content=content %}

@@ -1,6 +1,8 @@
 ---
 layout: post
 title: Markdown showcase
+subtitle: A morning hike along the creek
+last_updated: 2026-01-05
 description: A sample field note with headings, lists, a table, code, an image, and a footnote.
 authors:
   - name: Jackal maintainers

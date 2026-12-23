@@ -133,6 +133,12 @@ require_fragment(showcase, %(href="#{baseurl}/assets/jackal/social.svg#bluesky")
 require_fragment(showcase, 'data-code-dark="slate"')
 
 blog = read_page(site_dir, "blog/index.html")
+showcase_row = blog[%r{<article class="jackal-post-card">.*?</article>}m].to_s
+["Markdown showcase", "A morning hike along the creek", "Jackal maintainers", "Trail Ledger",
+ " min read", "Read more", "January 2, 2026", "January 5, 2026"].each do |detail|
+  require_fragment(showcase_row, detail)
+end
+require_fragment(showcase, "January 5, 2026")
 require_fragment(blog, 'class="jackal-post-thumbnail"')
 require_fragment(blog, 'class="jackal-post-list"')
 if paginated

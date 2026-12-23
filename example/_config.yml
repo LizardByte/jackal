@@ -18,6 +18,12 @@ jackal:
   search: /search/
   tags: /tags/
   share: true
+  date_format: "%B %-d, %Y"
+  blog:
+    show_authors: true
+    show_reading_time: true
+    show_subtitle: true
+    show_read_more: true
   code:
     light: ayu
     dark: slate
