@@ -8,8 +8,10 @@ cover_fit: contain
 cover:
   - src: /assets/example/maple-makers-preview.jpg
     alt: The Maple Makers site
+    caption: Maple Makers shares workshop dates and membership details.
   - src: /assets/example/trail-ledger-preview.jpg
     alt: The Trail Ledger site
+    caption: Trail Ledger keeps route notes and field guides together.
 ---
 
 Each project can publish its own website and choose its own colors, navigation, and content.

@@ -105,11 +105,17 @@ unless you set a separate share image.
 cover:
   - src: /assets/ridge.jpg
     alt: Morning light over the ridge
+    caption: Looking east from the first rest stop.
   - src: /assets/creek.jpg
     alt: The creek below the bridge
 ```
 
-Use `cover_alt` for a single path. The default crops the artwork to fill the
+Use `cover_alt` and `cover_caption` for a single path. A caption belongs to
+its slide and moves with it, including when scrolling by touch. Captions
+are visible text and do not replace alternative text. A legacy `cover-img`
+list can still use entries like `- /assets/ridge.jpg: View from the pass`.
+
+The default crops the artwork to fill the
 banner. Set `cover_fit: contain` to show a whole graphic or logo.
 
 Multiple covers advance every five seconds and loop back to the first image.

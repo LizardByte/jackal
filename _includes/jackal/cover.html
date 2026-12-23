@@ -3,9 +3,14 @@
   <figure data-carousel-track>
     {% for cover in jackal_covers %}
       {% assign jackal_cover_count = forloop.length %}
-      {% assign source = cover.src | default: cover %}
+      {% comment %}Older cover-img lists use one path-to-caption mapping per slide.{% endcomment %}
+      {% assign source = cover.src | default: cover.first.first | default: cover %}
+      {% assign caption = cover.caption | default: page.cover_caption %}
+      {% if cover.src == nil and cover.first %}{% assign caption = cover.first.last %}{% endif %}
+      {% if caption %}<figure class="jackal-cover-slide">{% endif %}
       <img src="{% include jackal/url.html url=source %}" alt="{{ cover.alt | default: page.cover_alt | escape }}"
            {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+      {% if caption %}<figcaption>{{ caption | escape }}</figcaption></figure>{% endif %}
     {% endfor %}
   </figure>
   {% if jackal_cover_count > 1 or page.dynamic_cover %}
