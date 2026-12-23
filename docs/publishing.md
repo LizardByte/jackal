@@ -170,7 +170,16 @@ if it has two variants of a tag. Dates use `jackal.date_format`.
 
 The theme control uses monitor, sun, and moon icons for System, Light, and Dark.
 One button cycles through all three modes. Set `jackal.code.light` and `jackal.code.dark` independently to
-`default`, `ayu`, or `slate`. A page can override either under `code`.
+`default`, `ayu`, `slate`, `paper`, `midnight`, `contrast-light`, or `contrast-dark`.
+The default follows the site palette. For higher contrast use the following
+pair. A page can override either mode under `code` in its front matter.
+
+```yaml
+jackal:
+  code:
+    light: contrast-light
+    dark: contrast-dark
+```
 
 ## Covers and screenshot galleries
 
