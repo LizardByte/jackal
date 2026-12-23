@@ -4,6 +4,8 @@
 @import url("./landing/sections.css") layer(sections);
 
 @layer foundation {
+  .jackal-icon, [data-lucide] { width: 1em; height: 1em; vertical-align: -.1em; }
+
   @font-face {
   font-family: Manrope;
   src: url("./fonts/manrope.woff2") format("woff2");

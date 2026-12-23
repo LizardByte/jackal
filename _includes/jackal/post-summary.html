@@ -1,18 +1,38 @@
-{% assign summary = include.post.description | default: include.post.excerpt | strip_html | normalize_whitespace %}
+{% assign excerpt = include.post.excerpt | strip %}
+{% assign summary = include.post.description | default: excerpt | strip_html | normalize_whitespace %}
 {% assign words = summary | number_of_words %}
-{% if include.post.description == nil and words < 8 %}
-  {% comment %}A heading or callout can be the entire first Markdown block.{% endcomment %}
-  {% assign paragraphs = include.post.content | split: '<p>' %}
-  {% for paragraph in paragraphs offset:1 %}
-    {% assign candidate = paragraph | split: '</p>' | first | strip_html | normalize_whitespace %}
-    {% assign count = candidate | number_of_words %}
-    {% if count >= 8 %}
-      {% assign summary = candidate %}
-      {% break %}
+{% assign start = excerpt | slice: 0, 3 %}
+{% if include.post.description == nil %}
+  {% if words < 7 or start contains '<h' or start == '<ul' or start == '<ol' %}
+    {% comment %}Headings, callouts and changelogs can be the entire first Markdown block.{% endcomment %}
+    {% assign first_block = excerpt | split: '<p>' | first %}
+    {% if first_block contains '<li>' %}
+      {% assign items = first_block | split: '<li>' %}
+      {% capture summary %}
+        {% for item in items offset:1 limit:2 %}
+          {% unless forloop.first %} · {% endunless %}
+          {{ item | split: '</li>' | first | strip_html | strip }}
+        {% endfor %}
+      {% endcapture %}
+      {% assign summary = summary | normalize_whitespace | strip %}
+    {% else %}
+      {% assign paragraphs = include.post.content | split: '<p>' %}
+      {% for paragraph in paragraphs offset:1 %}
+        {% assign candidate = paragraph | split: '</p>' | first | strip_html | normalize_whitespace %}
+        {% assign prefix = candidate | slice: 0, 2 %}
+        {% if prefix == '[!' %}
+          {% assign candidate = candidate | split: ']' | shift | join: ']' | strip %}
+        {% endif %}
+        {% assign count = candidate | number_of_words %}
+        {% if count >= 7 %}
+          {% assign summary = candidate %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
     {% endif %}
-  {% endfor %}
-  {% if summary == empty %}
-    {% assign summary = include.post.content | strip_html | normalize_whitespace %}
+    {% if summary == empty %}
+      {% assign summary = include.post.content | strip_html | normalize_whitespace %}
+    {% endif %}
   {% endif %}
 {% endif %}
 {% assign summary = summary | truncatewords: include.limit, '…' %}

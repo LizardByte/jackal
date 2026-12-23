@@ -1,6 +1,9 @@
 const OWNER_REPO = /^[A-Za-z0-9_.-]+$/;
 const SHA = /^[a-f0-9]{40}$/;
 const POSITIVE_INTEGER = /^[1-9][0-9]*$/;
+// The server configuration is fixed. The downloaded site is only mounted as read-only content.
+const PREVIEW_SERVER = "echo 'server { listen 80; root /usr/share/nginx/html; error_page 404 /404.html; }' " +
+  "> /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'";
 const MARKER = '<!-- jackal-preview -->';
 
 function getMainArtifact(sha, attempt) {
@@ -17,7 +20,7 @@ function formatPreview({ owner, repo }, runId, sha, attempt) {
   const artifact = getMainArtifact(sha, attempt);
   const download = `gh run download ${runId} --repo ${owner}/${repo} --name ${artifact}`;
   const serve = 'docker run --rm -p 127.0.0.1:8080:80 ' +
-    '--mount "type=bind,source=$preview,target=/usr/share/nginx/html,readonly" nginx:alpine';
+    `--mount "type=bind,source=$preview,target=/usr/share/nginx/html,readonly" nginx:alpine sh -c "${PREVIEW_SERVER}"`;
   const unpackPowerShell = '$archive = Join-Path $preview ".jackal-preview.tar"; ' +
     'if (Test-Path -LiteralPath $archive) { ' +
     'New-Item -ItemType Directory -Path "$preview/site" | Out-Null; ' +
@@ -78,24 +81,18 @@ async function findPreviewAttempt(github, repository, runId, sha, attempt) {
 }
 
 async function reportPreview({ github, context }) {
-  const { repo: repository, payload, runId: currentRunId } = context;
+  const { repo: repository, payload } = context;
   const run = payload.workflow_run;
-  const pull = payload.pull_request;
-  if (run && (run.event !== 'pull_request' || run.conclusion !== 'success')) return;
-  if (!run && (!pull || pull.head.repo.id !== pull.base.repo.id)) return;
+  if (run?.event !== 'pull_request' || run.conclusion !== 'success') return;
 
-  const headRepository = run ? run.head_repository : pull.head.repo;
-  if (!headRepository) return;
-  const sha = run?.head_sha ?? pull.head.sha;
-  const runId = run?.id ?? currentRunId;
-  const attempt = await findPreviewAttempt(github, repository, runId, sha,
-    run?.run_attempt ?? process.env.GITHUB_RUN_ATTEMPT);
+  const { head_repository: headRepository, head_branch: head, head_sha: sha, id: runId } = run;
+  if (!headRepository || !head) return;
+  const attempt = await findPreviewAttempt(github, repository, runId, sha, run.run_attempt);
   if (!attempt) return;
 
   // Fork PRs can be absent from workflow_run.pull_requests. Resolve them by
   // the actual head repository, branch and commit, never by an artifact field.
-  const head = run?.head_branch ?? pull.head.ref;
-  const candidates = pull ? [pull] : await github.paginate(github.rest.pulls.list, {
+  const candidates = await github.paginate(github.rest.pulls.list, {
     ...repository, state: 'open', head: `${headRepository.owner.login}:${head}`,
   });
   const body = formatPreview(repository, runId, sha, attempt);
@@ -115,4 +112,4 @@ async function reportPreview({ github, context }) {
   }
 }
 
-module.exports = { formatPreview, reportPreview };
+module.exports = { PREVIEW_SERVER, formatPreview, reportPreview };

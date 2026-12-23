@@ -8,8 +8,8 @@
         {% assign style = 'text-link' %}
       {% endif %}
       <a class="{{ style | escape }}" href="{% include jackal/url.html url=action.url scope=action.scope %}">
-        {%- if action.icon and include.hero != true and site.jackal.icon_include -%}
-          {% include {{ site.jackal.icon_include }} name=action.icon %}
+        {%- if action.icon and include.hero != true -%}
+          {% include jackal/icon.html name=action.icon library=action.icon_library style=action.icon_style %}
         {%- endif -%}
         {{- action.label | escape -}}
         {%- if action.icon and include.hero -%}

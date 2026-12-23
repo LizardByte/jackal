@@ -12,9 +12,11 @@ const run = {
 };
 const artifact = `jackal-preview-${commit}-2`;
 
-function workflowRun({ artifacts = [{ name: artifact, expired: false }], comments = [], current = pull } = {}) {
+function workflowRun({
+  artifacts = [{ name: artifact, expired: false }], comments = [], candidate = pull, current = candidate,
+} = {}) {
   const calls = [];
-  const context = { repo: repository, payload: { workflow_run: run } };
+  const context = { repo: repository, payload: { workflow_run: { ...run, head_repository: candidate.head.repo } } };
   const github = {
     rest: {
       actions: { listWorkflowRunArtifacts: () => {} },
@@ -32,8 +34,8 @@ function workflowRun({ artifacts = [{ name: artifact, expired: false }], comment
         return args.name ? artifacts.filter(item => item.name === args.name) : artifacts;
       }
       if (endpoint === this.rest.pulls.list) {
-        assert.equal(args.head, 'contributor:add-data');
-        return [pull, { ...pull, number: 13, head: { ...pull.head, repo: { id: 8 } } }];
+        assert.equal(args.head, candidate.head.repo.owner.login + ':add-data');
+        return [candidate, { ...pull, number: 13, head: { ...pull.head, repo: { id: 8 } } }];
       }
       assert.equal(args.issue_number, 12);
       return comments;
@@ -48,6 +50,7 @@ test('the local commands download one specific run attempt and mount it read-onl
   assert.equal(body.split(command).length - 1, 2);
   assert.match(body, /\b127\.0\.0\.1:8080:80\b/);
   assert.match(body, /target=\/usr\/share\/nginx\/html,readonly/);
+  assert.equal(body.split('error_page 404 /404.html').length - 1, 2);
   assert.ok(body.includes('tar -xf "$archive" -C "$preview/site"'));
   assert.ok(body.includes('tar -xf "$preview/.jackal-preview.tar" -C "$preview/site"'));
   assert.throws(() => formatPreview(repository, '45; echo wrong', commit, 2), /Invalid repository or run ID/);
@@ -90,4 +93,27 @@ test('only a previous preview comment owned by GitHub Actions is updated', async
   assert.equal(inputs.calls.length, 1);
   assert.equal(inputs.calls[0][0], 'update');
   assert.equal(inputs.calls[0][1].comment_id, 2);
+});
+
+test('same-repository builds also use the completed workflow and its artifacts', async () => {
+  const origin = { id: 10, owner: { login: repository.owner } };
+  const candidate = { ...pull, head: { ...pull.head, repo: origin } };
+  const inputs = workflowRun({ candidate });
+  await reportPreview(inputs);
+  assert.equal(inputs.calls.length, 1);
+  assert.equal(inputs.calls[0][1].issue_number, candidate.number);
+  assert.match(inputs.calls[0][1].body, /gh run download 45 /);
+});
+
+test('only successful pull request workflow runs can look up artifacts or comment', async () => {
+  const direct = { ...pull, base: { repo: fork } };
+  for (const payload of [
+    { pull_request: direct },
+    ...['push', 'schedule', 'workflow_dispatch'].map(event => ({ workflow_run: { ...run, event } })),
+    ...['failure', 'cancelled', null].map(conclusion => ({ workflow_run: { ...run, conclusion } })),
+    { workflow_run: { ...run, head_repository: null } },
+    { workflow_run: { ...run, head_branch: null } },
+  ]) {
+    await reportPreview({ github: {}, context: { repo: repository, payload } });
+  }
 });

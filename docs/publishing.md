@@ -14,6 +14,10 @@ permalink, plus a title for HTML pages. See the working files in the [example si
 | `tags.html`         | `tags`         | `/tags/`             | `jackal.tags: /tags/`                 |
 | `404.html`          | `404`          | `/404.html`          | Excluded from search and sitemap      |
 
+The `404` layout accepts an optional `image` URL or site-relative path and
+`image_alt` in front matter. The image is decorative by default. Jackal hides
+GIFs when the visitor prefers reduced motion.
+
 Set `site.url` to the public origin. URLs in metadata, the feed, and the sitemap
 include `baseurl`. `jackal.feed` adds the feed discovery link to the head.
 Add a link to search in your navigation if you publish it. Search covers titled
@@ -40,7 +44,8 @@ the feed description and the number of words in each entry's summary.
 
 The `blog` layout lists one post per row with an optional thumbnail on the right.
 It falls back to the first cover image. Set a post's `description` to choose the
-preview text. Otherwise Jackal uses the excerpt or the first substantial paragraph.
+preview text. Otherwise Jackal uses the excerpt, skips introductory headings
+and callout markers, and previews the first two items of a leading list.
 `excerpt_length` defaults to 32 words, with a 220-character cap.
 
 For pagination, enable `jekyll-paginate` under `plugins` and put the blog layout
@@ -160,8 +165,26 @@ scripts:
     type: module
 ```
 
-Set `jackal.icon_include` to the name of a local include that renders
-`include.name` to enable an `icon` on the introduction, its actions and notices.
+### Icons
+
+Use `jackal/icon.html` next to a visible label. The [catalog](../example/catalog/index.html)
+uses both libraries. Jackal loads the pinned library from jsDelivr only on
+pages that use it. Lucide icons in HTML templates are ready to clone.
+
+```liquid
+{% include jackal/icon.html name="git-fork" %} Forks
+{% include jackal/icon.html library="fontawesome" name="star" style="regular" %} Stars
+```
+
+Choose `lucide` (the default) or `fontawesome` with `jackal.icon_library` in
+`_config.yml` or `icon_library` in page front matter. Intro and action icons
+accept the same option. Use names from the selected library. Font Awesome
+Free supports `solid` (default), `regular` and `brands` where available.
+Setting a library also enables notice icons. A custom `jackal.icon_include`
+still takes precedence unless the include explicitly selects a library.
+
+### Asset URLs
+
 Jackal adds a build timestamp to local stylesheet and platform icon URLs.
 Remote styles and URLs with a query string or fragment keep their original URLs.
 

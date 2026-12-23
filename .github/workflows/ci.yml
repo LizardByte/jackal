@@ -50,25 +50,17 @@ jobs:
 
       - name: Test the Docker preview
         run: |
+          server=$(node -p "require('./script/preview.cjs').PREVIEW_SERVER")
           container=$(docker run --rm -d -p 127.0.0.1:8080:80 \
-            --mount "type=bind,source=$RUNNER_TEMP/preview,target=/usr/share/nginx/html,readonly" nginx:alpine)
+            --mount "type=bind,source=$RUNNER_TEMP/preview,target=/usr/share/nginx/html,readonly" nginx:alpine sh -c "$server")
           trap 'docker stop "$container" >/dev/null' EXIT
           curl --retry 5 --retry-all-errors -fsS http://127.0.0.1:8080/ -o "$RUNNER_TEMP/preview-index.html"
           grep -F 'href="/examples/"' "$RUNNER_TEMP/preview-index.html"
           curl -fsS http://127.0.0.1:8080/blog/markdown-showcase/ | grep 'Markdown showcase'
           curl -fsS http://127.0.0.1:8080/catalog/index.json | grep 'SunshineStream'
-
-  comment-preview:
-    name: Post the preview command
-    if: >-
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.head.repo.id == github.event.pull_request.base.repo.id
-    needs: verify-preview
-    uses: ./.github/workflows/jekyll-preview-comment.yml
-    permissions:
-      contents: read
-      actions: read
-      pull-requests: write
+          status=$(curl -sS -o "$RUNNER_TEMP/missing.html" -w '%{http_code}' http://127.0.0.1:8080/missing/)
+          test "$status" = 404
+          cmp "$RUNNER_TEMP/preview/404.html" "$RUNNER_TEMP/missing.html"
 
   compatibility:
     name: Check Jekyll 3 compatibility
@@ -106,10 +98,12 @@ jobs:
           bundle exec ruby script/build-site.rb
           ruby script/verify-preview.rb "$RUNNER_TEMP/jackal-preview/previews/42/ThemerrDB" \
             /previews/42/ThemerrDB /previews/42 https://preview.example.org
+          cmp "$RUNNER_TEMP/jackal-preview/404.html" "$RUNNER_TEMP/jackal-preview/previews/42/ThemerrDB/404.html"
           grep -F 'url=/previews/42/ThemerrDB/' "$RUNNER_TEMP/jackal-preview/index.html"
 
       - name: Check the preview comment and build the gem
         run: |
+          bundle exec ruby script/test-post-summary.rb
           node --test script/*.test.cjs
           python3 script/test_prepare_site_input.py
           gem build jekyll-theme-jackal.gemspec

@@ -11,7 +11,7 @@ js:
 <p>This example uses release links for the projects featured in the <a href="{{ '/examples/' | relative_url }}">examples gallery</a>.</p>
 <div class="jackal-catalog-toolbar" hidden data-catalog-toolbar>
   <div>
-    <label for="catalog-query">Search by project or organization</label>
+    <label for="catalog-query">{% include jackal/icon.html name="search" %} Search by project or organization</label>
     <input id="catalog-query" class="jackal-input" type="search" data-catalog-search>
   </div>
   <output data-catalog-status></output>
@@ -20,7 +20,7 @@ js:
   <table class="jackal-table">
     <caption class="jackal-sr-only">Project release links</caption>
     <thead>
-      <tr><th scope="col">Project</th><th scope="col">Organization</th><th scope="col">Releases</th></tr>
+      <tr><th scope="col">Project</th><th scope="col">Organization</th><th scope="col">{% include jackal/icon.html library="fontawesome" name="tag" %} Releases</th></tr>
     </thead>
     <tbody>
       {% for project in site.data.catalog %}

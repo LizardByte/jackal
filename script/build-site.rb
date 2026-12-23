@@ -37,6 +37,9 @@ else
   site_path = File.join(preview, *segments)
   FileUtils.mkdir_p(File.dirname(site_path))
   FileUtils.mv(destination, site_path)
+  # Nginx uses one error_page path for root and project previews.
+  error_page = File.join(site_path, "404.html")
+  FileUtils.cp(error_page, preview) if File.file?(error_page)
   File.write(File.join(preview, "index.html"), <<~HTML)
     <!doctype html>
     <html lang="en">

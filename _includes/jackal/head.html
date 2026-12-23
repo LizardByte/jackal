@@ -52,6 +52,10 @@
   {% if page.layout != 'landing' or page.sections %}
     <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/jackal.css' asset=true %}">
   {% endif %}
+  {% if content contains 'jackal-icon fa-' %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"
+          integrity="sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS" crossorigin="anonymous">
+  {% endif %}
   {% if jackal_has_search %}
     <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/clear-search.css' asset=true %}">
   {% endif %}

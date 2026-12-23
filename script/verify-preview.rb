@@ -147,6 +147,8 @@ require_fragment(archive, %(href="#{baseurl}/#{showcase_path}"))
 not_found = read_page(site_dir, "404.html")
 require_fragment(not_found, 'name="robots" content="noindex"')
 require_fragment(not_found, '<h1>Page not found</h1>')
+require_fragment(not_found, 'class="jackal-error-copy"')
+require_fragment(not_found, 'class="jackal-error-image" src="https://app.lizardbyte.dev/assets/img/404.gif"')
 require_fragment(not_found, %(href="#{baseurl}/">Return home</a>))
 require_fragment(not_found, %(href="#{baseurl}/search/"))
 search = read_page(site_dir, "search/index.html")
@@ -238,6 +240,13 @@ require_fragment(catalog, 'class="jackal-wrap jackal-catalog jackal-full-width"'
 require_fragment(catalog, 'class="jackal-prose"')
 require_fragment(catalog, 'data-catalog-toolbar')
 require_fragment(catalog, "Download catalog JSON")
+require_fragment(catalog, 'data-lucide="search"')
+require_fragment(catalog, 'class="jackal-icon fa-solid fa-tag"')
+require_fragment(catalog, %(src="#{baseurl}/assets/jackal/lucide-init.js?v=#{version}"))
+%w[lucide@ @fortawesome/fontawesome-free@].each do |library|
+  require_fragment(catalog, library)
+  abort "Unnecessary icon library on home page" if home.include?(library)
+end
 
 orgs = JSON.parse(File.read(File.join(site_dir, "catalog/index.json"))).map { |entry| entry.fetch("organization") }
 abort "Catalog JSON contains unexpected organizations" unless orgs.sort == %w[KokoStreamTV SunshineStream Themerr]
@@ -247,7 +256,7 @@ abort "Catalog JSON contains unexpected organizations" unless orgs.sort == %w[Ko
    assets/example/jackal.svg assets/example/catalog.js assets/example/sunshine.js assets/example/sunshine-brand.css
    assets/example/themerr-brand.css assets/example/koko-brand.css assets/example/maple-makers.css
    assets/example/trail-ledger.css assets/example/jackal-theme.jpg assets/jackal/search.js
-   assets/jackal/clear-search.js assets/jackal/clear-search.css
+   assets/jackal/clear-search.js assets/jackal/clear-search.css assets/jackal/lucide-init.js
    assets/example/maple-makers-preview.jpg assets/example/trail-ledger-preview.jpg assets/jackal/social.svg
    assets/jackal/carousel.js assets/jackal/lightbox.js assets/jackal/lightbox.css assets/jackal/cover.css
    assets/jackal/links.js].each do |path|

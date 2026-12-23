@@ -88,17 +88,22 @@ starting Docker.
 Open the CI run summary and copy the PowerShell or Bash/Zsh command. GitHub CLI
 downloads the files built from the exact PR head commit and run attempt. Docker
 serves those files through Nginx at `http://127.0.0.1:8080`. For projects with a
-`baseurl`, the local root redirects to the same subpath used on Pages. Stop the
+`baseurl`, the local root redirects to the same subpath used on Pages. Visiting
+a missing path shows the site's `404.html` with HTTP status 404. Stop the
 container with Ctrl+C. The downloaded files remain in the temporary directory
 named by the command's `preview` variable. Artifacts are available for up to
 14 days.
 
 ### Put the command on the PR
 
-Add this second workflow to the site's default branch. Set `workflows` to the
-first workflow's `name`. The reporter looks up the rendered artifact and
-updates one comment on the matching PR. It uses the default-branch workflow,
-including when the build came from a fork.
+Save this second workflow as `.github/workflows/preview-comment.yml`. Set
+`workflows` to the build workflow's exact `name` and pin both calls to the
+same Jackal revision. Only a successful pull request build can update the
+comment, including a build from a fork. Pushes, schedules and manual runs skip it.
+
+GitHub reads [workflow_run listeners](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run)
+from the default branch. Until the listener is merged, use the command in the
+build summary. Keep comment permissions out of the build workflow.
 
 ```yaml
 name: Website preview comment

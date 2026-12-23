@@ -2,7 +2,7 @@
 layout: jackal
 ---
 <section class="jackal-wrap jackal-error">
-  <div class="jackal-error-card">
+  <div class="jackal-error-copy">
     <p class="jackal-error-code">404</p>
     <h1>{{ page.title | default: 'Page not found' | escape }}</h1>
     <p class="jackal-lede">{{ page.description | default: 'The page may have moved or the address may be incorrect.' | escape }}</p>
@@ -13,4 +13,7 @@ layout: jackal
       {% endif %}
     </div>
   </div>
+  {% if page.image %}
+    <img class="jackal-error-image" src="{% include jackal/url.html url=page.image %}" alt="{{ page.image_alt | default: '' | escape }}">
+  {% endif %}
 </section>
