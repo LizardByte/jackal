@@ -95,7 +95,19 @@
     window.matchMedia('(max-width: 64rem)').addEventListener('change', () => setOpen(false));
   }
 
-  function setupHeader() {
+  function setupPinnedHeader() {
+    const header = document.querySelector('.site-header[data-pin-navbar]');
+    if (!header) return;
+    function updateHeight() {
+      root.style.setProperty('--jackal-navbar-height', `${header.offsetHeight}px`);
+    }
+    updateHeight();
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(updateHeight).observe(header, { box: 'border-box' });
+    }
+  }
+
+  function setupCompactHeader() {
     const header = document.querySelector('[data-compact-on-scroll]');
     if (!header) return;
     const rootStyle = getComputedStyle(root);
@@ -111,7 +123,6 @@
 
   applyTheme();
   document.addEventListener('DOMContentLoaded', () => {
-    setupHeader();
     const select = document.querySelector('[data-jackal-theme-select]');
     if (select) {
       select.addEventListener('change', () => saveMode(select.value));
@@ -126,5 +137,7 @@
     updateControls();
     system.addEventListener('change', applyTheme);
     setupMenu();
+    setupCompactHeader();
+    setupPinnedHeader();
   });
 })();

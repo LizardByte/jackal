@@ -5,9 +5,12 @@ const vm = require('node:vm');
 
 const script = readFileSync(require.resolve('../assets/jackal/landing/theme.js'), 'utf8');
 
-function loadTheme(elements, rem = 16) {
+function loadTheme(elements, rem = 16, globals = {}) {
   const document = Object.assign(new EventTarget(), {
-    documentElement: { dataset: {} },
+    documentElement: {
+      dataset: {},
+      style: { setProperty(name, value) { this[name] = value; } },
+    },
     querySelector: selector => elements[selector],
     querySelectorAll: () => [],
     getElementById: () => null,
@@ -22,6 +25,7 @@ function loadTheme(elements, rem = 16) {
     window,
     localStorage: { getItem: key => localStorage.get(key), setItem: (key, value) => localStorage.set(key, value) },
     getComputedStyle: () => ({ fontSize: `${rem}px` }),
+    ...globals,
   });
   document.dispatchEvent(new Event('DOMContentLoaded'));
   return { document, window, localStorage };
@@ -42,6 +46,24 @@ test('the theme dropdown leaves a custom navbar select with the same class alone
   assert.equal(document.documentElement.dataset.theme, 'light');
   assert.equal(localStorage.get('jackal-color-mode'), 'light');
   assert.equal(language.value, 'en');
+});
+
+test('pinned navigation tracks its full height even when compacting is disabled', () => {
+  const header = { offsetHeight: 220 };
+  let resize;
+  class ResizeObserver {
+    constructor(callback) { resize = callback; }
+    observe(target, options) {
+      assert.equal(target, header);
+      assert.equal(options.box, 'border-box');
+    }
+  }
+  const { document } = loadTheme({ '.site-header[data-pin-navbar]': header }, 16, { ResizeObserver });
+  const { style } = document.documentElement;
+  assert.equal(style['--jackal-navbar-height'], '220px');
+  header.offsetHeight = 89;
+  resize();
+  assert.equal(style['--jackal-navbar-height'], '89px');
 });
 
 test('a short page stays compact when shrinking the header reduces its scroll range', () => {
