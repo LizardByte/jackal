@@ -213,7 +213,8 @@ A page, catalog or post can set `callout: sponsor`, select another name
 or use `callout: false` to opt out. Custom layouts can use
 `{% include jackal/callout.html name="sponsor" %}`. Actions use the same
 site-relative and umbrella links as other sections. The [About page](example/about.md)
-shows a setup guide instead of a donation link.
+shows a [setup guide callout](docs/named-callout.png) that fills the article column.
+Callouts in `home` and `product` sections keep their usual width and side gutters.
 
 ## Layouts
 

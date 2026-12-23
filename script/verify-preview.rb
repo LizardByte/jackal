@@ -69,6 +69,7 @@ require_fragment(home, %(href="#{baseurl}/assets/jackal/social.svg#rss"))
 
 about = read_page(site_dir, "about/index.html")
 require_fragment(about, "jackal-section--callout")
+require_fragment(about, "jackal-section--named-callout")
 require_fragment(about, "Try Jackal on your site")
 require_fragment(about, %(href="#{baseurl}/getting-started/">Read the setup guide))
 guide = read_page(site_dir, "getting-started/index.html")

@@ -7,7 +7,9 @@
     {% include jackal/faq-split.html section=jackal_section items=section_items %}
     {% continue %}
   {% endif %}
-  <section class="jackal-wrap jackal-section{% if include.landing %} section{% endif %}{% if section_type == 'callout' %} jackal-section--callout{% endif %}"
+  <section class="jackal-wrap jackal-section{% if include.landing %} section{% endif %}
+                  {%- if section_type == 'callout' %} jackal-section--callout{% endif %}
+                  {%- if include.callout %} jackal-section--named-callout{% endif %}"
            {% if jackal_section.id %}id="{{ jackal_section.id | escape }}"{% endif %}>
     {% if include.landing %}<div class="section-heading--editorial">{% endif %}
       {% if jackal_section.eyebrow %}<p class="eyebrow">{{ jackal_section.eyebrow | escape }}</p>{% endif %}
