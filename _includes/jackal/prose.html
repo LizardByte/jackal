@@ -5,3 +5,4 @@
 {% for hook in page.after_content %}
   {% include {{ hook }} %}
 {% endfor %}
+{% if page.callout %}{% include jackal/callout.html name=page.callout %}{% endif %}

@@ -55,3 +55,11 @@ jackal:
     - label: About Jackal
       url: /about/
   copyright: LizardByte
+  callouts:
+    start:
+      title: Try Jackal on your site
+      description: Start with a local preview and choose the layouts your project needs.
+      actions:
+        - label: Read the setup guide
+          url: /getting-started/
+          primary: true

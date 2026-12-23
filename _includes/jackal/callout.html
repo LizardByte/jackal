@@ -1,0 +1,5 @@
+{% assign callout = site.jackal.callouts[include.name] %}
+{% if callout %}
+  {% assign blocks = '' | split: '' | push: callout %}
+  {% include jackal/sections.html sections=blocks callout=true %}
+{% endif %}

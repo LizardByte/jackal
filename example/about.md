@@ -2,6 +2,7 @@
 layout: page
 title: About Jackal
 permalink: /about/
+callout: start
 ---
 
 Jackal is a Jekyll theme for project sites, community homepages, blogs, and catalogs.

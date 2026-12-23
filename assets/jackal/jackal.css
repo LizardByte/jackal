@@ -90,6 +90,7 @@
 .jackal-section-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .jackal-section h2 + .jackal-lede { margin-top: -0.6rem; }
 
+.jackal-prose ~ .jackal-section--callout { margin-top: 2rem; width: 100%; }
 .jackal-section--callout {
   width: min(calc(100% - 2 * var(--jackal-landing-gutter)), calc(var(--jackal-landing-width) - 2 * var(--jackal-landing-gutter)));
   padding: clamp(1.5rem, 5vw, 3rem);
