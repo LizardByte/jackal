@@ -134,6 +134,40 @@ jackal:
     - /assets/css/site.css
 ```
 
+### Branding overrides
+
+Override individual palette colors in the site or organization config.
+Unspecified colors continue to use the selected palette.
+
+```yaml
+jackal:
+  colors:
+    light:
+      background: "#f5f5f5"
+      accent: "#00628a"
+    dark:
+      background: "#303436"
+      accent: "#66b3ff"
+  product:
+    logo: /assets/wordmark.svg
+    logo_only: true
+    round_logo: false
+  backgrounds:
+    footer: /assets/texture.jpg
+```
+
+Other color keys are `text`, `muted`, `accent-soft`, `surface`, `muted-surface`,
+`raised-surface`, `border`, `button`, `on-button` and `button-hover`. Check
+contrast in both modes. `logo_only` keeps the brand name for assistive
+technology and preserves the wordmark's proportions. Set `product.logo_size`
+and `product.footer.logo_size` to limit its height in pixels. With `round_logo`
+enabled, Jackal crops the image to a circle even when `logo_only` is set.
+Use `hide_logo: true` on a page for text alone.
+
+The `backgrounds` keys are `page`, `navbar` and
+`footer`. Page front matter can override individual entries or use
+`false` to remove an inherited image.
+
 ### Shared settings across pages and sites
 
 Put the logo, brand stylesheet, navigation, actions and footer under `jackal.product`

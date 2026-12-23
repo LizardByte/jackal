@@ -76,6 +76,9 @@
   {% if brand_styles %}
     <link rel="stylesheet" href="{% include jackal/url.html url=brand_styles asset=true %}">
   {% endif %}
+  {% if site.jackal.colors or site.jackal.backgrounds or page.backgrounds %}
+    {% include jackal/branding.html %}
+  {% endif %}
   {% include jackal/resources.html kind='style' resources=site.jackal.styles %}
   {% include jackal/resources.html kind='style' resources=page.styles %}
   {% for hook in page.head_extra %}{% include {{ hook }} %}{% endfor %}

@@ -3,12 +3,20 @@
 {%- assign jackal_brand_url = jackal_product.url | default: site.jackal.product.url | default: jackal_brand_home -%}
 {%- assign jackal_brand_name = jackal_product.name | default: site.jackal.product.name | default: site.jackal.name | default: site.title -%}
 {%- assign jackal_brand_logo = jackal_product.logo | default: site.jackal.product.logo | default: site.jackal.logo -%}
+{%- if page.hide_logo -%}{%- assign jackal_brand_logo = nil -%}{%- endif -%}
+{%- assign logo_only = jackal_product.logo_only -%}
+{%- if logo_only == nil -%}{%- assign logo_only = site.jackal.product.logo_only -%}{%- endif -%}
+{%- assign round_logo = jackal_product.round_logo -%}
+{%- if round_logo == nil -%}{%- assign round_logo = site.jackal.product.round_logo -%}{%- endif -%}
 <a class="brand" href="{% include jackal/url.html url=jackal_brand_url %}">
   {% if jackal_brand_logo %}
     <img src="{% include jackal/url.html url=jackal_brand_logo %}" width="{{ include.size | escape }}"
-         height="{{ include.size | escape }}" alt="">
+         height="{{ include.size | escape }}" alt=""
+         {% if round_logo %}data-round-logo
+         {% elsif logo_only %}data-wordmark style="--jackal-wordmark-height: {{ include.size | escape }}px"
+         {% endif %}>
   {% endif %}
-  <span>{{ jackal_product.wordmark | default: site.jackal.product.wordmark | default: jackal_brand_name | escape -}}
+  <span{% if logo_only and jackal_brand_logo %} class="jackal-visually-hidden"{% endif %}>{{ jackal_product.wordmark | default: site.jackal.product.wordmark | default: jackal_brand_name | escape -}}
     {%- assign suffix = jackal_product.wordmark_suffix | default: site.jackal.product.wordmark_suffix -%}
     {%- if suffix -%}
       <span class="brand-period">{{ suffix | escape }}</span>
