@@ -1,0 +1,13 @@
+---
+jackal:
+  footer:
+    - label: Explore projects
+      url: https://app.lizardbyte.dev/
+    - label: Get support
+      url: https://app.lizardbyte.dev/support/
+    - label: Privacy
+      url: https://app.lizardbyte.dev/privacy/
+    - label: Terms
+      url: https://app.lizardbyte.dev/terms/
+    - label: Licenses
+      url: https://app.lizardbyte.dev/licenses/

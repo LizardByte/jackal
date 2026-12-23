@@ -1,0 +1,11 @@
+<div class="jackal-gallery" data-jackal-gallery="{{ include.label | default: 'Screenshots' | escape }}">
+  {% for image in include.items %}
+    {% assign thumbnail = image.thumbnail | default: image.src %}
+    {% assign thumbnail_alt = image.alt | default: image.caption | default: 'Screenshot' %}
+    <a href="{% include jackal/url.html url=image.src %}"
+       {% if image.dark_src %}data-dark-src="{% include jackal/url.html url=image.dark_src %}"{% endif %}
+       {% if image.caption %}data-caption="{{ image.caption | escape }}"{% endif %}>
+      <img src="{% include jackal/url.html url=thumbnail %}" loading="lazy" alt="{{ thumbnail_alt | escape }}">
+    </a>
+  {% endfor %}
+</div>

@@ -1,0 +1,35 @@
+---
+layout: catalog
+title: Release catalog
+description: A searchable catalog built from a Jekyll data file.
+search_data: catalog
+after-content:
+  - catalog-data-link.html
+js:
+  - /assets/example/catalog.js
+---
+<p>This example uses release links for the projects featured in the <a href="{{ '/examples/' | relative_url }}">examples gallery</a>.</p>
+<div class="jackal-catalog-toolbar" hidden data-catalog-toolbar>
+  <div>
+    <label for="catalog-query">{% include jackal/icon.html name="search" %} Search by project or organization</label>
+    <input id="catalog-query" class="jackal-input" type="search" data-catalog-search>
+  </div>
+  <output data-catalog-status></output>
+</div>
+<div class="jackal-table-wrap">
+  <table class="jackal-table">
+    <caption class="jackal-sr-only">Project release links</caption>
+    <thead>
+      <tr><th scope="col">Project</th><th scope="col">Organization</th><th scope="col">{% include jackal/icon.html library="fontawesome" name="tag" %} Releases</th></tr>
+    </thead>
+    <tbody>
+      {% for project in site.data.catalog %}
+        <tr data-catalog-row>
+          <td>{{ project.name | escape }}</td>
+          <td>{{ project.organization | escape }}</td>
+          <td><a href="{{ project.url | escape }}">View {{ project.name | escape }} releases</a></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

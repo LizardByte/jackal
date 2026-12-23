@@ -1,0 +1,18 @@
+{%- assign jackal_brand_home = '/' -%}
+{%- if page.layout == 'landing' -%}{%- assign jackal_brand_home = page.url -%}{%- endif -%}
+{%- assign jackal_brand_url = jackal_product.url | default: site.jackal.product.url | default: jackal_brand_home -%}
+{%- assign jackal_brand_name = jackal_product.name | default: site.jackal.product.name | default: site.jackal.name | default: site.title -%}
+{%- assign jackal_brand_logo = jackal_product.logo | default: site.jackal.product.logo | default: site.jackal.logo -%}
+<a class="brand" href="{% include jackal/url.html url=jackal_brand_url %}">
+  {% if jackal_brand_logo %}
+    <img src="{% include jackal/url.html url=jackal_brand_logo %}" width="{{ include.size | escape }}"
+         height="{{ include.size | escape }}" alt="">
+  {% endif %}
+  <span>{{ jackal_product.wordmark | default: site.jackal.product.wordmark | default: jackal_brand_name | escape -}}
+    {%- assign suffix = jackal_product.wordmark_suffix | default: site.jackal.product.wordmark_suffix -%}
+    {%- if suffix -%}
+      <span class="brand-period">{{ suffix | escape }}</span>
+    {%- endif -%}
+    <span class="jackal-visually-hidden"> home</span>
+  </span>
+</a>

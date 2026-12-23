@@ -1,0 +1,9 @@
+<ol class="steps">
+  {% for step in include.items %}
+    <li>
+      <span class="step-number" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+      <h3>{{ step.title | escape }}</h3>
+      {{ step.description | markdownify }}
+    </li>
+  {% endfor %}
+</ol>

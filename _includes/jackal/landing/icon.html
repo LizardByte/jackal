@@ -1,0 +1,10 @@
+{%- if include.name -%}
+  {%- assign jackal_icon_style = page.product.icon_style | default: site.jackal.product.icon_style -%}
+  {%- if include.name == 'external' or include.name == 'arrow' and include.directional != true -%}
+    {%- comment -%}Link arrows depend on the destination and are handled by links.js.{%- endcomment -%}
+  {%- elsif jackal_icon_style == 'glyph' -%}
+    <span aria-hidden="true">{% if include.name == 'arrow' %}→{% else %}↗{% endif %}</span>
+  {%- else -%}
+    <svg aria-hidden="true" class="icon{% if include.small %} small{% endif %}"><use href="#{{ include.name | escape }}"/></svg>
+  {%- endif -%}
+{%- endif -%}

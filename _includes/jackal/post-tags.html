@@ -1,0 +1,8 @@
+{% if include.tags.size > 0 and site.jackal.tags %}
+  <ul class="jackal-tags" aria-label="Tags">
+    {% assign groups = include.tags | group_by_exp: 'tag', 'tag | strip | downcase' %}
+    {% for group in groups %}
+      <li><a href="{{ site.jackal.tags | relative_url | escape }}#{{ group.name | url_encode | replace: '+', '%20' | escape }}">{{ group.items.first | escape }}</a></li>
+    {% endfor %}
+  </ul>
+{% endif %}

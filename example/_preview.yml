@@ -1,0 +1,5 @@
+---
+# Exercise pagination on the two-post nested preview.
+paginate: 1
+url: https://preview.example.org
+baseurl: /previews/42/ThemerrDB

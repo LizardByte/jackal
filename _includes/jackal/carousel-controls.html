@@ -1,0 +1,21 @@
+<div class="jackal-carousel-controls" data-carousel-controls hidden>
+  {% assign interval_seconds = include.interval | plus: 0 %}
+  {% if interval_seconds > 0 %}
+    <button type="button" class="button button-outline" data-carousel-interval="{{ interval_seconds }}"
+            aria-label="Pause slideshow">
+      <span data-pause aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h4v12H3zm6 0h4v12H9z"/></svg>
+      </span>
+      <span data-play aria-hidden="true" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1l11 7-11 7z"/></svg>
+      </span>
+    </button>
+  {% endif %}
+  <button type="button" class="button button-outline" data-carousel-prev>
+    <span aria-hidden="true">←</span><span class="jackal-visually-hidden">Previous image</span>
+  </button>
+  <output data-carousel-position></output>
+  <button type="button" class="button button-outline" data-carousel-next>
+    <span aria-hidden="true">→</span><span class="jackal-visually-hidden">Next image</span>
+  </button>
+</div>

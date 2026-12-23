@@ -1,0 +1,44 @@
+{% comment %}
+    credit: https://www.adamsdesk.com/posts/admonitions-jekyll
+{% endcomment %}
+
+{% if include.type.size > 0 and include.body.size > 0 %}
+    {% assign types = "
+        attention:Attention:triangle-alert:triangle-exclamation,
+        caution:Caution:shield-alert:shield-halved,
+        danger:Danger:octagon-alert:circle-exclamation,
+        error:Error:circle-x:circle-xmark,
+        hint:Hint:circle-question-mark:circle-question,
+        important:Important:flame:fire,
+        note:Note:pencil:pencil,
+        seealso:See also:book-open:book-open,
+        tip:Tip:lightbulb:lightbulb,
+        todo:TODO:list-checks:list-check,
+        warning:Warning:triangle-alert:triangle-exclamation" | split: "," %}
+    {% assign title = include.title | default: "" %}
+    {% assign icon = "" %}
+    {% for type in types %}
+        {% assign typeKeyVal = type | split: ":" %}
+        {% assign typeKey = typeKeyVal[0] | strip %}
+        {% if typeKey == include.type %}
+            {% assign library = page.icon_library | default: site.jackal.icon_library %}
+            {% if library == 'fontawesome' %}
+                {% assign icon = typeKeyVal[3] | strip %}
+            {% else %}
+                {% assign icon = typeKeyVal[2] | strip %}
+            {% endif %}
+            {% if title == "" %}
+                {% assign title = typeKeyVal[1] | strip %}
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+<div class="jackal-notice admonition {{ include.type | escape }} rounded">
+    <p class="admonition-title">
+        {% if library or site.jackal.icon_include %}
+            {% if icon != "" %}{% include jackal/icon.html name=icon %}{% endif %}
+        {% endif %}
+        {{ title | default: include.type | escape }}
+    </p>
+    {{ include.body | markdownify }}
+</div>
+{% endif %}

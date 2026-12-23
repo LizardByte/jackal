@@ -1,0 +1,77 @@
+  {% assign jackal_description = page.description | default: page.intro.description | default: page.subtitle | default: page.hero.description | default: page.excerpt | default: site.description %}
+  {% if jackal_description %}
+    <meta name="description" content="{{ jackal_description | strip_html | strip_newlines | escape_once }}">
+  {% endif %}
+  {% if site.url and site.url != empty %}
+    <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+  {% endif %}
+  {% assign social_title = page.share_title | default: page['share-title'] | default: page.title | default: jackal_title %}
+  {% assign social_description = page.share_description | default: page['share-description'] | default: jackal_description %}
+  {% assign social_media = page.share_image | default: page['share-img'] | default: page.cover
+    | default: page['cover-img'] | default: site.jackal.share_image %}
+  {% assign social_image = social_media | first | default: social_media %}
+  {% assign social_image = social_image.src | default: social_image %}
+  <meta property="og:site_name" content="{{ jackal_title | escape }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ social_title | escape }}">
+  <meta name="twitter:title" content="{{ social_title | escape }}">
+  {% if social_description %}
+    <meta property="og:description" content="{{ social_description | strip_html | normalize_whitespace | escape_once }}">
+    <meta name="twitter:description" content="{{ social_description | strip_html | normalize_whitespace | escape_once }}">
+  {% endif %}
+  <meta name="twitter:card" content="{% if social_image %}summary_large_image{% else %}summary{% endif %}">
+  {% if social_image %}
+    <meta property="og:image" content="{{ social_image | absolute_url | escape }}">
+    <meta name="twitter:image" content="{{ social_image | absolute_url | escape }}">
+  {% endif %}
+  {% if page.noindex or page.url == '/404.html' %}<meta name="robots" content="noindex">{% endif %}
+  {% if site.jackal.feed %}
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}"
+          href="{{ site.jackal.feed | relative_url | escape }}">
+  {% endif %}
+  {% assign jackal_icon = jackal_product.icon | default: site.jackal.product.icon | default: site.jackal.icon | default: jackal_product.logo | default: site.jackal.product.logo | default: site.jackal.logo %}
+  {% if jackal_icon %}
+    <link rel="icon" href="{% include jackal/url.html url=jackal_icon %}">
+  {% endif %}
+  <script src="{{ '/assets/jackal/landing/theme.js' | relative_url }}"
+          data-default-theme="{{ jackal_product.default_theme | default: site.jackal.product.default_theme | default: 'system' | escape }}"></script>
+  <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/landing.css' asset=true %}">
+  {% if content contains 'class="jackal-tabs"' or content contains 'class="jackal-notice ' %}
+    <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/reader.css' asset=true %}">
+  {% endif %}
+  {% if page.layout != 'landing' or page.sections %}
+    <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/jackal.css' asset=true %}">
+  {% endif %}
+  {% if content contains 'jackal-icon fa-' %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"
+          integrity="sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS" crossorigin="anonymous">
+  {% endif %}
+  {% if jackal_has_search %}
+    <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/clear-search.css' asset=true %}">
+  {% endif %}
+  {% if jackal_covers or page.dynamic_cover %}
+    <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/cover.css' asset=true %}">
+  {% endif %}
+  {% if page.lightbox %}
+    <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/lightbox.css' asset=true %}">
+  {% endif %}
+  {% if page.layout == 'product' %}
+    <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/product.css' asset=true %}">
+  {% endif %}
+  {% assign palette = jackal_product.palette | default: site.jackal.product.palette %}
+  {% if palette %}
+    {% assign palette_path = '/assets/jackal/palettes/' | append: palette | append: '.css' %}
+    <link rel="stylesheet" href="{% include jackal/url.html url=palette_path asset=true %}">
+  {% endif %}
+  {% assign brand_styles = jackal_product.brand_styles | default: site.jackal.product.brand_styles %}
+  {% if brand_styles %}
+    <link rel="stylesheet" href="{% include jackal/url.html url=brand_styles asset=true %}">
+  {% endif %}
+  {% include jackal/resources.html kind='style' resources=site.jackal.styles %}
+  {% assign external_styles = page['ext-css'] %}
+  {% include jackal/resources.html kind='style' resources=external_styles %}
+  {% include jackal/resources.html kind='style' resources=page.css %}
+  {% include jackal/resources.html kind='style' resources=page.styles %}
+  {% assign head_hooks = page.head_extra | default: page['head-extra'] %}
+  {% for hook in head_hooks %}{% include {{ hook }} %}{% endfor %}

@@ -1,0 +1,28 @@
+---
+layout: page
+---
+{% assign tag_names = '' | split: '' %}
+{% for entry in site.tags %}
+  {% assign tag_names = tag_names | push: entry[0] %}
+{% endfor %}
+{% assign groups = tag_names | sort_natural | group_by_exp: 'tag', 'tag | strip | downcase' | sort: 'name' %}
+<ul class="jackal-tags">
+  {% for group in groups %}
+    <li><a href="#{{ group.name | url_encode | replace: '+', '%20' | escape }}">{{ group.items.first | escape }}</a></li>
+  {% endfor %}
+</ul>
+{% for group in groups %}
+  {% assign posts = '' | split: '' %}
+  {% for tag in group.items %}
+    {% assign posts = posts | concat: site.tags[tag] %}
+  {% endfor %}
+  {% assign posts = posts | uniq | sort: 'date' | reverse %}
+  <section id="{{ group.name | escape }}">
+    <h2>{{ group.items.first | escape }}</h2>
+    <ul>
+      {% for post in posts %}
+        <li><a href="{{ post.url | relative_url | escape }}">{{ post.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}

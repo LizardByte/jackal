@@ -1,0 +1,50 @@
+---
+theme: jekyll-theme-jackal
+title: Jackal
+description: A Jekyll theme for project sites, communities, blogs, and catalogs.
+url: https://example.org
+permalink: /:year-:month-:day-:title/
+strict_front_matter: true
+plugins:
+  - jekyll-paginate
+paginate: 10
+paginate_path: /blog/page:num/
+liquid:
+  error_mode: strict
+
+jackal:
+  name: Jackal
+  feed: /feed.xml
+  search: /search/
+  tags: /tags/
+  share: true
+  code:
+    light: ayu
+    dark: slate
+  social:
+    - label: GitHub
+      icon: github
+      url: https://github.com/LizardByte/jackal
+    - label: RSS
+      url: /feed.xml
+  product:
+    logo: /assets/example/jackal.svg
+  nav:
+    - label: Getting started
+      url: /getting-started/
+    - label: Examples
+      url: /examples/
+    - label: Blog
+      url: /blog/
+    - label: Search
+      url: /search/
+    - label: GitHub
+      url: https://github.com/LizardByte/jackal
+  footer:
+    - label: Getting started
+      url: /getting-started/
+    - label: Examples
+      url: /examples/
+    - label: About Jackal
+      url: /about/
+  copyright: LizardByte

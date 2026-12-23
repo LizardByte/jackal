@@ -1,0 +1,8 @@
+{%- assign library = include.library | default: page.icon_library | default: site.jackal.icon_library | default: 'lucide' -%}
+{%- if site.jackal.icon_include and include.library == nil -%}
+  {% include {{ site.jackal.icon_include }} name=include.name %}
+{%- elsif library == 'lucide' -%}
+  <i class="jackal-icon" data-lucide="{{ include.name | escape }}" aria-hidden="true"></i>
+{%- elsif library == 'fontawesome' -%}
+  <i class="jackal-icon fa-{{ include.style | default: 'solid' | escape }} fa-{{ include.name | escape }}" aria-hidden="true"></i>
+{%- endif -%}

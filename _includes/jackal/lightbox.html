@@ -1,0 +1,14 @@
+<dialog class="jackal-lightbox" closedby="any" aria-labelledby="jackal-lightbox-title">
+  <div class="jackal-lightbox-toolbar">
+    <strong id="jackal-lightbox-title"></strong>
+    <output></output>
+    <form method="dialog"><button aria-label="Close gallery">×</button></form>
+  </div>
+  <figure>
+    <button type="button" data-previous aria-label="Previous screenshot">←</button>
+    <img alt="">
+    <button type="button" data-next aria-label="Next screenshot">→</button>
+    <figcaption hidden></figcaption>
+  </figure>
+</dialog>
+<script src="{{ '/assets/jackal/lightbox.js' | relative_url | escape }}" defer></script>

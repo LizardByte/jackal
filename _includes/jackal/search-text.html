@@ -1,0 +1,34 @@
+{% assign record = include.entry %}
+{{ record.intro.eyebrow }} {{ record.intro.title }} {{ record.intro.description }}
+{{ record.hero.eyebrow }} {{ record.hero.title }} {{ record.hero.description }}
+{% for section in record.sections %}
+  {{ section.eyebrow }} {{ section.title }} {{ section.description }}
+  {% assign items = section.items %}
+  {% if section.data %}{% assign items = site.data[section.data] %}{% endif %}
+  {% for item in items %}
+    {{ item.title }} {{ item.description }} {{ item.question }} {{ item.answer }} {{ item.caption }}
+  {% endfor %}
+{% endfor %}
+{% if record.search_data %}
+  {% for item in site.data[record.search_data] %}
+    {{ item.name }} {{ item.title }} {{ item.category }} {{ item.tagline }} {{ item.description }}
+  {% endfor %}
+{% endif %}
+{% comment %}Pages can still contain unrendered Liquid when Jekyll builds the index.{% endcomment %}
+{% if record.search_text %}
+  {{ record.search_text }}
+{% else %}
+  {% assign body = record.content %}
+  {% assign openers = '{%,{{' | split: ',' %}
+  {% for opener in openers %}
+    {% assign closer = '%' | append: '}' %}
+    {% if forloop.last %}{% assign closer = '}' | append: '}' %}{% endif %}
+    {% assign chunks = body | split: opener %}
+    {% capture body %}
+      {% for chunk in chunks %}
+        {% if forloop.first %}{{ chunk }}{% else %}{{ chunk | split: closer | shift | join: closer }}{% endif %}
+      {% endfor %}
+    {% endcapture %}
+  {% endfor %}
+  {{ body | strip }}
+{% endif %}

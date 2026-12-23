@@ -1,0 +1,27 @@
+[
+  {%- assign entries = site.html_pages | concat: site.posts | uniq -%}
+  {%- assign separator = '' -%}
+  {%- assign pagination = site.paginate_path | split: ':num' -%}
+  {%- for entry in entries -%}
+    {%- if entry.noindex or entry.search == false or entry.title == nil or entry.url == '/404.html' or entry.layout == 'search' -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- if site.paginate and site.paginate_path contains ':num' -%}
+      {%- assign number = entry.url | remove_first: pagination[0] | plus: 0 -%}
+      {%- assign paginated_url = site.paginate_path | replace: ':num', number -%}
+      {%- if number > 1 and entry.url == paginated_url %}{% continue %}{% endif -%}
+    {%- endif -%}
+    {%- capture searchable %}{% include jackal/search-text.html entry=entry %}{% endcapture -%}
+    {{ separator }}
+    {
+      "title": {{ entry.title | jsonify }},
+      "url": {{ entry.url | relative_url | jsonify }},
+      "description": {{ entry.description | default: entry.intro.description | default: entry.subtitle | default: entry.excerpt
+        | strip_html | normalize_whitespace | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | jsonify }},
+      "text": {{ searchable | markdownify | strip_html | normalize_whitespace
+        | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | truncate: 20000 | jsonify }},
+      "tags": {{ entry.tags | jsonify }}
+    }
+    {%- assign separator = ',' -%}
+  {%- endfor %}
+]

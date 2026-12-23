@@ -1,0 +1,25 @@
+{% if include.actions.size > 0 %}
+  <div class="{{ include.class | default: 'jackal-actions' | escape }}">
+    {% for action in include.actions %}
+      {% assign style = 'button button-outline' %}
+      {% if action.primary %}
+        {% assign style = include.primary | default: 'button button-primary' %}
+      {% elsif include.text %}
+        {% assign style = 'text-link' %}
+      {% endif %}
+      <a class="{{ style | escape }}" href="{% include jackal/url.html url=action.url scope=action.scope %}">
+        {%- if action.icon and include.hero != true -%}
+          {% include jackal/icon.html name=action.icon library=action.icon_library style=action.icon_style %}
+        {%- endif -%}
+        {{- action.label | escape -}}
+        {%- if action.icon and include.hero -%}
+          {% if include.composition == 'devices' and action.primary != true %}
+            {% include jackal/landing/icon.html name=action.icon small=true %}
+          {% else %}
+            {% include jackal/landing/icon.html name=action.icon %}
+          {% endif %}
+        {%- endif -%}
+      </a>
+    {% endfor %}
+  </div>
+{% endif %}

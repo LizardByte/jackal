@@ -1,0 +1,42 @@
+<!doctype html>
+{% assign jackal_product = page.product | default: site.jackal.product %}
+{% assign jackal_icon_style = jackal_product.icon_style | default: site.jackal.product.icon_style %}
+{% if page.layout == 'catalog' or content contains 'type="search"' or content contains "type='search'" %}
+  {% assign jackal_has_search = true %}
+{% endif %}
+{% assign jackal_covers = page.cover | default: page['cover-img'] %}
+<html lang="{{ page.lang | default: site.lang | default: 'en' | escape }}"
+      data-jackal-container="{{ jackal_product.container | default: site.jackal.product.container | default: 'standard' | escape }}"
+      data-jackal-density="{{ jackal_product.density | default: site.jackal.product.density | default: 'comfortable' | escape }}"
+      data-jackal-type="{{ jackal_product.typography | default: site.jackal.product.typography | default: 'standard' | escape }}"
+      data-code-light="{{ page.code.light | default: site.jackal.code.light | default: 'default' | escape }}"
+      data-code-dark="{{ page.code.dark | default: site.jackal.code.dark | default: 'default' | escape }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% assign jackal_title = jackal_product.name | default: site.jackal.product.name | default: site.jackal.name | default: site.title %}
+    {% if page.layout == 'landing' %}
+      <title>{{ page.title | default: jackal_title | escape }}</title>
+    {% else %}
+      <title>{% if page.title and page.title != jackal_title %}{{ page.title | escape }} · {% endif %}{{ jackal_title | escape }}</title>
+    {% endif %}
+    {% include jackal/head.html %}
+  </head>
+  <body{% if page.layout == 'product' %} class="jackal-product"{% endif %}>
+    <a class="skip" href="#main">Skip to content</a>
+    {% unless jackal_icon_style == 'glyph' %}
+      {% assign jackal_icons = jackal_product.icons | default: site.jackal.product.icons | default: 'jackal/landing/icons.html' %}
+      {% include {{ jackal_icons }} %}
+    {% endunless %}
+    {% include jackal/landing/header.html %}
+    <main id="main"{% unless page.layout == 'landing' or page.layout == 'home' %} class="jackal-main"{% endunless %}
+          tabindex="-1">
+      {% if jackal_covers or page.dynamic_cover %}{% include jackal/cover.html %}{% endif %}
+      {{ content }}
+    </main>
+    {% include jackal/landing/footer.html %}
+    {% assign footer_hooks = page.footer_extra | default: page['footer-extra'] %}
+    {% for hook in footer_hooks %}{% include {{ hook }} %}{% endfor %}
+    {% include jackal/scripts.html %}
+  </body>
+</html>
