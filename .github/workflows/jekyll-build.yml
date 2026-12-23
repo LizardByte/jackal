@@ -2,10 +2,6 @@
 name: Build Jekyll site
 permissions: {}
 
-# The Gemfile reads this pin for local builds and CI.
-env:
-  JEKYLL_VERSION: '4.4.1'
-
 on:
   workflow_call:
     inputs:

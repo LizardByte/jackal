@@ -1,14 +1,15 @@
 # Build and preview a Jackal site
 
 Call Jackal's [Jekyll build workflow](../.github/workflows/jekyll-build.yml) from the site repository.
-Pin `REF` to a Jackal release or commit. That revision selects Ruby and Jekyll for
-every site that calls it. Callers supply their content and configuration. Remove
-the former `ruby_version` input when updating an existing caller.
+Pin `REF` to a Jackal release or commit. The workflow sets the Ruby version and
+installs that revision's frozen bundle. Callers supply their content and
+configuration. Remove the former `ruby_version` input when updating an existing
+caller.
 
-Jackal's `Gemfile` reads `JEKYLL_VERSION` directly from the build workflow so
-local previews and CI use the same release. To update Jekyll, change that pin
-in Jackal, run `bundle lock --update jekyll --conservative`, and commit the
-updated `Gemfile.lock` with the workflow.
+Jackal's [Gemfile](../Gemfile) pins the exact Jekyll version for local previews
+and CI. To update Jekyll, change the pin in `Gemfile`, run
+`bundle lock --update jekyll --conservative`, and commit both `Gemfile` and
+`Gemfile.lock`.
 
 ## Build and publish
 
