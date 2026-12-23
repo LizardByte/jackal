@@ -14,6 +14,10 @@ the shared page structure, responsive components, and system, light, and dark co
 
 ## Preview
 
+Visit the [Jackal example site](https://app.lizardbyte.dev/jackal/). Theme CI publishes
+the example to GitHub Pages on pushes to `master` and manual runs on that branch.
+PR previews still run at the server root.
+
 From the theme checkout, install Ruby and Bundler, then run:
 
 ```sh
@@ -97,7 +101,7 @@ jackal:
 - Use an empty `baseurl` for a domain root. Set a subpath such as `/ThemerrDB` for a
   project site. Local links and assets automatically use the consumer's `baseurl`.
 - Set `jackal.umbrella.url` to a full origin when the parent site is on another domain.
-  Use `/` for the root of the same origin, or a path such as `/previews/42` when a
+  Use `/` for the root of the same origin, or a path such as `/preview` when a
   preview hosts the umbrella site there. Links marked `scope: umbrella` use that
   URL, independently of the project's own `baseurl`.
 - A page can set `umbrella` in front matter when its parent differs from the rest of the site.
