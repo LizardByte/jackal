@@ -14,6 +14,7 @@ layout: jackal
     </div>
   </div>
   {% if page.image %}
-    <img class="jackal-error-image" src="{% include jackal/url.html url=page.image %}" alt="{{ page.image_alt | default: '' | escape }}">
+    {% assign error_alt = page.image_alt | default: '' %}
+    <img class="jackal-error-image" src="{% include jackal/url.html url=page.image %}" alt="{{ error_alt | escape }}">
   {% endif %}
 </section>

@@ -45,14 +45,14 @@ jobs:
 
       - name: Verify the published paths
         run: |
-          ruby script/verify-preview.rb "$RUNNER_TEMP/preview" '' \
-            https://app.lizardbyte.dev/ https://example.org
+          ruby script/verify-preview.rb "$RUNNER_TEMP/preview" '' https://example.org
 
       - name: Test the Docker preview
         run: |
           server=$(node -p "require('./script/preview.cjs').PREVIEW_SERVER")
           container=$(docker run --rm -d -p 127.0.0.1:8080:80 \
-            --mount "type=bind,source=$RUNNER_TEMP/preview,target=/usr/share/nginx/html,readonly" nginx:alpine sh -c "$server")
+            --mount "type=bind,source=$RUNNER_TEMP/preview,target=/usr/share/nginx/html,readonly" \
+            nginx:alpine sh -c "$server")
           trap 'docker stop "$container" >/dev/null' EXIT
           curl --retry 5 --retry-all-errors -fsS http://127.0.0.1:8080/ -o "$RUNNER_TEMP/preview-index.html"
           grep -F 'href="/examples/"' "$RUNNER_TEMP/preview-index.html"
@@ -87,7 +87,7 @@ jobs:
       - name: Build and verify the root site
         run: |
           bundle exec jekyll build --source example --destination _site/root --config example/_config.yml
-          ruby script/verify-preview.rb _site/root '' https://app.lizardbyte.dev/ https://example.org
+          ruby script/verify-preview.rb _site/root '' https://example.org
 
       - name: Build and verify a nested preview
         env:
@@ -97,12 +97,13 @@ jobs:
         run: |
           bundle exec ruby script/build-site.rb
           ruby script/verify-preview.rb "$RUNNER_TEMP/jackal-preview/previews/42/ThemerrDB" \
-            /previews/42/ThemerrDB /previews/42 https://preview.example.org
+            /previews/42/ThemerrDB https://preview.example.org
           cmp "$RUNNER_TEMP/jackal-preview/404.html" "$RUNNER_TEMP/jackal-preview/previews/42/ThemerrDB/404.html"
           grep -F 'url=/previews/42/ThemerrDB/' "$RUNNER_TEMP/jackal-preview/index.html"
 
       - name: Check the preview comment and build the gem
         run: |
+          bundle exec ruby script/test-landing.rb
           bundle exec ruby script/test-post-summary.rb
           node --test script/*.test.cjs
           python3 script/test_prepare_site_input.py

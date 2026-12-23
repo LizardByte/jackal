@@ -48,12 +48,3 @@ jackal:
     - label: About Jackal
       url: /about/
   copyright: LizardByte
-
-defaults:
-  - scope:
-      path: sites
-    values:
-      umbrella:
-        name: LizardByte
-        url: https://app.lizardbyte.dev/
-        logo: https://sunshine.lizardbyte.dev/assets/lizardbyte.svg

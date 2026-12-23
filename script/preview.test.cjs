@@ -114,6 +114,6 @@ test('only successful pull request workflow runs can look up artifacts or commen
     { workflow_run: { ...run, head_repository: null } },
     { workflow_run: { ...run, head_branch: null } },
   ]) {
-    await reportPreview({ github: {}, context: { repo: repository, payload } });
+    await assert.doesNotReject(reportPreview({ github: {}, context: { repo: repository, payload } }));
   }
 });

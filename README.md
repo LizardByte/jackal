@@ -25,8 +25,8 @@ Open the address printed by Jekyll and visit the [examples gallery](example/exam
 It includes a [community homepage](example/examples/community.md),
 a [product page](example/examples/product.md),
 a [Markdown showcase](example/_posts/2026-01-02-markdown-showcase.md),
-and a filterable release catalog. The Sunshine, Themerr, and Koko examples use
-artwork from their original sites. Example content and assets are separate from the theme package.
+and a filterable release catalog. The gallery links to the project sites directly.
+Example content and assets are separate from the theme package.
 
 For a PR, copy the preview command from the CI run summary or preview comment.
 It serves the files GitHub already built. See [Build and preview a Jackal site](docs/build-and-preview.md)
@@ -186,9 +186,9 @@ Provide an inline `items` list or set `data: setup_steps` to read the list from
 - `custom` for a site-owned template in `_includes`. Set `template` to its
   filename and read any section fields with `include.section`.
 
-For custom page bodies, call the same includes in place. The [Themerr
-example](example/sites/themerr.html) uses
-`{% include jackal/steps.html items=site.data.setup_steps %}` between other sections.
+For custom page bodies, call the same includes in place. For example,
+pass the steps from `_data/setup_steps.yml` to
+`{% include jackal/steps.html items=site.data.setup_steps %}`.
 
 Use [the catalog example](example/catalog/index.html) as a starting point for a
 project with its own generated data.
@@ -253,11 +253,11 @@ a nested preview URL.
 To switch a `picture` source with the selected theme, add `data-jackal-dark-image`
 to its dark-mode `source` and supply the default image in the `img` element.
 
-- [Sunshine](example/sites/sunshine.html) includes the device scene, setup illustration, clients, and download grid.
-- [Themerr](example/sites/themerr.html) includes the centered coral hero, server features, and setup panels.
-- [Koko](example/sites/koko.html) includes the collection artwork, media categories, and development panel.
+- [Sunshine](https://sunshine.lizardbyte.dev/) includes the device scene, setup illustration, clients, and download grid.
+- [Themerr](https://themerr.lizardbyte.dev/) includes the centered coral hero, server features, and setup panels.
+- [Koko](https://koko.lizardbyte.dev/) includes the collection artwork, media categories, and development panel.
 
-The examples supply their own logos, icons, colors, and content. The landing CSS
+Each project supplies its own logos, icons, colors, and content. The landing CSS
 and layout ship in the theme package. Shared styles and example files adapted
 from the original sites retain their source attribution in [the landing notices](docs/landing-notices.md).
 

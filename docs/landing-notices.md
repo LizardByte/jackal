@@ -8,7 +8,9 @@ The shared CSS derived from the Sunshine and Koko designs is distributed under
 - [Themerr website](https://github.com/Themerr/Themerr.github.io)
 - [Koko website](https://github.com/KokoStreamTV/KokoStreamTV.github.io)
 
-The example pages identify the original source of their content and icons.
+The [example gallery](../example/examples/index.md) links to those projects.
+Its three project logos come from the repositories linked above. The demo's
+404 image is a local copy of the [LizardByte website asset](https://github.com/LizardByte/LizardByte.github.io/blob/master/assets/img/404.gif).
 
 ## Brand icons
 

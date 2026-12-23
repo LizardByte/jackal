@@ -2,8 +2,8 @@
 
 require "json"
 
-site_dir, baseurl, umbrella_url, origin = ARGV
-abort "Usage: ruby script/verify-preview.rb SITE_DIR BASEURL UMBRELLA_URL ORIGIN" unless origin
+site_dir, baseurl, origin = ARGV
+abort "Usage: ruby script/verify-preview.rb SITE_DIR BASEURL ORIGIN" unless origin
 
 def require_fragment(html, fragment)
   abort "Missing rendered fragment: #{fragment}" unless html.include?(fragment)
@@ -17,7 +17,7 @@ end
 
 post_path = "2026-01-01-a-home-for-each-project/"
 showcase_path = "blog/markdown-showcase/"
-pages = %w[index.html sunshine/index.html themerr/index.html koko/index.html catalog/index.html
+pages = %w[index.html catalog/index.html
            blog/index.html about/index.html getting-started/index.html examples/index.html
            examples/community/index.html examples/product/index.html
            search/index.html tags/index.html 404.html] + ["#{post_path}index.html", "#{showcase_path}index.html"]
@@ -28,6 +28,15 @@ home = read_page(site_dir, "index.html")
 version = home[%r{/assets/jackal/landing\.css\?v=(\d+)"}, 1]
 abort "Missing version on local styles" unless version
 
+# Live sites can be link destinations, but the example must supply its own assets.
+Dir.glob(File.join(site_dir, "**", "*.{html,js,css}")).each do |file|
+  source = File.read(file, encoding: "UTF-8")
+  source = source.gsub(/<a\s[^>]*>/i, "") if file.end_with?(".html")
+  if source.match?(%r{https?://[a-z0-9.-]+\.lizardbyte\.dev/}i)
+    abort "Example depends on a live site asset in #{file}"
+  end
+end
+
 pages.each do |path|
   html = read_page(site_dir, path)
   require_fragment(html, %(href="#{baseurl}/assets/jackal/landing.css?v=#{version}"))
@@ -35,17 +44,8 @@ pages.each do |path|
   require_fragment(html, %(src="#{baseurl}/assets/jackal/links.js"))
   require_fragment(html, 'class="wrap header-inner"')
   abort "Expected a single theme button in #{path}" unless html.scan('class="theme-toggle"').size == 1
-  product = path.split("/").first
-  if %w[sunshine themerr koko].include?(product)
-    require_fragment(html, %(href="#{baseurl}/assets/example/#{product}-brand.css?v=#{version}"))
-    require_fragment(html, %(href="#{baseurl}/#{product}/"))
-    require_fragment(html, 'class="footer-top"')
-    abort "Expected a shared header action in #{path}" unless html.scan('class="header-action"').size == 1
-    require_fragment(html, %(href="#{umbrella_url.sub(%r{/$}, "")}/support/"))
-  else
-    require_fragment(html, %(href="#{baseurl}/assets/jackal/jackal.css?v=#{version}"))
-    abort "Unexpected umbrella branding in #{path}" if html.include?('class="umbrella"')
-  end
+  require_fragment(html, %(href="#{baseurl}/assets/jackal/jackal.css?v=#{version}"))
+  abort "Unexpected umbrella branding in #{path}" if html.include?('class="umbrella"')
   public_path = path.delete_suffix("index.html")
   require_fragment(html, %(rel="canonical" href="#{origin}#{baseurl}/#{public_path}"))
   require_fragment(html, %(href="#{baseurl}/feed.xml"))
@@ -71,7 +71,11 @@ abort "Expected navigation beside the screenshot" unless viewer.match?(/data-pre
 abort "Lightbox loaded on a page without a gallery" if home.include?('lightbox.js')
 
 gallery = read_page(site_dir, "examples/index.html")
-%W[sunshine/ themerr/ koko/ examples/community/ examples/product/ #{showcase_path} catalog/].each do |path|
+%w[sunshine themerr koko].each do |project|
+  require_fragment(gallery, %(href="https://#{project}.lizardbyte.dev/"))
+  abort "Unexpected duplicate example for #{project}" if File.exist?(File.join(site_dir, project, "index.html"))
+end
+%W[examples/community/ examples/product/ #{showcase_path} catalog/].each do |path|
   require_fragment(gallery, %(href="#{baseurl}/#{path}"))
 end
 require_fragment(gallery, 'data-jackal-carousel')
@@ -148,7 +152,7 @@ not_found = read_page(site_dir, "404.html")
 require_fragment(not_found, 'name="robots" content="noindex"')
 require_fragment(not_found, '<h1>Page not found</h1>')
 require_fragment(not_found, 'class="jackal-error-copy"')
-require_fragment(not_found, 'class="jackal-error-image" src="https://app.lizardbyte.dev/assets/img/404.gif"')
+require_fragment(not_found, %(class="jackal-error-image" src="#{baseurl}/assets/example/404.gif"))
 require_fragment(not_found, %(href="#{baseurl}/">Return home</a>))
 require_fragment(not_found, %(href="#{baseurl}/search/"))
 search = read_page(site_dir, "search/index.html")
@@ -194,43 +198,10 @@ abort "Sitemap includes the 404 page" if sitemap.include?("/404.html")
 require_fragment(guide, "language-yaml")
 require_fragment(guide, "bundle exec jekyll serve")
 
-sunshine = read_page(site_dir, "sunshine/index.html")
-require_fragment(sunshine, 'class="stream-scene"')
-require_fragment(sunshine, 'class="hero hero--devices wrap"')
-require_fragment(sunshine, 'class="platform-strip wrap"')
-require_fragment(sunshine, 'class="download-grid"')
-require_fragment(sunshine, %(src="#{baseurl}/assets/example/sunshine.js?v=#{version}"))
-require_fragment(sunshine, "sunshine-web-ui-dark.jpg")
-require_fragment(sunshine, %(href="#download"))
 platforms = read_page(site_dir, "assets/jackal/platforms.svg")
-%w[windows linux apple freebsd].each do |platform|
+%w[windows linux apple freebsd android].each do |platform|
   require_fragment(platforms, %(<symbol id="#{platform}"))
-  reference = %(href="#{baseurl}/assets/jackal/platforms.svg?v=#{version}##{platform}")
-  abort "Missing #{platform} icon on the platform strip or download card" unless sunshine.scan(reference).size >= 2
 end
-
-require_fragment(platforms, '<symbol id="android"')
-require_fragment(sunshine, %(href="#{baseurl}/assets/jackal/platforms.svg?v=#{version}#android"))
-
-themerr = read_page(site_dir, "themerr/index.html")
-require_fragment(themerr, %(data-default-theme="dark"))
-require_fragment(themerr, 'class="hero hero--centered"')
-require_fragment(themerr, 'class="wrap hero-content"')
-require_fragment(themerr, 'class="start-panel"')
-require_fragment(themerr, %(href="https://themerr.lizardbyte.dev/ThemerrDB/"))
-abort "Expected two plain Get Themerr links" unless themerr.scan(/href="#get-themerr">\s*Get Themerr\s*<\/a>/).size == 2
-abort "Link arrows must depend on the destination" if [sunshine, themerr].any? { |html| html.include?("data-jackal-arrow") }
-
-koko = read_page(site_dir, "koko/index.html")
-require_fragment(koko, 'class="hero-art"')
-require_fragment(koko, 'class="wrap hero hero--illustrated"')
-require_fragment(koko, 'class="shell project-strip"')
-require_fragment(koko, 'class="media-grid"')
-require_fragment(koko, 'Movies &amp; shows')
-require_fragment(themerr, 'Connect your server')
-require_fragment(themerr, %(href="#{baseurl}/assets/jackal/palettes/coral.css?v=#{version}"))
-require_fragment(sunshine, 'Do I need an NVIDIA graphics card?')
-require_fragment(koko, 'class="development-panel"')
 
 catalog = read_page(site_dir, "catalog/index.html")
 require_fragment(catalog, %(src="#{baseurl}/assets/example/catalog.js?v=#{version}"))
@@ -253,8 +224,8 @@ abort "Catalog JSON contains unexpected organizations" unless orgs.sort == %w[Ko
 
 %w[assets/jackal/jackal.css assets/jackal/components.css assets/jackal/landing/theme.js assets/jackal/landing.css
    assets/jackal/landing/chrome.css assets/jackal/landing/sections.css assets/jackal/fonts/manrope.woff2
-   assets/example/jackal.svg assets/example/catalog.js assets/example/sunshine.js assets/example/sunshine-brand.css
-   assets/example/themerr-brand.css assets/example/koko-brand.css assets/example/maple-makers.css
+   assets/example/404.gif assets/example/sunshine.svg assets/example/koko.svg assets/example/themerr-icon.png
+   assets/example/jackal.svg assets/example/catalog.js assets/example/maple-makers.css
    assets/example/trail-ledger.css assets/example/jackal-theme.jpg assets/jackal/search.js
    assets/jackal/clear-search.js assets/jackal/clear-search.css assets/jackal/lucide-init.js
    assets/example/maple-makers-preview.jpg assets/example/trail-ledger-preview.jpg assets/jackal/social.svg

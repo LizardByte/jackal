@@ -25,23 +25,23 @@ sections:
     title: Project site examples
     items:
       - title: Sunshine
-        logo: https://sunshine.lizardbyte.dev/assets/sunshine.svg
+        logo: /assets/example/sunshine.svg
         description: A device illustration, a download grid, and a light and dark screenshot.
         actions:
-          - label: Explore Sunshine
-            url: /sunshine/
+          - label: Visit Sunshine
+            url: https://sunshine.lizardbyte.dev/
       - title: Themerr
-        logo: https://themerr.lizardbyte.dev/assets/themerr-icon.png
+        logo: /assets/example/themerr-icon.png
         description: A centered hero, an installation guide, and custom colors that default to dark mode.
         actions:
-          - label: Explore Themerr
-            url: /themerr/
+          - label: Visit Themerr
+            url: https://themerr.lizardbyte.dev/
       - title: Koko
-        logo: https://koko.lizardbyte.dev/assets/koko.svg
+        logo: /assets/example/koko.svg
         description: An illustrated hero, media categories, and a development panel.
         actions:
-          - label: Explore Koko
-            url: /koko/
+          - label: Visit Koko
+            url: https://koko.lizardbyte.dev/
   - type: cards
     title: Content examples
     items:
