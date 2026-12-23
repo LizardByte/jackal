@@ -2,6 +2,8 @@
 
 require "json"
 
+INDEX_FILE = "index.html"
+
 site_dir, baseurl, origin = ARGV
 abort "Usage: ruby script/verify-preview.rb SITE_DIR BASEURL ORIGIN" unless origin
 
@@ -17,14 +19,14 @@ end
 
 post_path = "2026-01-01-a-home-for-each-project/"
 showcase_path = "blog/markdown-showcase/"
-pages = %w[index.html catalog/index.html
+pages = [INDEX_FILE] + %w[catalog/index.html
            blog/index.html about/index.html getting-started/index.html examples/index.html
            examples/community/index.html examples/product/index.html
            search/index.html tags/index.html 404.html] + ["#{post_path}index.html", "#{showcase_path}index.html"]
 
 pages << "blog/page2/index.html" unless baseurl.empty?
 
-home = read_page(site_dir, "index.html")
+home = read_page(site_dir, INDEX_FILE)
 version = home[%r{/assets/jackal/landing\.css\?v=(\d+)"}, 1]
 abort "Missing version on local styles" unless version
 
@@ -46,7 +48,7 @@ pages.each do |path|
   abort "Expected a single theme button in #{path}" unless html.scan('class="theme-toggle"').size == 1
   require_fragment(html, %(href="#{baseurl}/assets/jackal/jackal.css?v=#{version}"))
   abort "Unexpected umbrella branding in #{path}" if html.include?('class="umbrella"')
-  public_path = path.delete_suffix("index.html")
+  public_path = path.delete_suffix(INDEX_FILE)
   require_fragment(html, %(rel="canonical" href="#{origin}#{baseurl}/#{public_path}"))
   require_fragment(html, %(href="#{baseurl}/feed.xml"))
 end
@@ -73,7 +75,7 @@ abort "Lightbox loaded on a page without a gallery" if home.include?('lightbox.j
 gallery = read_page(site_dir, "examples/index.html")
 %w[sunshine themerr koko].each do |project|
   require_fragment(gallery, %(href="https://#{project}.lizardbyte.dev/"))
-  abort "Unexpected duplicate example for #{project}" if File.exist?(File.join(site_dir, project, "index.html"))
+  abort "Unexpected duplicate example for #{project}" if File.exist?(File.join(site_dir, project, INDEX_FILE))
 end
 %W[examples/community/ examples/product/ #{showcase_path} catalog/].each do |path|
   require_fragment(gallery, %(href="#{baseurl}/#{path}"))
