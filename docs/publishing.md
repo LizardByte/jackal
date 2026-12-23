@@ -33,7 +33,8 @@ on the first search. Clearing the field removes the results.
 The dialog preserves the current URL and any active filters. **View results
 page** opens the configured search page with the query in `?q=`. Modified
 clicks, direct URLs and links with a query string also open that page.
-Click the backdrop or **Close** to return to the page you were reading.
+Click the backdrop or the **×** in the top corner to close the dialog.
+The **×** inside the field clears the query and keeps the dialog open.
 
 ![Live search results and the link to the full results page](search-overlay.png)
 
@@ -225,6 +226,27 @@ optional `dark_src` fields as a gallery. A section carousel is manual by default
 Add `interval: 5` to the section to rotate every five seconds. The full-size
 screenshot viewer always stays manual. Without JavaScript, all images appear in a list.
 See the [examples gallery configuration](../example/examples/index.md).
+
+## Dialog close buttons
+
+Use the same **×** as search and the screenshot gallery in your own native
+dialogs. Place the include outside other forms because it renders a
+`<form method="dialog">`. The optional `label` sets the accessible name and
+tooltip and defaults to `Close`.
+
+```liquid
+<dialog id="details" closedby="any" aria-labelledby="details-title">
+  <div class="jackal-dialog-heading">
+    <h2 id="details-title">Issue details</h2>
+    {% include jackal/dialog-close.html label="Close issue details" %}
+  </div>
+  <p>Details go here.</p>
+</dialog>
+```
+
+Open the dialog with `showModal()`. Set `closedby="any"` to also dismiss it
+by clicking the backdrop. Jackal handles backdrop clicks for browsers that
+support native dialogs but lack `closedby`.
 
 ## Page introductions and reader tools
 

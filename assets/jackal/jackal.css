@@ -280,7 +280,6 @@
   overflow-wrap: anywhere;
 }
 .jackal-search-dialog::backdrop { background: #000a; }
-.jackal-search-dialog form[method="dialog"] { text-align: end; }
 .jackal-search-dialog .jackal-search-controls { gap: .75rem; margin-top: .75rem; }
 .jackal-search-dialog .jackal-search-field { flex: 1 1 14rem; }
 .jackal-search-controls .jackal-search-field { width: min(100%, 30rem); }

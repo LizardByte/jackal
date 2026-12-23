@@ -40,7 +40,6 @@
       {% if page.cover or page.dynamic_cover %}{% include jackal/cover.html %}{% endif %}
       {% if jackal_overlay %}
         <dialog class="jackal-search-dialog" aria-label="Site search" closedby="any">
-          <form method="dialog"><button class="button button-outline" type="submit">Close</button></form>
           {% include jackal/search.html action=site.jackal.search overlay=true %}
         </dialog>
       {% endif %}
