@@ -212,7 +212,7 @@
 .jackal-prose :is(p, a) > img[width][height] { display: inline-block; vertical-align: middle; }
 .jackal-prose pre { padding: 1rem; overflow: auto; }
 
-.jackal-prose pre, .jackal-prose :not(pre) > code {
+:where(.jackal-prose) pre, .jackal-prose :not(pre) > code {
   border-radius: 0.4rem;
   background: var(--jackal-code-background);
   color: var(--jackal-code-text);
@@ -223,11 +223,11 @@
 .jackal-prose table { width: 100%; margin-block: 1em; border-collapse: collapse; }
 .jackal-prose :is(th, td) { padding: .4rem .65rem; border: 1px solid var(--jackal-border); text-align: start; }
 .jackal-prose th { background: var(--jackal-muted-surface); }
-.jackal-prose .highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .na, .nb, .nt) { color: var(--jackal-code-keyword); }
-.jackal-prose .highlight :is(.s, .s1, .s2, .sb, .sc, .se, .sh, .sr, .m, .mf, .mh, .mi, .mo) {
+:where(.jackal-prose) .highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .na, .nb, .nt) { color: var(--jackal-code-keyword); }
+:where(.jackal-prose) .highlight :is(.s, .s1, .s2, .sb, .sc, .se, .sh, .sr, .m, .mf, .mh, .mi, .mo) {
   color: var(--jackal-code-literal);
 }
-.jackal-prose .highlight :is(.c, .c1, .ch, .cm, .cp, .cs) { color: var(--jackal-code-comment); }
+:where(.jackal-prose) .highlight :is(.c, .c1, .ch, .cm, .cp, .cs) { color: var(--jackal-code-comment); }
 .jackal-catalog-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin-block: 1.5rem; }
 .jackal-catalog-toolbar[hidden] { display: none; }
 .jackal-catalog-toolbar > :is(div, label) { display: grid; gap: 0.25rem; flex: 1 1 18rem; }

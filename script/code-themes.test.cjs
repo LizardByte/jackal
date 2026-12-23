@@ -4,6 +4,15 @@ const test = require('node:test');
 
 const css = readFileSync(require.resolve('../assets/jackal/jackal.css'), 'utf8');
 
+test('later .highlight token rules can override Jackal at equal specificity', () => {
+  const selectors = css.split('}').filter(rule => rule.includes('.highlight :is('))
+    .map(rule => rule.split('{')[0].trim());
+  for (const token of ['.kt', '.mf', '.cm']) {
+    const selector = selectors.find(rule => rule.includes(token));
+    assert.ok(selector?.startsWith(':where(.jackal-prose) .highlight :is('), token);
+  }
+});
+
 function luminance(hex) {
   const [red, green, blue] = hex.match(/../gu).map(pair => {
     const value = Number.parseInt(pair, 16) / 255;

@@ -169,17 +169,46 @@ of each tag remains a valid bookmark. Counts include each post once, even
 if it has two variants of a tag. Dates use `jackal.date_format`.
 
 The theme control uses monitor, sun, and moon icons for System, Light, and Dark.
-One button cycles through all three modes. Set `jackal.code.light` and `jackal.code.dark` independently to
-`default`, `ayu`, `slate`, `paper`, `midnight`, `contrast-light`, or `contrast-dark`.
-The default follows the site palette. For higher contrast use the following
-pair. A page can override either mode under `code` in its front matter.
+One button cycles through all three modes.
+
+## Syntax highlighting
+
+Set `jackal.code.light` and `jackal.code.dark` independently in `_config.yml`.
+The built-in choices are `default`, `ayu`, `slate`, `paper`, `midnight`,
+`contrast-light`, and `contrast-dark`. Unknown names fall back to `default`,
+which follows the site palette.
+
+The gem also includes [79 Pygments styles](../_data/jackal/code_themes.yml).
+Use the full name, including the `pygments/` or `pygments-styles/` prefix.
 
 ```yaml
 jackal:
   code:
-    light: contrast-light
-    dark: contrast-dark
+    light: pygments-styles/ayu-light
+    dark: pygments-styles/ayu-dark
 ```
+
+| Ayu Light | Ayu Dark |
+| --- | --- |
+| ![C++ code in Ayu Light](syntax/ayu-light.png) | ![C++ code in Ayu Dark](syntax/ayu-dark.png) |
+
+Override either mode in a page or post's front matter. With the site settings
+above, this page keeps Ayu Light and uses black and white in dark mode.
+
+```yaml
+---
+code:
+  dark: pygments/bw
+---
+```
+
+Jekyll inlines only the selected Pygments styles on pages with highlighted
+blocks. Selecting the same style twice emits it once. Styles without a base
+text color use dark text on their light backgrounds. Site and page stylesheets
+load afterward, so a rule like `.highlight .mf` can override numeric literals.
+
+The [original styles](https://github.com/LizardByte/beautiful-jekyll-next/tree/8de303e7982859cef0fba8f3f32a81ef009aedd7/_includes/pygment_highlights)
+are included with their [license](../_includes/jackal/code-themes/LICENSE).
 
 ## Covers and screenshot galleries
 

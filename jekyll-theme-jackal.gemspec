@@ -7,7 +7,7 @@ Gem::Specification.new do |spec|
   spec.summary = "A shared Jekyll theme for organizations and their project sites."
   spec.homepage = "https://github.com/LizardByte/jackal"
   spec.files = Dir.chdir(__dir__) do
-    Dir.glob("{_layouts,_includes,assets}/**/*").select { |path| File.file?(path) } +
+    Dir.glob("{_data,_layouts,_includes,assets}/**/*").select { |path| File.file?(path) } +
       %w[README.md LICENSE docs/landing-notices.md docs/publishing.md]
   end
   spec.required_ruby_version = ">= 2.7"

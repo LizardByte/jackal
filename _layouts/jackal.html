@@ -10,12 +10,17 @@
 {% if page.layout == 'catalog' or content contains 'type="search"' or content contains "type='search'" %}
   {% assign jackal_has_search = true %}
 {% endif %}
+{% assign jackal_code_light = page.code.light | default: site.jackal.code.light %}
+{% assign jackal_code_dark = page.code.dark | default: site.jackal.code.dark %}
+{% assign code_themes = 'ayu,slate,paper,midnight,contrast-light,contrast-dark' | split: ',' | concat: site.data.jackal.code_themes %}
+{% unless code_themes contains jackal_code_light %}{% assign jackal_code_light = 'default' %}{% endunless %}
+{% unless code_themes contains jackal_code_dark %}{% assign jackal_code_dark = 'default' %}{% endunless %}
 <html lang="{{ page.lang | default: site.lang | default: 'en' | escape }}"
       data-jackal-container="{{ jackal_product.container | default: site.jackal.product.container | default: 'standard' | escape }}"
       data-jackal-density="{{ jackal_product.density | default: site.jackal.product.density | default: 'comfortable' | escape }}"
       data-jackal-type="{{ jackal_product.typography | default: site.jackal.product.typography | default: 'standard' | escape }}"
-      data-code-light="{{ page.code.light | default: site.jackal.code.light | default: 'default' | escape }}"
-      data-code-dark="{{ page.code.dark | default: site.jackal.code.dark | default: 'default' | escape }}">
+      data-code-light="{{ jackal_code_light | escape }}"
+      data-code-dark="{{ jackal_code_dark | escape }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

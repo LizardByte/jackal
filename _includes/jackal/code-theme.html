@@ -1,0 +1,17 @@
+{% if site.data.jackal.code_themes contains include.name %}
+  {% assign theme_path = 'jackal/code-themes/' | append: include.name | append: '.css' %}
+  {% capture theme_css %}{% include {{ theme_path }} %}{% endcapture %}
+  <style data-code-theme="{{ include.name | escape }}">
+    :where(:root[data-theme{% if include.mode %}="{{ include.mode }}"{% endif %}] .jackal-prose) .highlight {
+      /* Palettes that omit a foreground use a light background. Weight-only tokens inherit this block's text. */
+      color: #24292f;
+      border-radius: 0.4rem;
+      --jackal-code-background: transparent;
+      --jackal-code-text: currentColor;
+      --jackal-code-keyword: currentColor;
+      --jackal-code-literal: currentColor;
+      --jackal-code-comment: currentColor;
+      {{ theme_css | replace: '.highlight', '&' }}
+    }
+  </style>
+{% endif %}
