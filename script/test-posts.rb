@@ -54,7 +54,7 @@ Dir.mktmpdir("jackal-posts") do |dir|
       permalink: /#{slug}/
       #{metadata}
       ---
-      Fish & chips
+      Fish & chips for the whole team today.
 
       R&D uses `x < y` and `y > z`. The literal entity is `&lt;`.
     POST
@@ -67,8 +67,8 @@ Dir.mktmpdir("jackal-posts") do |dir|
 
   index = JSON.parse(File.read(File.join(dest, "search-index.json")))
   entry = index.find { |item| item.fetch("url") == "/project/first/" }
-  abort "Expected plain text in the search snippet" unless entry&.fetch("description") == "Fish & chips"
-  expected_text = "Fish & chips R&D uses x < y and y > z. The literal entity is &lt;."
+  abort "Expected plain text in the search snippet" unless entry&.fetch("description") == "Fish & chips for the whole team today."
+  expected_text = "Fish & chips for the whole team today. R&D uses x < y and y > z. The literal entity is &lt;."
   abort "Expected search text to be decoded once" unless entry.fetch("text") == expected_text
 
   tags = File.read(File.join(dest, "tags.html"))
@@ -98,7 +98,7 @@ Dir.mktmpdir("jackal-posts") do |dir|
   abort "Missing release summary in search" unless snippet.fetch("description") == summary
   abort "Missing release summary in feed" unless File.read(File.join(dest, "feed.xml")).include?(summary)
   %w[description og:description twitter:description].each do |key|
-    abort "Wrong escaping for #{key}" unless first.include?(%(="#{key}" content="Fish &amp; chips"))
+    abort "Wrong escaping for #{key}" unless first.include?(%(="#{key}" content="Fish &amp; chips for the whole team today."))
   end
   byline = ->(html) { html[%r{<ul class="jackal-authors".*?</ul>}m] }
   profile = byline.call(first)
