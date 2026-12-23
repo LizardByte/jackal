@@ -67,6 +67,14 @@
   {% if page.layout == 'product' %}
     <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/product.css' asset=true %}">
   {% endif %}
+  {% if content contains 'class="highlight"' or content contains 'class="highlight ' %}
+    {% if jackal_code_light == jackal_code_dark %}
+      {% include jackal/code-theme.html name=jackal_code_light %}
+    {% else %}
+      {% include jackal/code-theme.html name=jackal_code_light mode="light" %}
+      {% include jackal/code-theme.html name=jackal_code_dark mode="dark" %}
+    {% endif %}
+  {% endif %}
   {% assign palette = jackal_product.palette | default: site.jackal.product.palette %}
   {% if palette %}
     {% assign palette_path = '/assets/jackal/palettes/' | append: palette | append: '.css' %}
