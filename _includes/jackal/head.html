@@ -48,7 +48,7 @@
   {% if content contains 'class="jackal-tabs"' or content contains 'class="jackal-notice ' %}
     <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/reader.css' asset=true %}">
   {% endif %}
-  {% if page.layout != 'landing' or page.sections %}
+  {% if page.layout != 'landing' or page.sections or jackal_overlay %}
     <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/jackal.css' asset=true %}">
   {% endif %}
   {% if content contains 'jackal-icon fa-' %}

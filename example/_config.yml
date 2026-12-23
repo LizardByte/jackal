@@ -16,6 +16,7 @@ jackal:
   name: Jackal
   feed: /feed.xml
   search: /search/
+  search_mode: overlay
   tags: /tags/
   share: true
   date_format: "%B %-d, %Y"

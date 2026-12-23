@@ -118,6 +118,18 @@
   .button-primary:hover, .button.primary:hover { background: var(--jackal-button-hover); }
   .button-outline { background: transparent; border-color: var(--jackal-border); }
   .button-outline:hover { background: var(--jackal-surface); border-color: var(--jackal-accent); }
+  .jackal-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .jackal-dialog-heading form { flex: none; margin: 0; }
+  .jackal-dialog-button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: .5rem;
+    font-size: 1.35rem;
+    border: 1px solid var(--jackal-border);
+    background: var(--jackal-paper);
+  }
+  .jackal-dialog-button:hover { border-color: var(--jackal-accent); }
   .text-link {
     display: inline-flex;
     align-items: center;

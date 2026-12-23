@@ -25,10 +25,26 @@ pages and posts, including their text and tags. Set `search: false` to exclude
 a page from search, or `noindex: true` to exclude it from search and the sitemap.
 Use `sitemap: false` to exclude a page from the sitemap alone.
 
-Jackal adds a clear button to `<input type="search">` fields. Clicking it or
-pressing Escape clears the value and sends a bubbling `input` event. Listen for
-an empty value to restore the unfiltered results. For a custom control, add
-`data-no-clear` to the input to opt out.
+Set `jackal.search_mode: overlay` alongside `jackal.search: /search/` to open
+ordinary links to the search route in a dialog. Results appear after you
+pause typing for 200 ms. The index loads on the first search. Clearing the
+field removes the results.
+
+Typing preserves the current URL and any active filters. Click **Search** or
+press Enter to open the configured search page with the query in `?q=`.
+Modified clicks, direct URLs and links with a query string also open that page.
+Scroll through the results without moving the page underneath. Press Escape,
+click the backdrop or use the **×** in the top corner to close the dialog.
+Reopening it restores the query and results. The **×** inside the field
+clears the query and keeps the dialog open.
+
+![Live results in the search dialog](search-overlay.png)
+
+Jackal adds a clear button to `<input type="search">` fields. Clicking it
+clears the value and sends a bubbling `input` event. On the standalone search
+page and in other filters, Escape does the same. Listen for an empty value to
+restore the unfiltered results. For a custom control, add `data-no-clear` to
+the input to opt out.
 
 The index skips search pages and secondary blog listings. It includes hero,
 introduction and section text. For pages that loop over a data file, set
@@ -213,6 +229,35 @@ optional `dark_src` fields as a gallery. A section carousel is manual by default
 Add `interval: 5` to the section to rotate every five seconds. The full-size
 screenshot viewer always stays manual. Without JavaScript, all images appear in a list.
 See the [examples gallery configuration](../example/examples/index.md).
+
+## Close buttons
+
+Use the same **×** as search and the screenshot gallery in your own native
+dialogs. With `dialog=true`, the include renders a `<form method="dialog">`,
+so place it outside other forms. The optional `label` sets the accessible
+name and tooltip and defaults to `Close`.
+
+```liquid
+<dialog id="details" closedby="any" aria-labelledby="details-title">
+  <div class="jackal-dialog-heading">
+    <h2 id="details-title">Issue details</h2>
+    {% include jackal/close-button.html dialog=true label="Close issue details" %}
+  </div>
+  <p>Details go here.</p>
+</dialog>
+```
+
+Open the dialog with `showModal()`. Set `closedby="any"` to also dismiss it
+by clicking the backdrop. Jackal handles backdrop clicks for browsers that
+support native dialogs but lack `closedby`.
+
+For a panel with its own close handler, omit `dialog=true`. The include
+renders a plain `type="button"` control. Supply an `id` to connect it to
+your script.
+
+```liquid
+{% include jackal/close-button.html id="close-player" label="Close player" %}
+```
 
 ## Page introductions and reader tools
 

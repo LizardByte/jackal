@@ -178,6 +178,18 @@ require_fragment(not_found, %(class="jackal-error-image" src="#{baseurl}/assets/
 require_fragment(not_found, %(href="#{baseurl}/">Return home</a>))
 require_fragment(not_found, %(href="#{baseurl}/search/"))
 search = read_page(site_dir, "search/index.html")
+require_fragment(home, 'class="jackal-search-dialog" aria-label="Site search" closedby="any"')
+require_fragment(home, 'aria-label="Close search"')
+require_fragment(home, 'title="Close search">×</button>')
+require_fragment(guide, 'aria-label="Close gallery"')
+abort "Unexpected dialog close button on search page" if search.include?('aria-label="Close search"')
+require_fragment(home, %(method="get" role="search" action="#{baseurl}/search/"))
+dialog = home[/<dialog class="jackal-search-dialog".*?<\/dialog>/m].to_s
+require_fragment(dialog, 'type="submit">Search</button>')
+abort "Duplicate search action" if dialog.match?(/<a\b/)
+require_fragment(home, 'data-overlay="true"')
+abort "Duplicate search forms" unless [home, search].all? { |html| html.scan('id="jackal-query"').size == 1 }
+abort "Overlay rendered on search page" if search.include?("jackal-search-dialog")
 require_fragment(guide, 'role="tablist"')
 require_fragment(guide, 'class="jackal-notice admonition tip')
 require_fragment(guide, %(src="#{baseurl}/assets/jackal/tabs.js"))

@@ -26,13 +26,13 @@
 
 .jackal-main { min-height: 56vh; padding-bottom: clamp(3rem, 9vw, 8rem); }
 
-.jackal-main a:not(.button, .btn, .page-link), .jackal-prose a:not(.button, .btn, .page-link) {
+:is(.jackal-main, .jackal-prose, .jackal-search-dialog) a:not(.button, .btn, .page-link) {
   color: var(--jackal-accent);
   text-decoration: underline;
   text-underline-offset: .2em;
 }
 
-.jackal-main a:hover, .jackal-prose a:hover { text-decoration-thickness: .13em; }
+:is(.jackal-main, .jackal-prose, .jackal-search-dialog) a:hover { text-decoration-thickness: .13em; }
 
 .jackal-sr-only {
   position: absolute;
@@ -268,6 +268,21 @@
 }
 .jackal-pagination { margin-block: 2rem; }
 .jackal-affiliate, .jackal-comments { margin-block: 2rem; }
+html:has(.jackal-search-dialog[open]) { overflow: hidden; }
+.jackal-search-dialog {
+  margin: 8dvh auto auto;
+  width: min(42rem, 92vw);
+  max-height: 84dvh;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--jackal-surface);
+  color: var(--jackal-ink);
+  border: 1px solid var(--jackal-border);
+  border-radius: var(--jackal-radius);
+  overflow-wrap: anywhere;
+}
+.jackal-search-dialog::backdrop { background: #000a; }
+.jackal-search-dialog .jackal-search-controls { gap: .75rem; margin-top: .75rem; }
+.jackal-search-dialog .jackal-search-field { flex: 1 1 14rem; }
 .jackal-search-controls .jackal-search-field { width: min(100%, 30rem); }
 .jackal-search-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
 #jackal-search-status:not(:empty) { display: block; margin-block: 1em; }

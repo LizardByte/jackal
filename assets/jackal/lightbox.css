@@ -42,16 +42,6 @@ html:has(.jackal-lightbox[open]) { overflow: hidden; }
 .jackal-lightbox-toolbar strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .jackal-lightbox-toolbar form { justify-self: end; margin: 0; }
 .jackal-lightbox output { min-width: 7ch; text-align: center; font-variant-numeric: tabular-nums; }
-.jackal-lightbox button {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: .5rem;
-  font-size: 1.35rem;
-  border: 1px solid var(--jackal-border);
-  background: var(--jackal-paper);
-}
-.jackal-lightbox button:hover { border-color: var(--jackal-accent); }
 .jackal-lightbox figure {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
