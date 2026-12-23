@@ -32,10 +32,12 @@
     if (base.protocol !== 'https:' || base.username || base.password) return;
     if (!base.pathname.endsWith('/')) base.pathname += '/';
     window._paq ??= [];
-    window._paq.push(['setTrackerUrl', new URL('matomo.php', base).href]);
-    window._paq.push(['setSiteId', siteId]);
-    window._paq.push(['trackPageView']);
-    window._paq.push(['enableLinkTracking']);
+    window._paq.push(
+      ['setTrackerUrl', new URL('matomo.php', base).href],
+      ['setSiteId', siteId],
+      ['trackPageView'],
+      ['enableLinkTracking'],
+    );
     load(new URL('matomo.js', base));
   }
 })();
