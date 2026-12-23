@@ -16,7 +16,14 @@ Dir.mktmpdir("jackal-landing") do |dir|
   Dir.mkdir(File.join(dir, "_includes"))
   File.write(File.join(dir, "_includes/control.html"), "<button>Extra action</button>")
   File.write(File.join(dir, "minimal.html"), "---\nlayout: minimal\ntitle: Standalone\n---\nTool content")
-  File.write(File.join(dir, "normal.html"), "---\nlayout: page\ntitle: Full\nnavbar_extra: [control.html]\n---\n")
+  File.write(File.join(dir, "normal.html"), <<~HTML)
+    ---
+    layout: page
+    title: Full
+    navbar_extra: [control.html]
+    ---
+    <aside>{% include jackal/close-button.html id="close-panel" label="Close news & events" %}</aside>
+  HTML
 
   layouts = {
     "centered" => { marker: "wrap hero-content", logo_only: true, round_logo: false },
@@ -80,6 +87,11 @@ Dir.mktmpdir("jackal-landing") do |dir|
   abort "Missing minimal content" unless minimal.include?("Tool content") && minimal.include?('href="/parent/example/"')
   normal = File.read(File.join(dir, "_site/normal.html"))
   abort "Missing navbar hook" unless normal.include?("Extra action")
+  panel = normal[/<aside>.*?<\/aside>/m].to_s
+  abort "Standalone close button must not submit a form" if panel.include?("<form")
+  ['type="button"', 'id="close-panel"', 'aria-label="Close news &amp; events"', '×</button>'].each do |fragment|
+    abort "Missing #{fragment} on the panel close button" unless panel.include?(fragment)
+  end
   check_navbar(normal, pinned: true, compact: true)
   abort "Expected the default theme button" unless normal.include?('class="theme-toggle"')
   abort "Unexpected theme dropdown" if normal.include?("data-jackal-theme-select")

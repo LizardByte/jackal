@@ -1,0 +1,6 @@
+{% assign jackal_close_label = include.label | default: 'Close' | escape %}
+{% if include.dialog %}<form method="dialog">{% endif %}
+<button class="jackal-dialog-button" type="{% if include.dialog %}submit{% else %}button{% endif %}"
+        {% if include.id %}id="{{ include.id | escape }}"{% endif %}
+        aria-label="{{ jackal_close_label }}" title="{{ jackal_close_label }}">×</button>
+{% if include.dialog %}</form>{% endif %}

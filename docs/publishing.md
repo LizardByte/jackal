@@ -27,12 +27,13 @@ Use `sitemap: false` to exclude a page from the sitemap alone.
 
 Set `jackal.search_mode: overlay` alongside `jackal.search: /search/` to open
 ordinary links to the search route in a dialog. Results appear after you
-pause typing for 200 ms. Press Enter to search immediately. The index loads
-on the first search. Clearing the field removes the results.
+pause typing for 200 ms. The index loads on the first search. Clearing the
+field removes the results.
 
-The dialog preserves the current URL and any active filters. **View results
-page** opens the configured search page with the query in `?q=`. Modified
-clicks, direct URLs and links with a query string also open that page.
+Typing preserves the current URL and any active filters. Click **Search** or
+press Enter to open the configured search page with the query in `?q=`.
+Use **View results page** to copy the link or open it in another tab.
+Modified clicks, direct URLs and links with a query string also open that page.
 Click the backdrop or the **×** in the top corner to close the dialog.
 The **×** inside the field clears the query and keeps the dialog open.
 
@@ -227,18 +228,18 @@ Add `interval: 5` to the section to rotate every five seconds. The full-size
 screenshot viewer always stays manual. Without JavaScript, all images appear in a list.
 See the [examples gallery configuration](../example/examples/index.md).
 
-## Dialog close buttons
+## Close buttons
 
 Use the same **×** as search and the screenshot gallery in your own native
-dialogs. Place the include outside other forms because it renders a
-`<form method="dialog">`. The optional `label` sets the accessible name and
-tooltip and defaults to `Close`.
+dialogs. With `dialog=true`, the include renders a `<form method="dialog">`,
+so place it outside other forms. The optional `label` sets the accessible
+name and tooltip and defaults to `Close`.
 
 ```liquid
 <dialog id="details" closedby="any" aria-labelledby="details-title">
   <div class="jackal-dialog-heading">
     <h2 id="details-title">Issue details</h2>
-    {% include jackal/dialog-close.html label="Close issue details" %}
+    {% include jackal/close-button.html dialog=true label="Close issue details" %}
   </div>
   <p>Details go here.</p>
 </dialog>
@@ -247,6 +248,14 @@ tooltip and defaults to `Close`.
 Open the dialog with `showModal()`. Set `closedby="any"` to also dismiss it
 by clicking the backdrop. Jackal handles backdrop clicks for browsers that
 support native dialogs but lack `closedby`.
+
+For a panel with its own close handler, omit `dialog=true`. The include
+renders a plain `type="button"` control. Supply an `id` to connect it to
+your script.
+
+```liquid
+{% include jackal/close-button.html id="close-player" label="Close player" %}
+```
 
 ## Page introductions and reader tools
 

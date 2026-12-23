@@ -1,9 +1,9 @@
 {% assign search_index = site.jackal.search_index | default: '/search-index.json' %}
 <div class="jackal-dialog-heading">
   <label for="jackal-query">Search pages and posts</label>
-  {% if include.overlay %}{% include jackal/dialog-close.html label="Close search" %}{% endif %}
+  {% if include.overlay %}{% include jackal/close-button.html dialog=true label="Close search" %}{% endif %}
 </div>
-<form class="jackal-search" role="search" action="{{ include.action | relative_url | escape }}"
+<form class="jackal-search" method="get" role="search" action="{{ include.action | relative_url | escape }}"
       data-search-index="{{ search_index | relative_url | escape }}"{% if include.overlay %} data-overlay="true"{% endif %}>
   <div class="jackal-search-controls">
     <input class="jackal-input" type="search" id="jackal-query" name="q" required>

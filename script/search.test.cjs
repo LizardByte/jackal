@@ -36,7 +36,7 @@ function searchPage(index, overlay) {
     input.value = value;
     input.dispatchEvent(new Event('input'));
   }
-  const submit = () => form.dispatchEvent(new Event('submit'));
+  const submit = () => form.dispatchEvent(new Event('submit', { cancelable: true }));
   return { edit, submit, status, results, location };
 }
 
@@ -73,13 +73,22 @@ test('overlay debounces edits and links to the configured route without changing
   assert.equal(location.href, original);
 });
 
-test('overlay submits immediately and clearing cancels delayed and in-flight results', async t => {
+test('overlay lets the browser submit to the results page and cancels pending previews', t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const { edit, submit, status } = searchOverlay([]);
+  edit('docs');
+  assert.equal(submit(), true);
+  t.mock.timers.runAll();
+  assert.equal(status.value, '');
+});
+
+test('clearing the overlay cancels delayed and in-flight results', async t => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const index = Promise.withResolvers();
-  const { edit, submit, pageLink, results, status, location } = searchOverlay(index.promise);
+  const { edit, pageLink, results, status, location } = searchOverlay(index.promise);
   const original = location.href;
   edit('docs');
-  submit();
+  t.mock.timers.tick(200);
   assert.equal(status.value, 'Searching…');
   edit('doc');
   edit('  ');
@@ -147,7 +156,7 @@ test('editing a pending or completed search clears results and only the query pa
   const { edit, submit, results, status, location } = searchPage(index.promise);
   const original = location.href;
   edit('old');
-  submit();
+  assert.equal(submit(), false);
   assert.equal(status.value, 'Searching…');
   assert.equal(location.searchParams.get('q'), 'old');
   edit('new');

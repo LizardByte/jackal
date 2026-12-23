@@ -106,6 +106,13 @@
   } else {
     input.value = new URLSearchParams(location.search).get('q') ?? '';
     if (input.value) void search(input.value);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const url = new URL(location.href);
+      url.searchParams.set('q', input.value);
+      history.replaceState(null, '', url);
+      void search(input.value);
+    });
   }
   input.addEventListener('input', () => {
     searchId += 1;
@@ -117,14 +124,5 @@
       url.searchParams.delete('q');
       history.replaceState(null, '', url);
     }
-  });
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!overlay) {
-      const url = new URL(location.href);
-      url.searchParams.set('q', input.value);
-      history.replaceState(null, '', url);
-    }
-    void search(input.value);
   });
 })();
