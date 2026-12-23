@@ -9,9 +9,6 @@
   <script src="{% include jackal/url.html url='/assets/jackal/clear-search.js' asset=true %}" defer></script>
 {% endif %}
 {% include jackal/resources.html kind='script' resources=site.jackal.scripts %}
-{% assign external_scripts = page['ext-js'] %}
-{% include jackal/resources.html kind='script' resources=external_scripts %}
-{% include jackal/resources.html kind='script' resources=page.js %}
 {% include jackal/resources.html kind='script' resources=page.scripts %}
 {% assign carousels = page.sections | where: 'type', 'carousel' %}
 {% if carousels.size > 0 or jackal_cover_count > 1 or page.dynamic_cover %}

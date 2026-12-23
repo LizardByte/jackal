@@ -6,12 +6,10 @@
     <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
     <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
   {% endif %}
-  {% assign social_title = page.share_title | default: page['share-title'] | default: page.title | default: jackal_title %}
-  {% assign social_description = page.share_description | default: page['share-description'] | default: jackal_description %}
-  {% assign social_media = page.share_image | default: page['share-img'] | default: page.cover
-    | default: page['cover-img'] | default: site.jackal.share_image %}
-  {% assign social_image = social_media | first | default: social_media %}
-  {% assign social_image = social_image.src | default: social_image %}
+  {% assign social_title = page.share_title | default: page.title | default: jackal_title %}
+  {% assign social_description = page.share_description | default: jackal_description %}
+  {% assign first_cover = page.cover | first | default: page.cover %}
+  {% assign social_image = page.share_image | default: first_cover.src | default: first_cover | default: site.jackal.share_image %}
   <meta property="og:site_name" content="{{ jackal_title | escape }}">
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ social_title | escape }}">
@@ -50,7 +48,7 @@
   {% if jackal_has_search %}
     <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/clear-search.css' asset=true %}">
   {% endif %}
-  {% if jackal_covers or page.dynamic_cover %}
+  {% if page.cover or page.dynamic_cover %}
     <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/cover.css' asset=true %}">
   {% endif %}
   {% if page.lightbox %}
@@ -69,9 +67,5 @@
     <link rel="stylesheet" href="{% include jackal/url.html url=brand_styles asset=true %}">
   {% endif %}
   {% include jackal/resources.html kind='style' resources=site.jackal.styles %}
-  {% assign external_styles = page['ext-css'] %}
-  {% include jackal/resources.html kind='style' resources=external_styles %}
-  {% include jackal/resources.html kind='style' resources=page.css %}
   {% include jackal/resources.html kind='style' resources=page.styles %}
-  {% assign head_hooks = page.head_extra | default: page['head-extra'] %}
-  {% for hook in head_hooks %}{% include {{ hook }} %}{% endfor %}
+  {% for hook in page.head_extra %}{% include {{ hook }} %}{% endfor %}

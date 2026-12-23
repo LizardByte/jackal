@@ -1,18 +1,12 @@
 {% assign heading = include.heading | default: 'h3' %}
-{% assign preview_words = site.excerpt_length | default: 32 %}
 {% assign blog = site.jackal.blog %}
-{% assign show_excerpt = blog.show_excerpt %}
-{% if show_excerpt == nil %}{% assign show_excerpt = site.feed_show_excerpt %}{% endif %}
-{% assign show_tags = blog.show_tags %}
-{% if show_tags == nil %}{% assign show_tags = site.feed_show_tags %}{% endif %}
+{% assign preview_words = blog.excerpt_length | default: 32 %}
 <div class="{% if include.list %}jackal-post-list{% else %}media-grid{% endif %}">
   {% assign jackal_post_limit = include.limit | default: include.posts.size %}
   {% for jackal_post in include.posts limit: jackal_post_limit %}
     <article class="{% unless include.list %}media-category {% endunless %}jackal-post-card">
-      {% assign cover = jackal_post.cover | default: jackal_post['cover-img'] %}
-      {% assign first_cover = cover | first | default: cover %}
-      {% assign thumbnail = jackal_post.thumbnail | default: jackal_post['thumbnail-img']
-        | default: first_cover.src | default: first_cover %}
+      {% assign first_cover = jackal_post.cover | first | default: jackal_post.cover %}
+      {% assign thumbnail = jackal_post.thumbnail | default: first_cover.src | default: first_cover %}
       {% if thumbnail %}
         <a class="jackal-post-thumbnail" href="{{ jackal_post.url | relative_url | escape }}"
            aria-label="{{ jackal_post.title | escape }}" tabindex="-1">
@@ -25,11 +19,11 @@
         <{{ heading }}><a href="{{ jackal_post.url | relative_url | escape }}">{{ jackal_post.title | escape }}</a></{{ heading }}>
         {% if blog.show_subtitle and jackal_post.subtitle %}<p>{{ jackal_post.subtitle | escape }}</p>{% endif %}
         {% if blog.show_authors %}{% include jackal/authors.html post=jackal_post %}{% endif %}
-        {% unless show_excerpt == false %}{% include jackal/post-summary.html post=jackal_post limit=preview_words %}{% endunless %}
+        {% unless blog.show_excerpt == false %}{% include jackal/post-summary.html post=jackal_post limit=preview_words %}{% endunless %}
         {% if blog.show_read_more %}
           <a href="{{ jackal_post.url | relative_url | escape }}">Read more<span class="jackal-visually-hidden"> about {{ jackal_post.title | escape }}</span></a>
         {% endif %}
-        {% unless show_tags == false %}{% include jackal/post-tags.html tags=jackal_post.tags %}{% endunless %}
+        {% unless blog.show_tags == false %}{% include jackal/post-tags.html tags=jackal_post.tags %}{% endunless %}
       </div>
     </article>
   {% endfor %}

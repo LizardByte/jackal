@@ -4,7 +4,6 @@
 {% if page.layout == 'catalog' or content contains 'type="search"' or content contains "type='search'" %}
   {% assign jackal_has_search = true %}
 {% endif %}
-{% assign jackal_covers = page.cover | default: page['cover-img'] %}
 <html lang="{{ page.lang | default: site.lang | default: 'en' | escape }}"
       data-jackal-container="{{ jackal_product.container | default: site.jackal.product.container | default: 'standard' | escape }}"
       data-jackal-density="{{ jackal_product.density | default: site.jackal.product.density | default: 'comfortable' | escape }}"
@@ -31,12 +30,11 @@
     {% include jackal/landing/header.html %}
     <main id="main"{% unless page.layout == 'landing' or page.layout == 'home' %} class="jackal-main"{% endunless %}
           tabindex="-1">
-      {% if jackal_covers or page.dynamic_cover %}{% include jackal/cover.html %}{% endif %}
+      {% if page.cover or page.dynamic_cover %}{% include jackal/cover.html %}{% endif %}
       {{ content }}
     </main>
     {% include jackal/landing/footer.html %}
-    {% assign footer_hooks = page.footer_extra | default: page['footer-extra'] %}
-    {% for hook in footer_hooks %}{% include {{ hook }} %}{% endfor %}
+    {% for hook in page.footer_extra %}{% include {{ hook }} %}{% endfor %}
     {% include jackal/scripts.html %}
   </body>
 </html>
