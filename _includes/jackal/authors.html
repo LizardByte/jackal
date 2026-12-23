@@ -1,6 +1,7 @@
-{% assign authors = page.authors %}
-{% if authors == nil and page.author %}
-  {% assign authors = '' | split: '' | push: page.author %}
+{% assign publication = include.post | default: page %}
+{% assign authors = publication.authors %}
+{% if authors == nil and publication.author %}
+  {% assign authors = '' | split: '' | push: publication.author %}
 {% endif %}
 {% if authors.size > 0 %}
   <ul class="jackal-authors" aria-label="Authors">

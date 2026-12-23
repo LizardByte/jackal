@@ -21,7 +21,33 @@ jobs:
       contents: read
     with:
       source_dir: example
-      config_files: example/_config.yml
+      config_files: >-
+        ${{ github.event_name == 'pull_request' && 'example/_config.yml' ||
+            'example/_config.yml,example/_pages.yml' }}
+      upload_pages: true
+
+  deploy:
+    name: Publish the example site
+    needs:
+      - site
+      - compatibility
+    if: >-
+      github.ref == 'refs/heads/master' && github.event_name != 'pull_request' &&
+      needs.site.outputs.pages_artifact != ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the built files
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
+        with:
+          artifact_name: ${{ needs.site.outputs.pages_artifact }}
 
   verify-preview:
     name: Verify the rendered preview
@@ -89,17 +115,18 @@ jobs:
           bundle exec jekyll build --source example --destination _site/root --config example/_config.yml
           ruby script/verify-preview.rb _site/root '' https://example.org
 
-      - name: Build and verify a nested preview
+      - name: Verify the Jackal Pages path, pagination and preview redirect
         env:
           JEKYLL_SOURCE: ${{ github.workspace }}/example
-          CONFIG_FILES: example/_config.yml,example/_preview.yml
+          CONFIG_FILES: example/_config.yml,example/_pages.yml,example/_preview.yml
+          JEKYLL_ENV: production
           PREVIEW: 'true'
         run: |
           bundle exec ruby script/build-site.rb
-          ruby script/verify-preview.rb "$RUNNER_TEMP/jackal-preview/previews/42/ThemerrDB" \
-            /previews/42/ThemerrDB https://preview.example.org
-          cmp "$RUNNER_TEMP/jackal-preview/404.html" "$RUNNER_TEMP/jackal-preview/previews/42/ThemerrDB/404.html"
-          grep -F 'url=/previews/42/ThemerrDB/' "$RUNNER_TEMP/jackal-preview/index.html"
+          preview="$RUNNER_TEMP/jackal-preview"
+          ruby script/verify-preview.rb "$preview/jackal" /jackal https://app.lizardbyte.dev --paginated
+          cmp "$preview/404.html" "$preview/jackal/404.html"
+          grep -F 'url=/jackal/' "$preview/index.html"
 
       - name: Check the preview comment and build the gem
         run: |
