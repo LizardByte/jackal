@@ -77,6 +77,9 @@ gallery = read_page(site_dir, "examples/index.html")
   require_fragment(gallery, %(href="https://#{project}.lizardbyte.dev/"))
   abort "Unexpected duplicate example for #{project}" if File.exist?(File.join(site_dir, project, INDEX_FILE))
 end
+%w[/ /GameDB/ /dashboard/ /libvirtualhid/].each do |path|
+  require_fragment(gallery, %(href="https://app.lizardbyte.dev#{path}"))
+end
 %W[examples/community/ examples/product/ #{showcase_path} catalog/].each do |path|
   require_fragment(gallery, %(href="#{baseurl}/#{path}"))
 end

@@ -22,7 +22,7 @@ sections:
           - label: Visit the product example
             url: /examples/product/
   - type: cards
-    title: Project site examples
+    title: Product sites
     items:
       - title: Sunshine
         logo: /assets/example/sunshine.svg
@@ -42,6 +42,30 @@ sections:
         actions:
           - label: Visit Koko
             url: https://koko.lizardbyte.dev/
+  - type: cards
+    id: lizardbyte-sites
+    title: LizardByte sites
+    items:
+      - title: LizardByte
+        description: An organization homepage with a searchable project directory and a blog for release notes.
+        actions:
+          - label: Visit LizardByte
+            url: https://app.lizardbyte.dev/
+      - title: GameDB
+        description: A searchable game catalog with rotating cover art and screenshot galleries.
+        actions:
+          - label: Browse GameDB
+            url: https://app.lizardbyte.dev/GameDB/
+      - title: Dashboard
+        description: Charts and tables for tracking stars, issues, and pull requests across repositories.
+        actions:
+          - label: View Dashboard
+            url: https://app.lizardbyte.dev/dashboard/
+      - title: libvirtualhid
+        description: A C++ library overview with feature cards and a separate page for its Windows driver.
+        actions:
+          - label: Visit libvirtualhid
+            url: https://app.lizardbyte.dev/libvirtualhid/
   - type: cards
     title: Content examples
     items:

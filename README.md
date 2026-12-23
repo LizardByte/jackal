@@ -256,6 +256,10 @@ to its dark-mode `source` and supply the default image in the `img` element.
 - [Sunshine](https://sunshine.lizardbyte.dev/) includes the device scene, setup illustration, clients, and download grid.
 - [Themerr](https://themerr.lizardbyte.dev/) includes the centered coral hero, server features, and setup panels.
 - [Koko](https://koko.lizardbyte.dev/) includes the collection artwork, media categories, and development panel.
+- [LizardByte](https://app.lizardbyte.dev/) combines a project directory with a release blog.
+- [GameDB](https://app.lizardbyte.dev/GameDB/) uses rotating covers and screenshot galleries.
+- [Dashboard](https://app.lizardbyte.dev/dashboard/) displays charts and tables in a wide layout.
+- [libvirtualhid](https://app.lizardbyte.dev/libvirtualhid/) pairs a library overview with a Windows driver page.
 
 Each project supplies its own logos, icons, colors, and content. The landing CSS
 and layout ship in the theme package. Shared styles and example files adapted
