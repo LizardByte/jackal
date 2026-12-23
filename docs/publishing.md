@@ -422,6 +422,75 @@ migration, move the selected provider settings under `jackal` explicitly.
 
 ## Moving a Beautiful Jekyll Next site
 
+### 1. Preserve the public addresses
+
+Build the existing site once and keep the output outside the source tree.
+Save a list of the public pages, redirects, feeds, downloads and generated
+data endpoints. Record the title, canonical URL, summary and share image
+for a representative release post. Check an existing tag bookmark with
+its original spelling and capitalization.
+
+Start a parallel config such as `_config_jackal.yml`. Copy the site's
+`url`, `baseurl`, `timezone`, `permalink`, collections, defaults, plugins,
+exclusions and pagination paths. Keep its current publishing workflow
+until the preview works. Replace the old theme declaration with
+`theme: jekyll-theme-jackal` in this config.
+
+### 2. Map the site settings
+
+| Beautiful Jekyll Next setting | Jackal destination |
+| --- | --- |
+| `navbar-links` | `jackal.nav` entries with `label` and `url`. Use `items` for a dropdown. |
+| `avatar`, `title-img` | `jackal.product.logo` and `jackal.product.logo_size`. Keep artwork in the site. |
+| `social-network-links` | `jackal.social` entries with a label, full URL and optional icon. |
+| `share-links-active` | `jackal.share` and a list in `jackal.share_platforms`. |
+| `site-css`, `site-js` | `jackal.styles`, `jackal.scripts` |
+| `date_format` | `jackal.date_format` |
+| `feed_show_excerpt`, `feed_show_tags` | `jackal.blog.show_excerpt`, `jackal.blog.show_tags` |
+| `excerpt_length` | `jackal.blog.excerpt_length` and `jackal.feed_excerpt_length` |
+| `rss-description`, `gtag` | `jackal.feed_description`, `jackal.analytics` |
+| `giscus` | `jackal.giscus` with `repo`, `repo_id`, `category_id`, `reactions_enabled` and `input_position` |
+| `edit_page_button` | `jackal.edit_url` pointing to the repository edit URL up to the branch and site directory. |
+
+Review the [optional integrations](#optional-integrations) before enabling
+third-party services.
+
+For example, a project at `https://example.org/tool/` can use the following
+configuration. Replace the addresses and artwork with the site's own.
+
+```yaml
+theme: jekyll-theme-jackal
+title: Tool
+url: https://example.org
+baseurl: /tool
+jackal:
+  product:
+    logo: /assets/mark.svg
+  umbrella:
+    url: https://example.org/
+  nav:
+    - label: Documentation
+      url: /docs/
+    - label: Support
+      url: /support/
+      scope: umbrella
+```
+
+Documentation resolves to `/tool/docs/` and Support to `/support/`. In
+templates, pass project paths through `relative_url` once. Use
+`absolute_url` for canonical and share URLs. Load a shared profile before
+the site config to reuse organization settings. Each site can override
+its own palette, logo and navigation. A later YAML list replaces the
+earlier list in full.
+
+### 3. Port layouts and content
+
+Keep release templates that add project-specific content and set their
+parent to `layout: post`. Check site-owned files named like theme layouts
+or includes, since Jekyll gives local overrides priority. Move site-specific
+extensions to hooks where possible. Copy the route stubs from the
+[publishing routes table](#publishing-routes) only for features you use.
+
 Convert these settings in front matter, site defaults, and any generators
 that write pages. Jackal ignores the old keys.
 
@@ -436,13 +505,6 @@ that write pages. Jackal ignores the old keys.
 | `head-extra`, `footer-extra` | `head_extra`, `footer_extra` |
 | `ext-css` and `css` | One ordered `styles` list |
 | `ext-js` and `js` | One ordered `scripts` list |
-| `site-css`, `site-js` | `jackal.styles`, `jackal.scripts` |
-| `avatar` | `jackal.product.logo` |
-| `date_format` | `jackal.date_format` |
-| `feed_show_excerpt`, `feed_show_tags` | `jackal.blog.show_excerpt`, `jackal.blog.show_tags` |
-| `excerpt_length` | `jackal.blog.excerpt_length` and `jackal.feed_excerpt_length` |
-| `rss-description`, `gtag` | `jackal.feed_description`, `jackal.analytics` |
-| `giscus` | `jackal.giscus` with `repo`, `repo_id`, `category_id`, `reactions_enabled` and `input_position` |
 
 Convert path-to-caption pairs to records with `src` and `caption`. Omit
 image overrides that match the first cover. Put hook files in the site's
@@ -459,3 +521,32 @@ or `layout: catalog` for a data browser. Migrate existing markup to Jackal's
 and `button` styles. The [release catalog example](../example/catalog/index.html)
 shows a responsive table and filter built with Jackal styles and a small
 plain JavaScript file. Use asset lists for page-specific CSS or behavior.
+
+### 4. Test the staged site and switch publishing
+
+Run the following from a checkout of the Jackal revision you intend to pin.
+Adjust the site path. Jackal owns the Ruby bundle, so the consumer can
+use it without maintaining a second set of gem versions.
+
+```sh
+bundle install
+bundle exec jekyll serve --source ../tool --config ../tool/_config_jackal.yml
+```
+
+- Compare the old and new route lists. Try a deep link, the 404 page,
+  one redirected URL and a downloaded file under the real project path.
+- Inspect the RSS feed, sitemap and search index. Confirm that an article
+  appears only once, search finds its text and the links include the base path.
+- Check a release with a heading first, a post without a cover, the last
+  blog page and a tag with mixed capitalization. Inspect the generated
+  metadata as well as the visible page.
+- Try both color modes, keyboard navigation, mobile widths and a browser
+  with reduced motion. Check that a project can load its own assets even
+  when the parent site's assets are unavailable.
+- Follow [Build and preview](build-and-preview.md) to pin the build and
+  preview-comment workflows to the same revision. Use that workflow's
+  rendered artifact to check generated catalogs and deployment paths.
+- Switch the Pages source to GitHub Actions at cutover. Verify the published
+  site before retiring a shared workflow. Migrate every caller first.
+  Keep the previous deployment revision and Pages source setting available
+  in case you need to roll back.

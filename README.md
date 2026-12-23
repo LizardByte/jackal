@@ -343,3 +343,5 @@ from the original sites retain their source attribution in [the landing notices]
 When migrating a site, keep its existing `url`, `baseurl`, permalinks, feeds, and redirects.
 Keep generated data, release assets, and downloads at their existing public paths.
 Build and compare the new output before changing a site's publishing workflow.
+The [Beautiful Jekyll Next migration checklist](docs/publishing.md#moving-a-beautiful-jekyll-next-site)
+walks through configuration, content, validation and rollout.
