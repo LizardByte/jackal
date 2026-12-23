@@ -14,6 +14,10 @@ the shared page structure, responsive components, and system, light, and dark co
 
 ## Preview
 
+Visit the [Jackal example site](https://app.lizardbyte.dev/jackal/). Theme CI publishes
+the example to GitHub Pages on pushes to `master` and manual runs on that branch.
+PR previews still run at the server root.
+
 From the theme checkout, install Ruby and Bundler, then run:
 
 ```sh

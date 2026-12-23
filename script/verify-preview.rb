@@ -5,7 +5,8 @@ require "json"
 INDEX_FILE = "index.html"
 
 site_dir, baseurl, origin = ARGV
-abort "Usage: ruby script/verify-preview.rb SITE_DIR BASEURL ORIGIN" unless origin
+abort "Usage: ruby script/verify-preview.rb SITE_DIR BASEURL ORIGIN [--paginated]" unless origin
+paginated = ARGV.include?("--paginated")
 
 def require_fragment(html, fragment)
   abort "Missing rendered fragment: #{fragment}" unless html.include?(fragment)
@@ -24,7 +25,7 @@ pages = [INDEX_FILE] + %w[catalog/index.html
            examples/community/index.html examples/product/index.html
            search/index.html tags/index.html 404.html] + ["#{post_path}index.html", "#{showcase_path}index.html"]
 
-pages << "blog/page2/index.html" unless baseurl.empty?
+pages << "blog/page2/index.html" if paginated
 
 home = read_page(site_dir, INDEX_FILE)
 version = home[%r{/assets/jackal/landing\.css\?v=(\d+)"}, 1]
@@ -33,6 +34,7 @@ abort "Missing version on local styles" unless version
 # Live sites can be link destinations, but the example must supply its own assets.
 Dir.glob(File.join(site_dir, "**", "*.{html,js,css}")).each do |file|
   source = File.read(file, encoding: "UTF-8")
+  source = source.gsub("#{origin}#{baseurl}/", "/")
   source = source.gsub(/<a\s[^>]*>/i, "") if file.end_with?(".html")
   if source.match?(%r{https?://[a-z0-9.-]+\.lizardbyte\.dev/}i)
     abort "Example depends on a live site asset in #{file}"
@@ -133,7 +135,7 @@ require_fragment(showcase, 'data-code-dark="slate"')
 blog = read_page(site_dir, "blog/index.html")
 require_fragment(blog, 'class="jackal-post-thumbnail"')
 require_fragment(blog, 'class="jackal-post-list"')
-if baseurl.empty?
+unless paginated
   abort "Expected both posts on the first page" unless blog.scan('class="jackal-post-card"').size == 2
 else
   require_fragment(blog, %(rel="next" href="#{baseurl}/blog/page2/"))
@@ -145,7 +147,7 @@ else
   abort "Pagination repeated a newer post" if older_posts.include?(%(href="#{baseurl}/#{showcase_path}"))
 end
 
-first_cover = baseurl.empty? ? blog : older_posts
+first_cover = paginated ? older_posts : blog
 require_fragment(first_cover, %(src="#{baseurl}/assets/example/maple-makers-preview.jpg"))
 require_fragment(first_cover, "<p>Give several sites a shared design and their own identities.</p>")
 
