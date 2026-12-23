@@ -12,7 +12,7 @@ Dir.mktmpdir("jackal-posts") do |dir|
   File.write(File.join(dir, "search-index.json"), "---\nlayout: search-index\n---\n")
   {
     "first" => "tags: [2026, day]\nauthor: {name: Charles Jones, github: charles}",
-    "second" => "tags: [DAY]\nauthor: Alex",
+    "second" => "tags: [DAY, day]\nauthor: Alex",
     "team" => "authors: [Alex, Morgan]",
     "anonymous" => ""
   }.each do |slug, metadata|
@@ -40,6 +40,10 @@ Dir.mktmpdir("jackal-posts") do |dir|
   abort "Expected search text to be decoded once" unless entry.fetch("text") == expected_text
 
   tags = File.read(File.join(dest, "tags.html"))
+  abort "Missing original tag bookmark" unless tags.scan('id="DAY"').size == 1
+  abort "Duplicate numeric bookmark" unless tags.scan('id="2026"').size == 1
+  abort "Expected two unique posts" unless tags.match?(%r{href="#day">day \(2\)</a>}i)
+  abort "Missing date for each tag entry" unless tags.scan('datetime="2020-01-01').size == 3
   sections = tags.scan(%r{<section id="([^"]+)">(.*?)</section>}m)
   abort "Expected two tag groups" unless sections.map(&:first) == %w[2026 day]
   sections.each do |tag, html|

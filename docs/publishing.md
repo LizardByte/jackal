@@ -87,7 +87,9 @@ Use `share_title`, `share_description`, and `share_image` to override them, or
 share image.
 
 The tag archive groups names without regard to capitalization or surrounding
-whitespace. Post links use the lowercase form of the tag.
+whitespace. Post links use the lowercase form of the tag. The original case
+of each tag remains a valid bookmark. Counts include each post once, even
+if it has two variants of a tag. Dates use `jackal.date_format` or `date_format`.
 
 The theme control uses monitor, sun, and moon icons for System, Light, and Dark.
 One button cycles through all three modes. Set `jackal.code.light` and `jackal.code.dark` independently to
