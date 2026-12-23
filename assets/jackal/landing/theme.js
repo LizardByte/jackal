@@ -28,7 +28,7 @@
   }
 
   function updateControls() {
-    const select = document.querySelector('.theme-select');
+    const select = document.querySelector('[data-jackal-theme-select]');
     if (select) select.value = mode;
     const toggle = document.querySelector('.theme-toggle');
     if (toggle) {
@@ -98,8 +98,12 @@
   function setupHeader() {
     const header = document.querySelector('[data-compact-on-scroll]');
     if (!header) return;
+    const rootStyle = getComputedStyle(root);
     function update() {
-      header.classList.toggle('is-compact', window.scrollY > 72);
+      // Keep the gap larger than the 1.75rem lost from the scroll range when the header shrinks.
+      const compact = header.classList.contains('is-compact');
+      const threshold = (compact ? 2.5 : 4.5) * Number.parseFloat(rootStyle.fontSize);
+      header.classList.toggle('is-compact', window.scrollY > threshold);
     }
     update();
     window.addEventListener('scroll', update, { passive: true });
@@ -108,7 +112,7 @@
   applyTheme();
   document.addEventListener('DOMContentLoaded', () => {
     setupHeader();
-    const select = document.querySelector('.theme-select');
+    const select = document.querySelector('[data-jackal-theme-select]');
     if (select) {
       select.addEventListener('change', () => saveMode(select.value));
       select.hidden = false;

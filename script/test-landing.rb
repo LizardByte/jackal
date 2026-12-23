@@ -109,7 +109,7 @@ Dir.mktmpdir("jackal-landing") do |dir|
                           "compact_on_scroll" => true)
   Jekyll::Site.new(config).process
   normal = File.read(File.join(dir, "_site/normal.html"))
-  ['class="theme-select"', 'data-compact-on-scroll', '<title>Full / Demo</title>'].each do |fragment|
+  ['data-jackal-theme-select', 'data-compact-on-scroll', '<title>Full / Demo</title>'].each do |fragment|
     abort "Missing navigation option #{fragment}" unless normal.include?(fragment)
   end
 end

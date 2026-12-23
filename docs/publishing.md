@@ -74,8 +74,10 @@ the number of posts on each page. Without the plugin all posts remain accessible
 
 ## Standalone pages and navigation
 
-Use `layout: minimal` to keep the normal page content, head, styles and
-scripts with a simple home link in place of the navigation and full footer.
+Use `layout: minimal` for a [standalone page](navigation/minimal.png).
+It keeps the normal page content, head, styles and scripts with a simple
+home link in place of the navigation and full footer.
+
 For other layouts, `navbar_extra` in page front matter
 accepts a list of include names for header actions.
 
@@ -90,7 +92,10 @@ jackal:
   append_site_title: true
 ```
 
-The compact header stays at the top on desktop and shrinks on scroll.
+On desktop, `compact_on_scroll` keeps the header at the top and shrinks it
+as you scroll. Compare the [expanded header](navigation/expanded.png) with
+the [compact header](navigation/compact.png). Both use the theme dropdown.
+
 The default theme button cycles through System, Light and Dark. Set
 `enabled: false` to hide the control. Disable `append_site_title` to use
 only the page title. Landing pages already have independent titles.
