@@ -364,6 +364,16 @@ on pages with tabs. All panel content remains readable without JavaScript.
   from the [Giscus configuration generator](https://giscus.app/). Enable
   `comments: true` on a page or post. Use `mapping: specific` with `term` to
   retain a known discussion mapping when changing a page's URL.
+  For [self-hosted Giscus](https://github.com/giscus/giscus/blob/main/SELF-HOSTING.md),
+  set `hostname` to the HTTPS host without its scheme. The optional `theme`
+  accepts a name, a URL or a site-relative path such as `/assets/giscus.css`.
+  Set `lazy_loading: false` to load immediately.
+- For [Utterances](https://utteranc.es/), install the app on a public
+  repository with issues enabled. Set `jackal.utterances.repo` to
+  `owner/repository` and optionally set `issue_term` (default `pathname`),
+  `theme` and `label`. If both services are configured,
+  `comments: true` prefers Giscus. Choose `comments: utterances` or
+  `comments: giscus` per page, or disable both with `comments: false`.
 - Set `jackal.analytics` to a GA4 measurement ID. Jackal loads it in production
   builds. For previews, use a config override with `jackal.analytics: false`.
 - Set `jackal.social` to footer links with `label`, `url`, and an optional

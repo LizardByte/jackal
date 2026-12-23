@@ -1,0 +1,35 @@
+# frozen_string_literal: true
+
+require "jekyll"
+require "tmpdir"
+
+Dir.mktmpdir("jackal-comments") do |dir|
+  %w[true false giscus utterances].each do |mode|
+    File.write(File.join(dir, "#{mode}.html"), "---\nlayout: page\ncomments: #{mode}\n---\n")
+  end
+  config = Jekyll.configuration(
+    "source" => dir, "destination" => File.join(dir, "_site"), "quiet" => true,
+    "theme" => "jekyll-theme-jackal", "url" => "https://example.org", "baseurl" => "/site",
+    "jackal" => {
+      "giscus" => {
+        "repo" => "group/forum", "repo_id" => "abc", "category_id" => "def",
+        "hostname" => "discuss.example.org", "theme" => "/colors.css"
+      },
+      "utterances" => { "repo" => "group/issues", "issue_term" => "title", "label" => "feedback" }
+    }
+  )
+  Jekyll::Site.new(config).process
+  read = ->(mode) { File.read(File.join(dir, "_site", "#{mode}.html")) }
+  abort "Comments should be off" if read.call(false).include?("/client.js")
+  %w[true giscus].each do |mode|
+    html = read.call(mode)
+    abort "Expected one provider" unless html.scan("/client.js").size == 1
+    abort "Missing custom host" unless html.include?("https://discuss.example.org/client.js")
+    abort "Missing theme path" unless html.include?('data-theme="https://example.org/site/colors.css"')
+  end
+  issues = read.call("utterances")
+  abort "Expected only Utterances" unless issues.scan("/client.js").size == 1
+  ["https://utteranc.es/client.js", 'repo="group/issues"', 'issue-term="title"', 'label="feedback"'].each do |fragment|
+    abort "Missing #{fragment}" unless issues.include?(fragment)
+  end
+end
