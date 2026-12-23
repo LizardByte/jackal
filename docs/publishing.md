@@ -92,8 +92,10 @@ jackal:
 ```
 
 Set `pin_navbar: false` to let the navbar scroll away with the page.
-Set `compact_on_scroll: false` to keep it at full height. On mobile the
-navbar always scrolls with the page and keeps its normal height.
+Set `compact_on_scroll: false` to keep it at full height. Pinning starts
+after the theme script measures the navbar. If the script is unavailable,
+the navbar scrolls with the page so linked headings stay visible. On mobile
+the navbar always scrolls with the page and keeps its normal height.
 
 For a [theme dropdown](navigation/dropdown.png), set `theme_switcher.style`
 to `dropdown`. Set `theme_switcher.enabled` to `false` to hide the control.

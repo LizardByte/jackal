@@ -6,6 +6,7 @@ require "tmpdir"
 def check_navbar(html, pinned:, compact:)
   header = html[/<header\b[^>]*>/]
   abort "Missing navbar" unless header
+  abort "Navbar marked ready before measurement" if header.include?("data-jackal-navbar-ready")
   abort "Expected pin_navbar=#{pinned}" unless header.include?("data-pin-navbar") == pinned
   abort "Expected compact_on_scroll=#{compact}" unless header.include?("data-compact-on-scroll") == compact
 end

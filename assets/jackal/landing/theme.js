@@ -102,6 +102,7 @@
       root.style.setProperty('--jackal-navbar-height', `${header.offsetHeight}px`);
     }
     updateHeight();
+    header.dataset.jackalNavbarReady = '';
     if (typeof ResizeObserver === 'function') {
       new ResizeObserver(updateHeight).observe(header, { box: 'border-box' });
     }

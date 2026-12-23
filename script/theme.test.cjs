@@ -48,8 +48,8 @@ test('the theme dropdown leaves a custom navbar select with the same class alone
   assert.equal(language.value, 'en');
 });
 
-test('pinned navigation tracks its full height even when compacting is disabled', () => {
-  const header = { offsetHeight: 220 };
+test('pinned navigation becomes ready after measurement and tracks height without compacting', () => {
+  const header = { dataset: {}, offsetHeight: 220 };
   let resize;
   class ResizeObserver {
     constructor(callback) { resize = callback; }
@@ -61,6 +61,7 @@ test('pinned navigation tracks its full height even when compacting is disabled'
   const { document } = loadTheme({ '.site-header[data-pin-navbar]': header }, 16, { ResizeObserver });
   const { style } = document.documentElement;
   assert.equal(style['--jackal-navbar-height'], '220px');
+  assert.equal(header.dataset.jackalNavbarReady, '');
   header.offsetHeight = 89;
   resize();
   assert.equal(style['--jackal-navbar-height'], '89px');
