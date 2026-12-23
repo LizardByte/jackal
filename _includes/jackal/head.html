@@ -4,6 +4,8 @@
   {% if jackal_article and jackal_description == nil %}
     {% capture jackal_description %}{% include jackal/post-summary.html post=page %}{% endcapture %}
     {% assign jackal_description = jackal_description | strip_html | strip %}
+  {% elsif jackal_description == nil %}
+    {% assign jackal_description = page.excerpt %}
   {% endif %}
   {% assign jackal_description = jackal_description | default: site.description %}
   {% if jackal_description %}

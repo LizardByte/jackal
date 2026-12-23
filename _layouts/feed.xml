@@ -16,7 +16,7 @@
         <description>
           {% if post.subtitle %}{{ post.subtitle | strip_html | xml_escape }} - {% endif %}
           {% capture preview %}{% include jackal/post-summary.html post=post limit=excerpt_length %}{% endcapture %}
-          {{ preview | strip_html | strip | escape_once }}
+          {{ preview | strip_html | strip | xml_escape }}
         </description>
       </item>
     {% endfor %}
