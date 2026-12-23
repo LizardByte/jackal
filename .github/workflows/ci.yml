@@ -28,7 +28,9 @@ jobs:
 
   deploy:
     name: Publish the example site
-    needs: [site, compatibility]
+    needs:
+      - site
+      - compatibility
     if: >-
       github.ref == 'refs/heads/master' && github.event_name != 'pull_request' &&
       needs.site.outputs.pages_artifact != ''
