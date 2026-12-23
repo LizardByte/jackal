@@ -4,10 +4,14 @@ const { setImmediate } = require('node:timers/promises');
 const test = require('node:test');
 const vm = require('node:vm');
 
-function searchPage(index) {
-  const input = new EventTarget();
+const searchRoute = 'https://example.org/docs/find/';
+
+function searchPage(index, overlay) {
+  const input = Object.assign(new EventTarget(), { focus() {} });
   const form = Object.assign(new EventTarget(), {
-    dataset: { searchIndex: '/search-index.json' },
+    action: searchRoute,
+    dataset: { searchIndex: '/search-index.json', overlay: String(Boolean(overlay)) },
+    closest: () => overlay?.dialog,
     querySelector: () => input,
   });
   const status = {};
@@ -17,15 +21,16 @@ function searchPage(index) {
     replaceChildren() { this.items = []; },
   };
   const document = {
-    querySelector: () => form,
+    links: overlay?.links,
+    querySelector: selector => selector === '.menu-toggle' ? overlay.menu : form,
     getElementById: id => id === 'jackal-search-status' ? status : results,
     createElement: () => ({ append(link) { this.title = link.textContent; } }),
   };
-  const location = new URL('https://example.org/search/?lang=en#search');
+  const location = new URL(overlay ? 'https://example.org/docs/?q=host&lang=en#top' : searchRoute + '?lang=en#search');
   const history = { replaceState(state, title, url) { location.href = url.href; } };
   const fetch = async () => ({ ok: true, json: () => index });
   vm.runInNewContext(readFileSync(require.resolve('../assets/jackal/search.js'), 'utf8'), {
-    document, location, history, fetch, URL, URLSearchParams,
+    document, location, history, fetch, URL, URLSearchParams, setTimeout, clearTimeout,
   });
   function edit(value) {
     input.value = value;
@@ -34,6 +39,89 @@ function searchPage(index) {
   const submit = () => form.dispatchEvent(new Event('submit'));
   return { edit, submit, status, results, location };
 }
+
+function searchOverlay(index, links = [], menu) {
+  const pageLink = { hidden: true, removeAttribute(name) { delete this[name]; } };
+  const dialog = Object.assign(new EventTarget(), {
+    showModal() {},
+    querySelector: () => pageLink,
+  });
+  return { ...searchPage(index, { dialog, links, menu }), pageLink, dialog };
+}
+
+test('overlay debounces edits and links to the configured route without changing the host URL', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const query = 'C++ & café #1';
+  const { edit, pageLink, results, status, location } = searchOverlay([{ title: query, url: '/cpp/' }]);
+  const original = location.href;
+  edit('C');
+  t.mock.timers.tick(150);
+  edit(query);
+  assert.equal(pageLink.hidden, false);
+  assert.equal(pageLink.href, searchRoute + '?q=C%2B%2B+%26+caf%C3%A9+%231');
+  t.mock.timers.tick(100);
+  assert.equal(status.value, '');
+  t.mock.timers.tick(100);
+  await setImmediate();
+  assert.equal(status.value, '1 result');
+  assert.deepEqual(results.items.map(item => item.title), [query]);
+  edit('');
+  assert.equal(results.items.length, 0);
+  assert.equal(status.value, '');
+  assert.equal(pageLink.hidden, true);
+  assert.equal(pageLink.href, undefined);
+  assert.equal(location.href, original);
+});
+
+test('overlay submits immediately and clearing cancels delayed and in-flight results', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const index = Promise.withResolvers();
+  const { edit, submit, pageLink, results, status, location } = searchOverlay(index.promise);
+  const original = location.href;
+  edit('docs');
+  submit();
+  assert.equal(status.value, 'Searching…');
+  edit('doc');
+  edit('  ');
+  t.mock.timers.runAll();
+  index.resolve([{ title: 'Docs', url: '/docs/' }]);
+  await setImmediate();
+  assert.equal(results.items.length, 0);
+  assert.equal(status.value, '');
+  assert.equal(pageLink.hidden, true);
+  assert.equal(location.href, original);
+});
+
+test('closing search restores focus to the link, closed dropdown summary or collapsed menu button', () => {
+  let focused;
+  function control() {
+    return Object.assign(new EventTarget(), {
+      getClientRects() { return this.hidden ? [] : [{}]; },
+      focus() { focused = this; },
+    });
+  }
+  const menu = control();
+  const summary = control();
+  const link = Object.assign(control(), {
+    href: searchRoute, hasAttribute: () => false, setAttribute() {},
+    closest: selector => selector === 'details:not([open])' && link.inClosedGroup
+      ? { querySelector: () => summary } : null,
+  });
+  const { dialog } = searchOverlay([], [link], menu);
+  function openAndClose() {
+    focused = null;
+    link.dispatchEvent(new Event('click'));
+    dialog.dispatchEvent(new Event('close'));
+  }
+  openAndClose();
+  assert.equal(focused, link);
+  link.inClosedGroup = true;
+  openAndClose();
+  assert.equal(focused, summary);
+  summary.hidden = true;
+  openAndClose();
+  assert.equal(focused, menu);
+});
 
 test('search accepts scalar, numeric, array, null and missing page tags', async () => {
   const { edit, submit, results, status } = searchPage([

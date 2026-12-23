@@ -95,6 +95,18 @@
     window.matchMedia('(max-width: 64rem)').addEventListener('change', () => setOpen(false));
   }
 
+  function setupDialogDismissal() {
+    for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+      if ('closedBy' in dialog) continue;
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const box = dialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right ||
+            event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+      });
+    }
+  }
+
   function setupPinnedHeader() {
     const header = document.querySelector('.site-header[data-pin-navbar]');
     if (!header) return;
@@ -138,6 +150,7 @@
     updateControls();
     system.addEventListener('change', applyTheme);
     setupMenu();
+    setupDialogDismissal();
     setupCompactHeader();
     setupPinnedHeader();
   });

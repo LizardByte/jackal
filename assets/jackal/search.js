@@ -57,15 +57,43 @@
     }
   }
 
+  function setupPreview(dialog) {
+    const pageLink = dialog.querySelector('[data-search-page]');
+    let timer;
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      const query = input.value;
+      pageLink.hidden = !query.trim();
+      if (pageLink.hidden) {
+        pageLink.removeAttribute('href');
+        return;
+      }
+      const url = new URL(form.action);
+      url.searchParams.set('q', query);
+      pageLink.href = url.href;
+      timer = setTimeout(() => search(query), 200);
+    });
+    form.addEventListener('submit', () => clearTimeout(timer));
+  }
+
   function setupOverlay() {
     const dialog = form.closest('dialog');
     if (!dialog?.showModal) return;
+    setupPreview(dialog);
+    let trigger;
+    dialog.addEventListener('close', () => {
+      // A link inside closed details can still report a nonempty client rect.
+      const target = trigger?.closest('details:not([open])')?.querySelector('summary') ?? trigger;
+      const returnTarget = target?.getClientRects().length ? target : document.querySelector('.menu-toggle');
+      returnTarget?.focus({ preventScroll: true });
+    });
     for (const link of document.links) {
       if (link.href !== form.action || link.target || link.hasAttribute('download')) continue;
       link.setAttribute('aria-haspopup', 'dialog');
       link.addEventListener('click', event => {
         if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
+        trigger = link;
         dialog.showModal();
         input.focus();
       });

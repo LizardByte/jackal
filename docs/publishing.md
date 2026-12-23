@@ -26,10 +26,16 @@ a page from search, or `noindex: true` to exclude it from search and the sitemap
 Use `sitemap: false` to exclude a page from the sitemap alone.
 
 Set `jackal.search_mode: overlay` alongside `jackal.search: /search/` to open
-ordinary links to the search route in a dialog. Searching in the dialog
-preserves the current URL, including any active filters. Modified clicks,
-direct URLs and links with a query string still open the dedicated page.
-The index loads on the first search.
+ordinary links to the search route in a dialog. Results appear after you
+pause typing for 200 ms. Press Enter to search immediately. The index loads
+on the first search. Clearing the field removes the results.
+
+The dialog preserves the current URL and any active filters. **View results
+page** opens the configured search page with the query in `?q=`. Modified
+clicks, direct URLs and links with a query string also open that page.
+Click the backdrop or **Close** to return to the page you were reading.
+
+![Live search results and the link to the full results page](search-overlay.png)
 
 Jackal adds a clear button to `<input type="search">` fields. Clicking it or
 pressing Escape clears the value and sends a bubbling `input` event. Listen for
