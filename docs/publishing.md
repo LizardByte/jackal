@@ -72,6 +72,29 @@ in `blog/index.html`. The example uses `paginate: 10` and
 `paginate_path: /blog/page:num/` in `_config.yml`. Adjust `paginate` to change
 the number of posts on each page. Without the plugin all posts remain accessible.
 
+## Standalone pages and navigation
+
+Use `layout: minimal` to keep the normal page content, head, styles and
+scripts with a simple home link in place of the navigation and full footer.
+For other layouts, `navbar_extra` in page front matter
+accepts a list of include names for header actions.
+
+```yaml
+jackal:
+  navbar_extra: [language-switcher.html]
+  compact_on_scroll: true
+  theme_switcher:
+    enabled: true
+    style: dropdown
+  title_separator: " | "
+  append_site_title: true
+```
+
+The compact header stays at the top on desktop and shrinks on scroll.
+The default theme button cycles through System, Light and Dark. Set
+`enabled: false` to hide the control. Disable `append_site_title` to use
+only the page title. Landing pages already have independent titles.
+
 ## Posts and appearance
 
 ```yaml

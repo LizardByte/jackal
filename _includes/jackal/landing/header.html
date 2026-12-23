@@ -1,7 +1,7 @@
 {%- assign jackal_brand_size = jackal_product.logo_size | default: site.jackal.product.logo_size | default: 40 -%}
 {%- assign jackal_action = jackal_product.action | default: site.jackal.product.action -%}
 {%- assign jackal_navigation = jackal_product.nav | default: site.jackal.product.nav | default: site.jackal.nav -%}
-<header class="site-header">
+<header class="site-header"{% if site.jackal.compact_on_scroll %} data-compact-on-scroll{% endif %}>
   <div class="wrap header-inner">
     {% include jackal/landing/brand.html size=jackal_brand_size %}
     {% if jackal_navigation.size > 0 %}
@@ -26,6 +26,8 @@
       </nav>
     {% endif %}
     <div class="header-actions">
+      {% assign controls = page.navbar_extra | default: site.jackal.navbar_extra %}
+      {% for control in controls %}{% include {{ control }} %}{% endfor %}
       {% include jackal/theme-control.html %}
       {% if jackal_action %}
         <a class="header-action"

@@ -28,6 +28,8 @@
   }
 
   function updateControls() {
+    const select = document.querySelector('.theme-select');
+    if (select) select.value = mode;
     const toggle = document.querySelector('.theme-toggle');
     if (toggle) {
       const label = `Color theme: ${modeLabels[mode]}. Switch to ${modeLabels[nextMode()]}.`;
@@ -93,8 +95,24 @@
     window.matchMedia('(max-width: 64rem)').addEventListener('change', () => setOpen(false));
   }
 
+  function setupHeader() {
+    const header = document.querySelector('[data-compact-on-scroll]');
+    if (!header) return;
+    function update() {
+      header.classList.toggle('is-compact', window.scrollY > 72);
+    }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
   applyTheme();
   document.addEventListener('DOMContentLoaded', () => {
+    setupHeader();
+    const select = document.querySelector('.theme-select');
+    if (select) {
+      select.addEventListener('change', () => saveMode(select.value));
+      select.hidden = false;
+    }
     const toggle = document.querySelector('.theme-toggle');
     if (toggle) {
       toggle.addEventListener('click', () => saveMode(nextMode()));

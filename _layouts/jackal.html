@@ -17,7 +17,8 @@
     {% if page.layout == 'landing' %}
       <title>{{ page.title | default: jackal_title | escape }}</title>
     {% else %}
-      <title>{% if page.title and page.title != jackal_title %}{{ page.title | escape }} · {% endif %}{{ jackal_title | escape }}</title>
+      {% assign separator = site.jackal.title_separator | default: ' · ' %}
+      <title>{% if page.title and page.title != jackal_title %}{{ page.title | escape }}{% unless site.jackal.append_site_title == false %}{{ separator | escape }}{{ jackal_title | escape }}{% endunless %}{% else %}{{ jackal_title | escape }}{% endif %}</title>
     {% endif %}
     {% include jackal/head.html %}
   </head>
@@ -27,13 +28,20 @@
       {% assign jackal_icons = jackal_product.icons | default: site.jackal.product.icons | default: 'jackal/landing/icons.html' %}
       {% include {{ jackal_icons }} %}
     {% endunless %}
-    {% include jackal/landing/header.html %}
+    {% unless page.layout == 'minimal' %}{% include jackal/landing/header.html %}{% endunless %}
     <main id="main"{% unless page.layout == 'landing' or page.layout == 'home' %} class="jackal-main"{% endunless %}
           tabindex="-1">
       {% if page.cover or page.dynamic_cover %}{% include jackal/cover.html %}{% endif %}
       {{ content }}
     </main>
-    {% include jackal/landing/footer.html %}
+    {% if page.layout == 'minimal' %}
+      <footer class="site-footer wrap">
+        <a href="{% include jackal/url.html url='/' %}">{{ jackal_title | escape }}</a>
+        {% include jackal/edit.html %}
+      </footer>
+    {% else %}
+      {% include jackal/landing/footer.html %}
+    {% endif %}
     {% for hook in page.footer_extra %}{% include {{ hook }} %}{% endfor %}
     {% include jackal/scripts.html %}
   </body>
