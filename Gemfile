@@ -2,7 +2,7 @@ source "https://rubygems.org"
 
 gemspec
 
-gem "jekyll", "~> 4.4.0"
+gem "jekyll", "4.4.1"
 gem "jekyll-paginate", "~> 1.1"
 gem "jekyll-redirect-from", "~> 0.16"
 gem "jekyll-sitemap", "~> 1.4"

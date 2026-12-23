@@ -11,5 +11,5 @@ Gem::Specification.new do |spec|
       %w[README.md LICENSE docs/landing-notices.md docs/publishing.md]
   end
   spec.required_ruby_version = ">= 2.7"
-  spec.add_runtime_dependency "jekyll", ">= 3.10", "< 5"
+  spec.add_runtime_dependency "jekyll", "~> 4.0"
 end
