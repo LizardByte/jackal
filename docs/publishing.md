@@ -72,6 +72,39 @@ in `blog/index.html`. The example uses `paginate: 10` and
 `paginate_path: /blog/page:num/` in `_config.yml`. Adjust `paginate` to change
 the number of posts on each page. Without the plugin all posts remain accessible.
 
+## Standalone pages and navigation
+
+Use `layout: minimal` for a [standalone page](navigation/minimal.png).
+It keeps the normal page content, head, styles and scripts with a simple
+home link in place of the navigation and full footer.
+
+On desktop, the [expanded navbar](navigation/expanded.png) stays at the top
+and [shrinks as you scroll](navigation/compact.png). The theme button cycles
+through System, Light and Dark. These are the defaults in `_config.yml`.
+
+```yaml
+jackal:
+  pin_navbar: true
+  compact_on_scroll: true
+  theme_switcher:
+    enabled: true
+    style: button
+```
+
+Set `pin_navbar: false` to let the navbar scroll away with the page.
+Set `compact_on_scroll: false` to keep it at full height. Pinning starts
+after the theme script measures the navbar. If the script is unavailable,
+the navbar scrolls with the page so linked headings stay visible. On mobile
+the navbar always scrolls with the page and keeps its normal height.
+
+For a [theme dropdown](navigation/dropdown.png), set `theme_switcher.style`
+to `dropdown`. Set `theme_switcher.enabled` to `false` to hide the control.
+
+Use `navbar_extra: [language-switcher.html]` under `jackal` or in page front
+matter to add header actions from includes. Set `title_separator: " | "` under
+`jackal` to customize the separator, or `append_site_title: false` to use only
+the page title. Landing pages already have independent titles.
+
 ## Posts and appearance
 
 ```yaml

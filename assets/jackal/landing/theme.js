@@ -28,6 +28,8 @@
   }
 
   function updateControls() {
+    const select = document.querySelector('[data-jackal-theme-select]');
+    if (select) select.value = mode;
     const toggle = document.querySelector('.theme-toggle');
     if (toggle) {
       const label = `Color theme: ${modeLabels[mode]}. Switch to ${modeLabels[nextMode()]}.`;
@@ -93,8 +95,40 @@
     window.matchMedia('(max-width: 64rem)').addEventListener('change', () => setOpen(false));
   }
 
+  function setupPinnedHeader() {
+    const header = document.querySelector('.site-header[data-pin-navbar]');
+    if (!header) return;
+    function updateHeight() {
+      root.style.setProperty('--jackal-navbar-height', `${header.offsetHeight}px`);
+    }
+    updateHeight();
+    header.dataset.jackalNavbarReady = '';
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(updateHeight).observe(header, { box: 'border-box' });
+    }
+  }
+
+  function setupCompactHeader() {
+    const header = document.querySelector('[data-compact-on-scroll]');
+    if (!header) return;
+    const rootStyle = getComputedStyle(root);
+    function update() {
+      // Keep the gap larger than the 1.75rem lost from the scroll range when the header shrinks.
+      const compact = header.classList.contains('is-compact');
+      const threshold = (compact ? 2.5 : 4.5) * Number.parseFloat(rootStyle.fontSize);
+      header.classList.toggle('is-compact', window.scrollY > threshold);
+    }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
   applyTheme();
   document.addEventListener('DOMContentLoaded', () => {
+    const select = document.querySelector('[data-jackal-theme-select]');
+    if (select) {
+      select.addEventListener('change', () => saveMode(select.value));
+      select.hidden = false;
+    }
     const toggle = document.querySelector('.theme-toggle');
     if (toggle) {
       toggle.addEventListener('click', () => saveMode(nextMode()));
@@ -104,5 +138,7 @@
     updateControls();
     system.addEventListener('change', applyTheme);
     setupMenu();
+    setupCompactHeader();
+    setupPinnedHeader();
   });
 })();

@@ -74,6 +74,29 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+[data-jackal-theme-select] {
+  min-height: 44px;
+  max-width: 100%;
+  padding-inline: .65rem;
+  border-radius: .6rem;
+  border: 1px solid var(--jackal-border);
+  background: var(--jackal-surface);
+  color: var(--jackal-ink);
+}
+@media (min-width: 64.01rem) {
+  .site-header[data-jackal-navbar-ready] {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--jackal-paper);
+  }
+  .site-header[data-jackal-navbar-ready] .navigation-dropdown {
+    max-block-size: calc(100dvb - var(--jackal-navbar-height, 6rem));
+    overflow-y: auto;
+  }
+  .site-header.is-compact .header-inner { min-height: 3.75rem; }
+  html:has(.site-header[data-jackal-navbar-ready]) { scroll-padding-top: var(--jackal-navbar-height, 6rem); }
+}
 .theme-toggle {
   display: grid;
   place-items: center;

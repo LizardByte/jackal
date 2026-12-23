@@ -3,8 +3,21 @@
 require "jekyll"
 require "tmpdir"
 
+def check_navbar(html, pinned:, compact:)
+  header = html[/<header\b[^>]*>/]
+  abort "Missing navbar" unless header
+  abort "Navbar marked ready before measurement" if header.include?("data-jackal-navbar-ready")
+  abort "Expected pin_navbar=#{pinned}" unless header.include?("data-pin-navbar") == pinned
+  abort "Expected compact_on_scroll=#{compact}" unless header.include?("data-compact-on-scroll") == compact
+end
+
 # Exercise the optional landing layouts without shipping copies of other sites.
 Dir.mktmpdir("jackal-landing") do |dir|
+  Dir.mkdir(File.join(dir, "_includes"))
+  File.write(File.join(dir, "_includes/control.html"), "<button>Extra action</button>")
+  File.write(File.join(dir, "minimal.html"), "---\nlayout: minimal\ntitle: Standalone\n---\nTool content")
+  File.write(File.join(dir, "normal.html"), "---\nlayout: page\ntitle: Full\nnavbar_extra: [control.html]\n---\n")
+
   layouts = {
     "centered" => { marker: "wrap hero-content", logo_only: true, round_logo: false },
     "illustrated" => { marker: "hero-art", logo_only: false, round_logo: true },
@@ -61,6 +74,16 @@ Dir.mktmpdir("jackal-landing") do |dir|
                   "backgrounds" => { "footer" => "/footer.png" } }
   )
   Jekyll::Site.new(config).process
+
+  minimal = File.read(File.join(dir, "_site/minimal.html"))
+  abort "Minimal layout contains navigation" if minimal.include?('class="site-header"')
+  abort "Missing minimal content" unless minimal.include?("Tool content") && minimal.include?('href="/parent/example/"')
+  normal = File.read(File.join(dir, "_site/normal.html"))
+  abort "Missing navbar hook" unless normal.include?("Extra action")
+  check_navbar(normal, pinned: true, compact: true)
+  abort "Expected the default theme button" unless normal.include?('class="theme-toggle"')
+  abort "Unexpected theme dropdown" if normal.include?("data-jackal-theme-select")
+
   layouts.each do |layout, options|
     html = File.read(File.join(dir, "_site", "#{layout}.html"))
     ["--jackal-paper: #fff;", "--jackal-accent: #fd6;", 'url("/parent/example/footer.png")'].each do |fragment|
@@ -89,6 +112,19 @@ Dir.mktmpdir("jackal-landing") do |dir|
      "/parent/example/assets/jackal/palettes/coral.css", "/parent/example/assets/jackal/platforms.svg?v=",
      '#android"'].each do |fragment|
       abort "Missing #{fragment} on #{layout} landing page" unless html.include?(fragment)
+    end
+  end
+
+  config["title"] = "Demo"
+  config["jackal"].merge!("theme_switcher" => { "style" => "dropdown" }, "title_separator" => " / ")
+  [[true, false], [false, true], [false, false]].each do |pinned, compact|
+    config["jackal"].merge!("pin_navbar" => pinned, "compact_on_scroll" => compact)
+    Jekyll::Site.new(config).process
+    normal = File.read(File.join(dir, "_site/normal.html"))
+    check_navbar(normal, pinned: pinned, compact: compact)
+    abort "Unexpected theme button" if normal.include?('class="theme-toggle"')
+    ['data-jackal-theme-select', '<title>Full / Demo</title>'].each do |fragment|
+      abort "Missing navigation option #{fragment}" unless normal.include?(fragment)
     end
   end
 end
