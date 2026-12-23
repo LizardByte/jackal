@@ -127,6 +127,7 @@ jobs:
 
       - name: Run the test suites and build the gem
         run: |
+          bundle exec ruby script/test-dependencies.rb
           bundle exec ruby script/test-landing.rb
           bundle exec ruby script/test-posts.rb
           bundle exec ruby script/test-post-summary.rb

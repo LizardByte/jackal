@@ -46,8 +46,9 @@ Set `theme: jekyll-theme-jackal` in the site's Jekyll configuration and use the
 Jekyll 4 bundle from the Jackal revision you pin. For GitHub Pages, select
 **GitHub Actions** as the publishing source.
 
-For a custom Jekyll build that manages its own bundle, add the theme to that
-bundle's `Gemfile`.
+For a custom build, add the theme to your site's `Gemfile`. Jackal requires
+the exact Jekyll version in its [gemspec](jekyll-theme-jackal.gemspec).
+If your site pins Jekyll separately, remove that pin or match Jackal's version.
 
 ```ruby
 gem "jekyll-theme-jackal", git: "https://github.com/LizardByte/jackal.git", ref: "YOUR_THEME_REF"

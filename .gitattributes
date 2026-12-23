@@ -1,0 +1,2 @@
+# Bundler checks the lockfile byte for byte in frozen mode.
+Gemfile.lock text eol=lf

@@ -6,10 +6,12 @@ installs that revision's frozen bundle. Callers supply their content and
 configuration. Remove the former `ruby_version` input when updating an existing
 caller.
 
-Jackal's [Gemfile](../Gemfile) pins the exact Jekyll version for local previews
-and CI. To update Jekyll, change the pin in `Gemfile`, run
-`bundle lock --update jekyll --conservative`, and commit both `Gemfile` and
-`Gemfile.lock`.
+The [theme gemspec](../jekyll-theme-jackal.gemspec) pins Jekyll for both
+custom sites and Jackal's builds. The [Gemfile](../Gemfile) imports that
+requirement and pins the other direct dependencies. When updating a gem,
+set its exact latest stable version in the corresponding file, run
+`bundle lock --update GEM_NAME --conservative`, and commit the updated
+requirement and `Gemfile.lock` together.
 
 ## Build and publish
 
