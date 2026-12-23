@@ -365,9 +365,17 @@ on pages with tabs. All panel content remains readable without JavaScript.
   `comments: true` on a page or post. Use `mapping: specific` with `term` to
   retain a known discussion mapping when changing a page's URL.
   For [self-hosted Giscus](https://github.com/giscus/giscus/blob/main/SELF-HOSTING.md),
-  set `hostname` to the HTTPS host without its scheme. The optional `theme`
-  accepts a name, a URL or a site-relative path such as `/assets/giscus.css`.
-  Set `lazy_loading: false` to load immediately.
+  set `hostname` to the HTTPS host without its scheme. Set `lazy_loading: false`
+  to load immediately.
+  - Use `theme` for a Giscus theme name, a full stylesheet URL, or a path on
+    the Giscus host such as `/themes/dark.css`. Jackal passes it through unchanged.
+  - For a stylesheet on your Jekyll site, set `jackal.giscus.theme_path` to
+    `/assets/giscus.css` and the top-level `url` to the site's public HTTPS
+    origin. Jackal adds `baseurl` automatically. This overrides `theme` only
+    when both `theme_path` and `url` are set.
+  - If the stylesheet and Giscus have different origins, the stylesheet server
+    must allow the Giscus origin via CORS. For the default host, use the
+    response header `Access-Control-Allow-Origin: https://giscus.app`.
 - For [Utterances](https://utteranc.es/), install the app on a public
   repository with issues enabled. Set `jackal.utterances.repo` to
   `owner/repository` and optionally set `issue_term` (default `pathname`),
