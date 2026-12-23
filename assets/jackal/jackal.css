@@ -268,6 +268,7 @@
 }
 .jackal-pagination { margin-block: 2rem; }
 .jackal-affiliate, .jackal-comments { margin-block: 2rem; }
+html:has(.jackal-search-dialog[open]) { overflow: hidden; }
 .jackal-search-dialog {
   margin: 8dvh auto auto;
   width: min(42rem, 92vw);

@@ -37,13 +37,35 @@ function searchPage(index, overlay) {
     input.dispatchEvent(new Event('input'));
   }
   const submit = () => form.dispatchEvent(new Event('submit', { cancelable: true }));
-  return { edit, submit, status, results, location };
+  return { input, edit, submit, status, results, location };
 }
 
 function searchOverlay(index, links = [], menu) {
   const dialog = Object.assign(new EventTarget(), { showModal() {} });
   return { ...searchPage(index, { dialog, links, menu }), dialog };
 }
+
+test('one Escape closes a populated overlay before the field can clear the search', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const { dialog, input, edit, results } = searchOverlay([{ title: 'Docs', url: '/docs/' }]);
+  const close = t.mock.fn();
+  dialog.close = close;
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.isComposing && input.value) edit('');
+  });
+  const escape = isComposing => input.dispatchEvent(Object.assign(new Event('keydown', { cancelable: true }), {
+    key: 'Escape', isComposing,
+  }));
+  edit('docs');
+  t.mock.timers.tick(200);
+  await setImmediate();
+  assert.equal(escape(true), true);
+  assert.equal(close.mock.callCount(), 0);
+  assert.equal(escape(false), false);
+  assert.equal(close.mock.callCount(), 1);
+  assert.equal(input.value, 'docs');
+  assert.equal(results.items.length, 1);
+});
 
 test('overlay debounces edits and previews results without changing the host URL', async t => {
   t.mock.timers.enable({ apis: ['setTimeout'] });

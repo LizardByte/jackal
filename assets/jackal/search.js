@@ -71,6 +71,13 @@
     const dialog = form.closest('dialog');
     if (!dialog?.showModal) return;
     setupPreview();
+    // In the dialog, Escape dismisses search before the field's clear shortcut runs.
+    input.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || event.isComposing || !input.value) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      dialog.close();
+    }, { capture: true });
     let trigger;
     dialog.addEventListener('close', () => {
       // A link inside closed details can still report a nonempty client rect.

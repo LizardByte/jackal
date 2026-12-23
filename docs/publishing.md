@@ -33,15 +33,18 @@ field removes the results.
 Typing preserves the current URL and any active filters. Click **Search** or
 press Enter to open the configured search page with the query in `?q=`.
 Modified clicks, direct URLs and links with a query string also open that page.
-Click the backdrop or the **×** in the top corner to close the dialog.
-The **×** inside the field clears the query and keeps the dialog open.
+Scroll through the results without moving the page underneath. Press Escape,
+click the backdrop or use the **×** in the top corner to close the dialog.
+Reopening it restores the query and results. The **×** inside the field
+clears the query and keeps the dialog open.
 
 ![Live results in the search dialog](search-overlay.png)
 
-Jackal adds a clear button to `<input type="search">` fields. Clicking it or
-pressing Escape clears the value and sends a bubbling `input` event. Listen for
-an empty value to restore the unfiltered results. For a custom control, add
-`data-no-clear` to the input to opt out.
+Jackal adds a clear button to `<input type="search">` fields. Clicking it
+clears the value and sends a bubbling `input` event. On the standalone search
+page and in other filters, Escape does the same. Listen for an empty value to
+restore the unfiltered results. For a custom control, add `data-no-clear` to
+the input to opt out.
 
 The index skips search pages and secondary blog listings. It includes hero,
 introduction and section text. For pages that loop over a data file, set
