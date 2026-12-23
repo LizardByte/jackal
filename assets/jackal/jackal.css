@@ -284,8 +284,7 @@
 .jackal-search-dialog .jackal-search-field { flex: 1 1 14rem; }
 .jackal-search-controls .jackal-search-field { width: min(100%, 30rem); }
 .jackal-search-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
-.jackal-search-summary { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; }
-.jackal-search-summary > :not(:empty, [hidden]) { margin-top: 1rem; }
+#jackal-search-status:not(:empty) { display: block; margin-block: 1em; }
 .jackal-search-results { padding-inline-start: 1.2rem; }
 #jackal-search-results p { margin-block: .25rem 1rem; }
 .jackal-carousel-track { margin: 0; padding: 0; list-style: none; }

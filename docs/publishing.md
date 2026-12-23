@@ -32,12 +32,11 @@ field removes the results.
 
 Typing preserves the current URL and any active filters. Click **Search** or
 press Enter to open the configured search page with the query in `?q=`.
-Use **View results page** to copy the link or open it in another tab.
 Modified clicks, direct URLs and links with a query string also open that page.
 Click the backdrop or the **×** in the top corner to close the dialog.
 The **×** inside the field clears the query and keeps the dialog open.
 
-![Live search results and the link to the full results page](search-overlay.png)
+![Live results in the search dialog](search-overlay.png)
 
 Jackal adds a clear button to `<input type="search">` fields. Clicking it or
 pressing Escape clears the value and sends a bubbling `input` event. Listen for

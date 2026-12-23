@@ -41,24 +41,18 @@ function searchPage(index, overlay) {
 }
 
 function searchOverlay(index, links = [], menu) {
-  const pageLink = { hidden: true, removeAttribute(name) { delete this[name]; } };
-  const dialog = Object.assign(new EventTarget(), {
-    showModal() {},
-    querySelector: () => pageLink,
-  });
-  return { ...searchPage(index, { dialog, links, menu }), pageLink, dialog };
+  const dialog = Object.assign(new EventTarget(), { showModal() {} });
+  return { ...searchPage(index, { dialog, links, menu }), dialog };
 }
 
-test('overlay debounces edits and links to the configured route without changing the host URL', async t => {
+test('overlay debounces edits and previews results without changing the host URL', async t => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const query = 'C++ & café #1';
-  const { edit, pageLink, results, status, location } = searchOverlay([{ title: query, url: '/cpp/' }]);
+  const { edit, results, status, location } = searchOverlay([{ title: query, url: '/cpp/' }]);
   const original = location.href;
   edit('C');
   t.mock.timers.tick(150);
   edit(query);
-  assert.equal(pageLink.hidden, false);
-  assert.equal(pageLink.href, searchRoute + '?q=C%2B%2B+%26+caf%C3%A9+%231');
   t.mock.timers.tick(100);
   assert.equal(status.value, '');
   t.mock.timers.tick(100);
@@ -68,8 +62,6 @@ test('overlay debounces edits and links to the configured route without changing
   edit('');
   assert.equal(results.items.length, 0);
   assert.equal(status.value, '');
-  assert.equal(pageLink.hidden, true);
-  assert.equal(pageLink.href, undefined);
   assert.equal(location.href, original);
 });
 
@@ -85,7 +77,7 @@ test('overlay lets the browser submit to the results page and cancels pending pr
 test('clearing the overlay cancels delayed and in-flight results', async t => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const index = Promise.withResolvers();
-  const { edit, pageLink, results, status, location } = searchOverlay(index.promise);
+  const { edit, results, status, location } = searchOverlay(index.promise);
   const original = location.href;
   edit('docs');
   t.mock.timers.tick(200);
@@ -97,7 +89,6 @@ test('clearing the overlay cancels delayed and in-flight results', async t => {
   await setImmediate();
   assert.equal(results.items.length, 0);
   assert.equal(status.value, '');
-  assert.equal(pageLink.hidden, true);
   assert.equal(location.href, original);
 });
 

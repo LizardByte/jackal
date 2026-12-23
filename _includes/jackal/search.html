@@ -11,9 +11,6 @@
   </div>
   <noscript>Site search requires JavaScript.</noscript>
 </form>
-<div class="jackal-search-summary">
-  <output id="jackal-search-status" for="jackal-query"></output>
-  {% if include.overlay %}<a data-search-page hidden>View results page</a>{% endif %}
-</div>
+<output id="jackal-search-status" for="jackal-query"></output>
 <ul class="jackal-search-results" id="jackal-search-results"></ul>
 <script src="{% include jackal/url.html url='/assets/jackal/search.js' asset=true %}" defer></script>

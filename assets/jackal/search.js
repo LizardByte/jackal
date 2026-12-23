@@ -57,21 +57,12 @@
     }
   }
 
-  function setupPreview(dialog) {
-    const pageLink = dialog.querySelector('[data-search-page]');
+  function setupPreview() {
     let timer;
     input.addEventListener('input', () => {
       clearTimeout(timer);
       const query = input.value;
-      pageLink.hidden = !query.trim();
-      if (pageLink.hidden) {
-        pageLink.removeAttribute('href');
-        return;
-      }
-      const url = new URL(form.action);
-      url.searchParams.set('q', query);
-      pageLink.href = url.href;
-      timer = setTimeout(() => search(query), 200);
+      if (query.trim()) timer = setTimeout(() => search(query), 200);
     });
     form.addEventListener('submit', () => clearTimeout(timer));
   }
@@ -79,7 +70,7 @@
   function setupOverlay() {
     const dialog = form.closest('dialog');
     if (!dialog?.showModal) return;
-    setupPreview(dialog);
+    setupPreview();
     let trigger;
     dialog.addEventListener('close', () => {
       // A link inside closed details can still report a nonempty client rect.
