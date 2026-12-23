@@ -207,8 +207,10 @@ blocks. Selecting the same style twice emits it once. Styles without a base
 text color use dark text on their light backgrounds. Site and page stylesheets
 load afterward, so a rule like `.highlight .mf` can override numeric literals.
 
-The [original styles](https://github.com/LizardByte/beautiful-jekyll-next/tree/8de303e7982859cef0fba8f3f32a81ef009aedd7/_includes/pygment_highlights)
-are included with their [license](../_includes/jackal/code-themes/LICENSE).
+Jackal adapts the [Pygments styles from Beautiful Jekyll Next](https://github.com/LizardByte/beautiful-jekyll-next/tree/8de303e7982859cef0fba8f3f32a81ef009aedd7/_includes/pygment_highlights)
+and includes their [license](../_includes/jackal/code-themes/LICENSE).
+Some foreground colors differ from the originals to improve contrast where a
+rule specifies both the text color and its background.
 
 ## Covers and screenshot galleries
 

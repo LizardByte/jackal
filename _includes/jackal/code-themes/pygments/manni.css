@@ -6,7 +6,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .highlight .hll { background-color: #ffffcc }
 .highlight { background: #f0f3f3; }
 .highlight .c { color: #09F; font-style: italic } /* Comment */
-.highlight .err { color: #A00; background-color: #FAA } /* Error */
+.highlight .err { color: #a20000; background-color: #FAA } /* Error */
 .highlight .k { color: #069; font-weight: bold } /* Keyword */
 .highlight .o { color: #555 } /* Operator */
 .highlight .ch { color: #09F; font-style: italic } /* Comment.Hashbang */

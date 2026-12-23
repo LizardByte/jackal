@@ -19,7 +19,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .highlight .ge { font-style: italic } /* Generic.Emph */
 .highlight .gr { color: #9D0006 } /* Generic.Error */
 .highlight .gh { color: #3C3836; font-weight: bold } /* Generic.Heading */
-.highlight .gi { color: #FBF1C7; background-color: #79740E } /* Generic.Inserted */
+.highlight .gi { color: #fdf7e1; background-color: #79740E } /* Generic.Inserted */
 .highlight .go { color: #32302F } /* Generic.Output */
 .highlight .gp { color: #7C6F64 } /* Generic.Prompt */
 .highlight .gs { font-weight: bold } /* Generic.Strong */

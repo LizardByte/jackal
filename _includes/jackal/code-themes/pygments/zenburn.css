@@ -1,8 +1,8 @@
 pre { line-height: 125%; }
-td.linenos .normal { color: #5d6262; background-color: #353535; padding-left: 5px; padding-right: 5px; }
-span.linenos { color: #5d6262; background-color: #353535; padding-left: 5px; padding-right: 5px; }
-td.linenos .special { color: #7a8080; background-color: #353535; padding-left: 5px; padding-right: 5px; }
-span.linenos.special { color: #7a8080; background-color: #353535; padding-left: 5px; padding-right: 5px; }
+td.linenos .normal { color: #9a9e9e; background-color: #353535; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #9a9e9e; background-color: #353535; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #DCDCCC; background-color: #353535; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #DCDCCC; background-color: #353535; padding-left: 5px; padding-right: 5px; }
 .highlight .hll { background-color: #484848 }
 .highlight { background: #3f3f3f; color: #DCDCCC }
 .highlight .c { color: #7F9F7F; font-style: italic } /* Comment */
@@ -26,7 +26,7 @@ span.linenos.special { color: #7a8080; background-color: #353535; padding-left: 
 .highlight .ges { color: #ECBCBC; font-weight: bold } /* Generic.EmphStrong */
 .highlight .gr { color: #ECBCBC; font-weight: bold } /* Generic.Error */
 .highlight .gh { color: #EFEFEF; font-weight: bold } /* Generic.Heading */
-.highlight .gi { color: #709080; font-weight: bold; background-color: #313C36 } /* Generic.Inserted */
+.highlight .gi { color: #90a99c; font-weight: bold; background-color: #313C36 } /* Generic.Inserted */
 .highlight .go { color: #5B605E; font-weight: bold } /* Generic.Output */
 .highlight .gp { color: #ECBCBC; font-weight: bold } /* Generic.Prompt */
 .highlight .gs { color: #ECBCBC; font-weight: bold } /* Generic.Strong */

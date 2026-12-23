@@ -28,9 +28,10 @@ end
 Dir.mktmpdir("jackal-code-themes") do |dir|
   light = "pygments-styles/ayu-light"
   dark = "pygments-styles/ayu-dark"
+  monochrome = "pygments/bw"
   pages = {
     "site" => {},
-    "override" => { "dark" => "pygments/bw" },
+    "override" => { "dark" => monochrome },
     "unknown" => { "light" => "missing", "dark" => "slate" },
     "plain" => {},
   }
@@ -48,7 +49,7 @@ Dir.mktmpdir("jackal-code-themes") do |dir|
   check_page(dir, "site", light, dark, [light, dark])
   check_page(dir, "plain", light, dark, [])
   check_page(dir, "unknown", "default", "slate", [])
-  override = check_page(dir, "override", light, "pygments/bw", [light, "pygments/bw"])
+  override = check_page(dir, "override", light, monochrome, [light, monochrome])
   abort "Unused Ayu Dark CSS" if override.include?("#D2A6FF")
   abort "Missing Ayu Light CSS" unless override.include?("#A37ACC")
   abort "Missing dark scope" unless override.include?(':root[data-theme="dark"] .jackal-prose')

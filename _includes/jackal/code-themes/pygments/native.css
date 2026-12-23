@@ -20,7 +20,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .highlight .cp { color: #FF3A3A; font-weight: bold } /* Comment.Preproc */
 .highlight .cpf { color: #ABABAB; font-style: italic } /* Comment.PreprocFile */
 .highlight .c1 { color: #ABABAB; font-style: italic } /* Comment.Single */
-.highlight .cs { color: #E50808; font-weight: bold; background-color: #520000 } /* Comment.Special */
+.highlight .cs { color: #ed5959; font-weight: bold; background-color: #520000 } /* Comment.Special */
 .highlight .gd { color: #FF3A3A } /* Generic.Deleted */
 .highlight .ge { color: #D0D0D0; font-style: italic } /* Generic.Emph */
 .highlight .ges { color: #D0D0D0; font-weight: bold; font-style: italic } /* Generic.EmphStrong */

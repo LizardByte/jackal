@@ -5,7 +5,7 @@ td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5
 span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
 .highlight .hll { background-color: #333333 }
 .highlight { background: #111111; color: #FFF }
-.highlight .c { color: #080; font-style: italic; background-color: #0F140F } /* Comment */
+.highlight .c { color: #149214; font-style: italic; background-color: #0F140F } /* Comment */
 .highlight .err { color: #FFF } /* Error */
 .highlight .esc { color: #FFF } /* Escape */
 .highlight .g { color: #FFF } /* Generic */
@@ -15,19 +15,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .highlight .o { color: #FFF } /* Operator */
 .highlight .x { color: #FFF } /* Other */
 .highlight .p { color: #FFF } /* Punctuation */
-.highlight .ch { color: #080; font-style: italic; background-color: #0F140F } /* Comment.Hashbang */
-.highlight .cm { color: #080; font-style: italic; background-color: #0F140F } /* Comment.Multiline */
+.highlight .ch { color: #149214; font-style: italic; background-color: #0F140F } /* Comment.Hashbang */
+.highlight .cm { color: #149214; font-style: italic; background-color: #0F140F } /* Comment.Multiline */
 .highlight .cp { color: #FF0007; font-weight: bold; font-style: italic; background-color: #0F140F } /* Comment.Preproc */
-.highlight .cpf { color: #080; font-style: italic; background-color: #0F140F } /* Comment.PreprocFile */
-.highlight .c1 { color: #080; font-style: italic; background-color: #0F140F } /* Comment.Single */
-.highlight .cs { color: #080; font-style: italic; background-color: #0F140F } /* Comment.Special */
+.highlight .cpf { color: #149214; font-style: italic; background-color: #0F140F } /* Comment.PreprocFile */
+.highlight .c1 { color: #149214; font-style: italic; background-color: #0F140F } /* Comment.Single */
+.highlight .cs { color: #149214; font-style: italic; background-color: #0F140F } /* Comment.Special */
 .highlight .gd { color: #FFF } /* Generic.Deleted */
 .highlight .ge { color: #FFF } /* Generic.Emph */
 .highlight .ges { color: #FFF } /* Generic.EmphStrong */
 .highlight .gr { color: #FFF } /* Generic.Error */
 .highlight .gh { color: #FFF; font-weight: bold } /* Generic.Heading */
 .highlight .gi { color: #FFF } /* Generic.Inserted */
-.highlight .go { color: #444; background-color: #222 } /* Generic.Output */
+.highlight .go { color: #898989; background-color: #222 } /* Generic.Output */
 .highlight .gp { color: #FFF } /* Generic.Prompt */
 .highlight .gs { color: #FFF } /* Generic.Strong */
 .highlight .gu { color: #FFF; font-weight: bold } /* Generic.Subheading */

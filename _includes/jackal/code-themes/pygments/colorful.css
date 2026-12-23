@@ -6,7 +6,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .highlight .hll { background-color: #ffffcc }
 .highlight { background: #ffffff; }
 .highlight .c { color: #888 } /* Comment */
-.highlight .err { color: #F00; background-color: #FAA } /* Error */
+.highlight .err { color: #a20000; background-color: #FAA } /* Error */
 .highlight .k { color: #080; font-weight: bold } /* Keyword */
 .highlight .o { color: #333 } /* Operator */
 .highlight .ch { color: #888 } /* Comment.Hashbang */
@@ -62,7 +62,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .highlight .se { color: #666; font-weight: bold; background-color: #FFF0F0 } /* Literal.String.Escape */
 .highlight .sh { background-color: #FFF0F0 } /* Literal.String.Heredoc */
 .highlight .si { background-color: #EEE } /* Literal.String.Interpol */
-.highlight .sx { color: #D20; background-color: #FFF0F0 } /* Literal.String.Other */
+.highlight .sx { color: #d92100; background-color: #FFF0F0 } /* Literal.String.Other */
 .highlight .sr { color: #000; background-color: #FFF0FF } /* Literal.String.Regex */
 .highlight .s1 { background-color: #FFF0F0 } /* Literal.String.Single */
 .highlight .ss { color: #A60 } /* Literal.String.Symbol */

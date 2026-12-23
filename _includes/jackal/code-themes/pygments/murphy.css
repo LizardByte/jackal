@@ -6,7 +6,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .highlight .hll { background-color: #ffffcc }
 .highlight { background: #ffffff; }
 .highlight .c { color: #666; font-style: italic } /* Comment */
-.highlight .err { color: #F00; background-color: #FAA } /* Error */
+.highlight .err { color: #a20000; background-color: #FAA } /* Error */
 .highlight .k { color: #289; font-weight: bold } /* Keyword */
 .highlight .o { color: #333 } /* Operator */
 .highlight .ch { color: #666; font-style: italic } /* Comment.Hashbang */
@@ -59,10 +59,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .highlight .dl { background-color: #E0E0FF } /* Literal.String.Delimiter */
 .highlight .sd { color: #D42 } /* Literal.String.Doc */
 .highlight .s2 { background-color: #E0E0FF } /* Literal.String.Double */
-.highlight .se { color: #666; font-weight: bold; background-color: #E0E0FF } /* Literal.String.Escape */
+.highlight .se { color: #646464; font-weight: bold; background-color: #E0E0FF } /* Literal.String.Escape */
 .highlight .sh { background-color: #E0E0FF } /* Literal.String.Heredoc */
 .highlight .si { background-color: #EEE } /* Literal.String.Interpol */
-.highlight .sx { color: #F88; background-color: #E0E0FF } /* Literal.String.Other */
+.highlight .sx { color: #975050; background-color: #E0E0FF } /* Literal.String.Other */
 .highlight .sr { color: #000; background-color: #E0E0FF } /* Literal.String.Regex */
 .highlight .s1 { background-color: #E0E0FF } /* Literal.String.Single */
 .highlight .ss { color: #FC8 } /* Literal.String.Symbol */
