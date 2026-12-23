@@ -10,12 +10,42 @@ Dir.mktmpdir("jackal-posts") do |dir|
   posts = File.join(dir, "_posts")
   dest = File.join(dir, "_site")
   Dir.mkdir(posts)
+  Dir.mkdir(File.join(dir, "_layouts"))
+  File.write(File.join(dir, "_layouts/release.html"), "---\nlayout: post\n---\n{{ content }}")
+  File.write(File.join(dir, "feed.xml"), "---\nlayout: feed\n---\n")
+  File.write(File.join(dir, "guide.md"), <<~PAGE)
+    ---
+    layout: page
+    title: Guide
+    permalink: /guide/
+    excerpt: Guide page preview from front matter.
+    ---
+    Guide contents
+  PAGE
+  File.write(File.join(posts, "2020-01-01-quotes.md"), <<~POST)
+    ---
+    layout: post
+    permalink: /quotes/
+    ---
+    Use `printf "hello" 'world'` to print a message. Keep `&quot;` literal.
+  POST
+  File.write(File.join(posts, "2020-01-02-release.md"), <<~POST)
+    ---
+    layout: release
+    permalink: /release/
+    thumbnail: /release.png
+    author: {name: Taylor, twitter: "@taylor"}
+    ---
+    ## Attention
+
+    This release fixes login.
+  POST
   File.write(File.join(dir, "tags.html"), "---\nlayout: tags\n---\n")
   File.write(File.join(dir, "search-index.json"), "---\nlayout: search-index\n---\n")
   {
     "first" => "tags: [2026, day]\nauthor: {name: Charles Jones, github: charles}",
     "second" => "tags: [DAY, day]\nauthor: Alex",
-    "team" => "authors: [Alex, Morgan]\nshare_image: /team.jpg",
+    "team" => "authors: [Alex, Morgan]\nshare_image: /team.jpg\ndescription: Release notes&nbsp;and fixes",
     "anonymous" => <<~YAML
       cover-img:
         - /legacy-cover.jpg: Legacy caption
@@ -40,7 +70,7 @@ Dir.mktmpdir("jackal-posts") do |dir|
       permalink: /#{slug}/
       #{metadata}
       ---
-      Fish & chips
+      Fish & chips for the whole team today.
 
       R&D uses `x < y` and `y > z`. The literal entity is `&lt;`.
     POST
@@ -53,8 +83,8 @@ Dir.mktmpdir("jackal-posts") do |dir|
 
   index = JSON.parse(File.read(File.join(dest, "search-index.json")))
   entry = index.find { |item| item.fetch("url") == "/project/first/" }
-  abort "Expected plain text in the search snippet" unless entry&.fetch("description") == "Fish & chips"
-  expected_text = "Fish & chips R&D uses x < y and y > z. The literal entity is &lt;."
+  abort "Expected plain text in the search snippet" unless entry&.fetch("description") == "Fish & chips for the whole team today."
+  expected_text = "Fish & chips for the whole team today. R&D uses x < y and y > z. The literal entity is &lt;."
   abort "Expected search text to be decoded once" unless entry.fetch("text") == expected_text
 
   tags = File.read(File.join(dest, "tags.html"))
@@ -72,8 +102,27 @@ Dir.mktmpdir("jackal-posts") do |dir|
 
   post = ->(slug) { File.read(File.join(dest, slug, "index.html")) }
   first = post.call("first")
+  release = post.call("release")
+  summary = "This release fixes login."
+  ['property="og:type" content="article"', 'property="article:published_time" content="2020-01-02',
+   'name="author" content="Taylor"', 'name="twitter:creator" content="@taylor"',
+   'property="og:image" content="https://example.org/project/release.png"',
+   %(property="og:description" content="#{summary}")].each do |fragment|
+    abort "Missing release metadata #{fragment}" unless release.include?(fragment)
+  end
+  feed = File.read(File.join(dest, "feed.xml"))
+  abort "Missing release summary in feed" unless feed.include?(summary)
+  abort "Unescaped HTML entity in RSS" unless feed.include?("Release notes&amp;nbsp;and fixes")
+  guide = post.call("guide")
+  excerpt = "Guide page preview from front matter."
+  descriptions = index.to_h { |item| [item.fetch("url"), item.fetch("description")] }
+  abort "Missing release summary in search" unless descriptions["/project/release/"] == summary
+  abort "Missing page excerpt in search" unless descriptions["/project/guide/"] == excerpt
+  expected_quotes = %q(Use printf "hello" 'world' to print a message. Keep &quot; literal.)
+  abort "Expected quotes decoded once in search" unless descriptions["/project/quotes/"] == expected_quotes
   %w[description og:description twitter:description].each do |key|
-    abort "Wrong escaping for #{key}" unless first.include?(%(="#{key}" content="Fish &amp; chips"))
+    abort "Missing page excerpt for #{key}" unless guide.include?(%(="#{key}" content="#{excerpt}"))
+    abort "Wrong escaping for #{key}" unless first.include?(%(="#{key}" content="Fish &amp; chips for the whole team today."))
   end
   byline = ->(html) { html[%r{<ul class="jackal-authors".*?</ul>}m] }
   profile = byline.call(first)

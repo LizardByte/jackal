@@ -1,4 +1,13 @@
-  {% assign jackal_description = page.description | default: page.intro.description | default: page.subtitle | default: page.hero.description | default: page.excerpt | default: site.description %}
+  {% assign jackal_article = false %}
+  {% if page.collection == 'posts' or page.layout == 'post' %}{% assign jackal_article = true %}{% endif %}
+  {% assign jackal_description = page.description | default: page.intro.description | default: page.subtitle | default: page.hero.description %}
+  {% if jackal_article and jackal_description == nil %}
+    {% capture jackal_description %}{% include jackal/post-summary.html post=page %}{% endcapture %}
+    {% assign jackal_description = jackal_description | strip_html | strip %}
+  {% elsif jackal_description == nil %}
+    {% assign jackal_description = page.excerpt %}
+  {% endif %}
+  {% assign jackal_description = jackal_description | default: site.description %}
   {% if jackal_description %}
     <meta name="description" content="{{ jackal_description | strip_html | strip_newlines | escape_once }}">
   {% endif %}
@@ -8,11 +17,11 @@
   {% endif %}
   {% assign social_title = page.share_title | default: page.title | default: jackal_title %}
   {% assign social_description = page.share_description | default: jackal_description %}
-  {% assign social_media = page.share_image | default: page.cover | default: site.jackal.share_image %}
-  {% assign social_image = social_media | first | default: social_media %}
-  {% assign social_image = social_image.src | default: social_image %}
+  {% capture social_image %}{% include jackal/post-image.html post=page social=true %}{% endcapture %}
+  {% assign social_image = social_image | strip | default: nil %}
   <meta property="og:site_name" content="{{ jackal_title | escape }}">
-  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:type" content="{% if jackal_article %}article{% else %}website{% endif %}">
+  {% include jackal/publication.html %}
   <meta property="og:title" content="{{ social_title | escape }}">
   <meta name="twitter:title" content="{{ social_title | escape }}">
   {% if social_description %}

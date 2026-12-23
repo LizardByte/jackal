@@ -102,9 +102,17 @@ keys in `_data/authors.yml`. Profiles accept `name`, `avatar`, `url`, and
 Post tags link to the configured tag archive. Posts link to adjacent posts.
 Open Graph and Twitter cards use the page title and description by default.
 Use `share_title` and `share_description` to override the text. For the image,
-Jackal checks the page's `share_image`, then its `cover`, then the site-wide
-`jackal.share_image`. Each accepts a path, a URL, or a list of paths or
-image records. For a list, Jackal uses the first path or the first record's `src`.
+Jackal checks the page's `share_image`, then `cover`, then `thumbnail`, and
+finally the site-wide `jackal.share_image`. For a list, Jackal uses the first
+path or the first record's `src`. An empty `thumbnail` hides the listing image.
+Posts without descriptions use the same bounded summary in listings, search
+snippets, RSS, and social previews.
+
+Posts using custom layouts still publish article timestamps. Each author
+can provide a `twitter` handle. Set `twitter_creator` on a page to override it
+or `jackal.twitter_creator` as a fallback. Use `jackal.keywords` (a list) and
+`jackal.theme_color` (a quoted CSS color) for the default metadata. Pages
+can override these with `keywords` and `theme_color`.
 
 The tag archive groups names without regard to capitalization or surrounding
 whitespace. Post links use the lowercase form of the tag. The original case

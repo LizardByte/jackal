@@ -16,6 +16,8 @@
       {% endcapture %}
       {% assign summary = summary | normalize_whitespace | strip %}
     {% else %}
+      {% assign minimum_words = 7 %}
+      {% if start contains '<h' %}{% assign minimum_words = 1 %}{% endif %}
       {% assign paragraphs = include.post.content | split: '<p>' %}
       {% for paragraph in paragraphs offset:1 %}
         {% assign candidate = paragraph | split: '</p>' | first | strip_html | normalize_whitespace %}
@@ -24,7 +26,7 @@
           {% assign candidate = candidate | split: ']' | shift | join: ']' | strip %}
         {% endif %}
         {% assign count = candidate | number_of_words %}
-        {% if count >= 7 %}
+        {% if count >= minimum_words %}
           {% assign summary = candidate %}
           {% break %}
         {% endif %}
@@ -35,7 +37,8 @@
     {% endif %}
   {% endif %}
 {% endif %}
-{% assign summary = summary | truncatewords: include.limit, '…' %}
+{% assign word_limit = include.limit | default: site.jackal.blog.excerpt_length | default: 32 %}
+{% assign summary = summary | truncatewords: word_limit, '…' %}
 {% if summary.size > 220 %}
   {% assign complete_words = summary | slice: 0, 220 | split: ' ' | pop | join: ' ' %}
   {% if complete_words != empty %}

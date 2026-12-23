@@ -12,12 +12,19 @@
       {%- if number > 1 and entry.url == paginated_url %}{% continue %}{% endif -%}
     {%- endif -%}
     {%- capture searchable %}{% include jackal/search-text.html entry=entry %}{% endcapture -%}
+    {%- assign preview = entry.description | default: entry.intro.description | default: entry.subtitle -%}
+    {%- if preview == nil and entry.collection == 'posts' -%}
+      {%- capture preview %}{% include jackal/post-summary.html post=entry %}{% endcapture -%}
+    {%- elsif preview == nil -%}
+      {%- assign preview = entry.excerpt -%}
+    {%- endif -%}
     {{ separator }}
     {
       "title": {{ entry.title | jsonify }},
       "url": {{ entry.url | relative_url | jsonify }},
-      "description": {{ entry.description | default: entry.intro.description | default: entry.subtitle | default: entry.excerpt
-        | strip_html | normalize_whitespace | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | jsonify }},
+      "description": {{ preview | strip_html | normalize_whitespace | strip
+        | replace: '&lt;', '<' | replace: '&gt;', '>'
+        | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' | jsonify }},
       "text": {{ searchable | markdownify | strip_html | normalize_whitespace
         | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | truncate: 20000 | jsonify }},
       "tags": {{ entry.tags | jsonify }}
