@@ -25,6 +25,19 @@ Dir.mktmpdir("jackal-landing") do |dir|
     <aside>{% include jackal/close-button.html id="close-panel" label="Close news & events" %}</aside>
   HTML
 
+  %w[home product].each do |layout|
+    File.write(File.join(dir, "#{layout}.md"), <<~MARKDOWN)
+      ---
+      layout: #{layout}
+      title: Example
+      sections:
+        - type: callout
+          title: Section callout
+      ---
+      A **Markdown** introduction.
+    MARKDOWN
+  end
+
   layouts = {
     "centered" => { marker: "wrap hero-content", logo_only: true, round_logo: false },
     "illustrated" => { marker: "hero-art", logo_only: false, round_logo: true },
@@ -81,6 +94,13 @@ Dir.mktmpdir("jackal-landing") do |dir|
                   "backgrounds" => { "footer" => "/footer.png" } }
   )
   Jekyll::Site.new(config).process
+
+  %w[home product].each do |layout|
+    html = File.read(File.join(dir, "_site/#{layout}.html"))
+    abort "Missing #{layout} introduction" unless html.include?("<strong>Markdown</strong>")
+    abort "Missing #{layout} section callout" unless html.include?("jackal-section--callout")
+    abort "Named callout styles leaked onto #{layout}" if html.include?("jackal-section--named-callout")
+  end
 
   minimal = File.read(File.join(dir, "_site/minimal.html"))
   abort "Minimal layout contains navigation" if minimal.include?('class="site-header"')

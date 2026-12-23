@@ -185,6 +185,37 @@ Jekyll merges mappings in order and replaces lists such as `jackal.footer` in fu
 For your own shared settings, supply comma-separated files from your site checkout.
 No profile is applied by default.
 
+### Shared calls to action
+
+Define a named callout once in a site config or shared organization profile.
+Use Jekyll defaults to select the pages that show it. This example adds
+a sponsorship link after the body of each post.
+
+```yaml
+jackal:
+  callouts:
+    sponsor:
+      title: Support the project
+      description: Help fund the next release.
+      actions:
+        - label: Become a sponsor
+          url: /support/
+          primary: true
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      callout: sponsor
+```
+
+A page, catalog or post can set `callout: sponsor`, select another name
+or use `callout: false` to opt out. Custom layouts can use
+`{% include jackal/callout.html name="sponsor" %}`. Actions use the same
+site-relative and umbrella links as other sections. The [About page](example/about.md)
+shows a [setup guide callout](docs/named-callout.png) that fills the article column.
+Callouts in `home` and `product` sections keep their usual width and side gutters.
+
 ## Layouts
 
 - `home` displays the shared landing hero, project sections, and recent posts. The hero
