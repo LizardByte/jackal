@@ -15,7 +15,7 @@ Dir.mktmpdir("jackal-posts") do |dir|
   {
     "first" => "tags: [2026, day]\nauthor: {name: Charles Jones, github: charles}",
     "second" => "tags: [DAY, day]\nauthor: Alex",
-    "team" => "authors: [Alex, Morgan]",
+    "team" => "authors: [Alex, Morgan]\nshare_image: /team.jpg",
     "anonymous" => <<~YAML
       cover-img:
         - /legacy-cover.jpg: Legacy caption
@@ -107,7 +107,7 @@ Dir.mktmpdir("jackal-posts") do |dir|
       - src: /banner.jpg
         caption: Weekly news
     thumbnail: /news.png
-    share_image: /share.jpg
+    share_image: [/share.jpg, /other.jpg]
     full_width: true
     reading_time: true
     github_repository: example/news
@@ -122,6 +122,7 @@ Dir.mktmpdir("jackal-posts") do |dir|
   POST
   config["jackal"] = {
     "tags" => "/tags/", "date_format" => "%Y/%m/%d",
+    "share_image" => [{ "src" => "/site.jpg" }, { "src" => "/alternate.jpg" }],
     "blog" => { "show_authors" => true, "show_reading_time" => true, "show_read_more" => true,
                 "show_subtitle" => true, "show_excerpt" => false, "show_tags" => false }
   }
@@ -139,8 +140,11 @@ Dir.mktmpdir("jackal-posts") do |dir|
   end
   abort "Script order changed" unless news.match?(%r{/project/dependency\.js\?.*?/project/news\.js\?}m)
   abort "Missing single cover caption" unless post.call("offset").include?("<figcaption>Dawn &amp; dusk</figcaption>")
-  { "offset" => %w[offset.jpg offset.jpg], "news" => %w[news.png share.jpg] }.each do |slug, (thumbnail, share)|
+  { "offset" => "offset.jpg", "news" => "news.png" }.each do |slug, thumbnail|
     abort "Wrong thumbnail for #{slug}" unless blog.include?(%(src="/project/#{thumbnail}"))
+  end
+  social_images = { "offset" => "offset.jpg", "news" => "share.jpg", "team" => "team.jpg", "anonymous" => "site.jpg" }
+  social_images.each do |slug, share|
     %w[og:image twitter:image].each do |key|
       expected = %(="#{key}" content="https://example.org/project/#{share}")
       abort "Wrong #{key} for #{slug}" unless post.call(slug).include?(expected)

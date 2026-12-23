@@ -101,9 +101,10 @@ keys in `_data/authors.yml`. Profiles accept `name`, `avatar`, `url`, and
 
 Post tags link to the configured tag archive. Posts link to adjacent posts.
 Open Graph and Twitter cards use the page title and description by default.
-Use `share_title`, `share_description`, and `share_image` to override them, or
-`jackal.share_image` for a site-wide fallback image. A post cover also works as a
-share image.
+Use `share_title` and `share_description` to override the text. For the image,
+Jackal checks the page's `share_image`, then its `cover`, then the site-wide
+`jackal.share_image`. Each accepts a path, a URL, or a list of paths or
+image records. For a list, Jackal uses the first path or the first record's `src`.
 
 The tag archive groups names without regard to capitalization or surrounding
 whitespace. Post links use the lowercase form of the tag. The original case
