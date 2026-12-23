@@ -11,8 +11,10 @@
 <a class="brand" href="{% include jackal/url.html url=jackal_brand_url %}">
   {% if jackal_brand_logo %}
     <img src="{% include jackal/url.html url=jackal_brand_logo %}" width="{{ include.size | escape }}"
-         height="{{ include.size | escape }}" alt=""{% if round_logo %} data-round-logo{% endif %}
-         {% if logo_only %}data-wordmark{% endif %}>
+         height="{{ include.size | escape }}" alt=""
+         {% if round_logo %}data-round-logo
+         {% elsif logo_only %}data-wordmark style="--jackal-wordmark-height: {{ include.size | escape }}px"
+         {% endif %}>
   {% endif %}
   <span{% if logo_only and jackal_brand_logo %} class="jackal-visually-hidden"{% endif %}>{{ jackal_product.wordmark | default: site.jackal.product.wordmark | default: jackal_brand_name | escape -}}
     {%- assign suffix = jackal_product.wordmark_suffix | default: site.jackal.product.wordmark_suffix -%}

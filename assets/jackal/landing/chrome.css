@@ -18,8 +18,12 @@
   letter-spacing: -.065em;
 }
 .brand img { flex-shrink: 0; }
-.brand img[data-round-logo] { border-radius: 50%; }
-.brand img[data-wordmark] { width: auto; max-width: 100%; object-fit: contain; }
+.brand img[data-round-logo] { aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+:is(.site-header, .site-footer) .brand img[data-wordmark] {
+  width: auto;
+  max-height: var(--jackal-wordmark-height);
+  object-fit: contain;
+}
 .header-inner .brand { margin-inline-end: auto; min-width: 0; overflow-wrap: anywhere; }
 .brand-period { color: var(--jackal-accent); }
 .navigation {

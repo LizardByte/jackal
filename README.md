@@ -159,8 +159,12 @@ jackal:
 Other color keys are `text`, `muted`, `accent-soft`, `surface`, `muted-surface`,
 `raised-surface`, `border`, `button`, `on-button` and `button-hover`. Check
 contrast in both modes. `logo_only` keeps the brand name for assistive
-technology. Use `round_logo` for a circular avatar or `hide_logo: true`
-on a page for text alone. The `backgrounds` keys are `page`, `navbar` and
+technology and preserves the wordmark's proportions. Set `product.logo_size`
+and `product.footer.logo_size` to limit its height in pixels. With `round_logo`
+enabled, Jackal crops the image to a circle even when `logo_only` is set.
+Use `hide_logo: true` on a page for text alone.
+
+The `backgrounds` keys are `page`, `navbar` and
 `footer`. Page front matter can override individual entries or use
 `false` to remove an inherited image.
 
