@@ -135,9 +135,7 @@ require_fragment(showcase, 'data-code-dark="slate"')
 blog = read_page(site_dir, "blog/index.html")
 require_fragment(blog, 'class="jackal-post-thumbnail"')
 require_fragment(blog, 'class="jackal-post-list"')
-unless paginated
-  abort "Expected both posts on the first page" unless blog.scan('class="jackal-post-card"').size == 2
-else
+if paginated
   require_fragment(blog, %(rel="next" href="#{baseurl}/blog/page2/"))
   require_fragment(blog, "Page 1 of 2")
   older_posts = read_page(site_dir, "blog/page2/index.html")
@@ -145,6 +143,8 @@ else
   require_fragment(older_posts, "Page 2 of 2")
   require_fragment(older_posts, %(href="#{baseurl}/#{post_path}"))
   abort "Pagination repeated a newer post" if older_posts.include?(%(href="#{baseurl}/#{showcase_path}"))
+else
+  abort "Expected both posts on the first page" unless blog.scan('class="jackal-post-card"').size == 2
 end
 
 first_cover = paginated ? older_posts : blog

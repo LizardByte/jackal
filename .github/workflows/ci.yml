@@ -21,13 +21,17 @@ jobs:
       contents: read
     with:
       source_dir: example
-      config_files: ${{ github.event_name == 'pull_request' && 'example/_config.yml' || 'example/_config.yml,example/_pages.yml' }}
+      config_files: >-
+        ${{ github.event_name == 'pull_request' && 'example/_config.yml' ||
+            'example/_config.yml,example/_pages.yml' }}
       upload_pages: true
 
   deploy:
     name: Publish the example site
     needs: [site, compatibility]
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && needs.site.outputs.pages_artifact != ''
+    if: >-
+      github.ref == 'refs/heads/master' && github.event_name != 'pull_request' &&
+      needs.site.outputs.pages_artifact != ''
     runs-on: ubuntu-latest
     permissions:
       actions: read
