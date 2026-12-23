@@ -1,7 +1,9 @@
 {%- assign jackal_brand_size = jackal_product.logo_size | default: site.jackal.product.logo_size | default: 40 -%}
 {%- assign jackal_action = jackal_product.action | default: site.jackal.product.action -%}
 {%- assign jackal_navigation = jackal_product.nav | default: site.jackal.product.nav | default: site.jackal.nav -%}
-<header class="site-header"{% if site.jackal.compact_on_scroll %} data-compact-on-scroll{% endif %}>
+<header class="site-header"
+        {%- unless site.jackal.pin_navbar == false %} data-pin-navbar{% endunless %}
+        {%- unless site.jackal.compact_on_scroll == false %} data-compact-on-scroll{% endunless %}>
   <div class="wrap header-inner">
     {% include jackal/landing/brand.html size=jackal_brand_size %}
     {% if jackal_navigation.size > 0 %}

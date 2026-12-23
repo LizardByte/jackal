@@ -84,14 +84,14 @@
   color: var(--jackal-ink);
 }
 @media (min-width: 64.01rem) {
-  .site-header[data-compact-on-scroll] {
+  .site-header[data-pin-navbar] {
     position: sticky;
     top: 0;
     z-index: 10;
     background-color: var(--jackal-paper);
   }
   .site-header.is-compact .header-inner { min-height: 3.75rem; }
-  html:has([data-compact-on-scroll]) { scroll-padding-top: 6rem; }
+  html:has(.site-header[data-pin-navbar]) { scroll-padding-top: 6rem; }
 }
 .theme-toggle {
   display: grid;

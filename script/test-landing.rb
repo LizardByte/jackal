@@ -3,6 +3,13 @@
 require "jekyll"
 require "tmpdir"
 
+def check_navbar(html, pinned:, compact:)
+  header = html[/<header\b[^>]*>/]
+  abort "Missing navbar" unless header
+  abort "Expected pin_navbar=#{pinned}" unless header.include?("data-pin-navbar") == pinned
+  abort "Expected compact_on_scroll=#{compact}" unless header.include?("data-compact-on-scroll") == compact
+end
+
 # Exercise the optional landing layouts without shipping copies of other sites.
 Dir.mktmpdir("jackal-landing") do |dir|
   Dir.mkdir(File.join(dir, "_includes"))
@@ -72,6 +79,9 @@ Dir.mktmpdir("jackal-landing") do |dir|
   abort "Missing minimal content" unless minimal.include?("Tool content") && minimal.include?('href="/parent/example/"')
   normal = File.read(File.join(dir, "_site/normal.html"))
   abort "Missing navbar hook" unless normal.include?("Extra action")
+  check_navbar(normal, pinned: true, compact: true)
+  abort "Expected the default theme button" unless normal.include?('class="theme-toggle"')
+  abort "Unexpected theme dropdown" if normal.include?("data-jackal-theme-select")
 
   layouts.each do |layout, options|
     html = File.read(File.join(dir, "_site", "#{layout}.html"))
@@ -105,11 +115,15 @@ Dir.mktmpdir("jackal-landing") do |dir|
   end
 
   config["title"] = "Demo"
-  config["jackal"].merge!("theme_switcher" => { "style" => "dropdown" }, "title_separator" => " / ",
-                          "compact_on_scroll" => true)
-  Jekyll::Site.new(config).process
-  normal = File.read(File.join(dir, "_site/normal.html"))
-  ['data-jackal-theme-select', 'data-compact-on-scroll', '<title>Full / Demo</title>'].each do |fragment|
-    abort "Missing navigation option #{fragment}" unless normal.include?(fragment)
+  config["jackal"].merge!("theme_switcher" => { "style" => "dropdown" }, "title_separator" => " / ")
+  [[true, false], [false, true], [false, false]].each do |pinned, compact|
+    config["jackal"].merge!("pin_navbar" => pinned, "compact_on_scroll" => compact)
+    Jekyll::Site.new(config).process
+    normal = File.read(File.join(dir, "_site/normal.html"))
+    check_navbar(normal, pinned: pinned, compact: compact)
+    abort "Unexpected theme button" if normal.include?('class="theme-toggle"')
+    ['data-jackal-theme-select', '<title>Full / Demo</title>'].each do |fragment|
+      abort "Missing navigation option #{fragment}" unless normal.include?(fragment)
+    end
   end
 end

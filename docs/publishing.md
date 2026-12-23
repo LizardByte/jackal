@@ -78,27 +78,30 @@ Use `layout: minimal` for a [standalone page](navigation/minimal.png).
 It keeps the normal page content, head, styles and scripts with a simple
 home link in place of the navigation and full footer.
 
-For other layouts, `navbar_extra` in page front matter
-accepts a list of include names for header actions.
+On desktop, the [expanded navbar](navigation/expanded.png) stays at the top
+and [shrinks as you scroll](navigation/compact.png). The theme button cycles
+through System, Light and Dark. These are the defaults in `_config.yml`.
 
 ```yaml
 jackal:
-  navbar_extra: [language-switcher.html]
+  pin_navbar: true
   compact_on_scroll: true
   theme_switcher:
     enabled: true
-    style: dropdown
-  title_separator: " | "
-  append_site_title: true
+    style: button
 ```
 
-On desktop, `compact_on_scroll` keeps the header at the top and shrinks it
-as you scroll. Compare the [expanded header](navigation/expanded.png) with
-the [compact header](navigation/compact.png). Both use the theme dropdown.
+Set `pin_navbar: false` to let the navbar scroll away with the page.
+Set `compact_on_scroll: false` to keep it at full height. On mobile the
+navbar always scrolls with the page and keeps its normal height.
 
-The default theme button cycles through System, Light and Dark. Set
-`enabled: false` to hide the control. Disable `append_site_title` to use
-only the page title. Landing pages already have independent titles.
+For a [theme dropdown](navigation/dropdown.png), set `theme_switcher.style`
+to `dropdown`. Set `theme_switcher.enabled` to `false` to hide the control.
+
+Use `navbar_extra: [language-switcher.html]` under `jackal` or in page front
+matter to add header actions from includes. Set `title_separator: " | "` under
+`jackal` to customize the separator, or `append_site_title: false` to use only
+the page title. Landing pages already have independent titles.
 
 ## Posts and appearance
 
