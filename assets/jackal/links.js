@@ -4,22 +4,41 @@
   // Both the preview and its published hostname count as local, regardless of port or scheme.
   const site = document.querySelector('link[rel="canonical"]')?.href || location.href;
   const localHosts = new Set([location.hostname, new URL(site).hostname]);
+  const newTabs = document.currentScript?.dataset.externalLinksNewTab !== 'false';
+  const automaticTargets = new WeakMap();
 
   function needsArrow(link) {
     if (!link.matches(actions) || link.dataset.jackalArrow === 'false') return false;
-    if (!['http:', 'https:'].includes(link.protocol) || localHosts.has(link.hostname)) return false;
     const label = link.textContent.trim();
     return label.length > 0 && !/[↗→]$/.test(label) &&
       !link.querySelector('use[href="#external"], use[href="#arrow"]');
   }
 
+  // A catalog can reuse an external link for a local result. Undo only what Jackal added.
+  function updateTarget(link, newTab) {
+    if (newTab && !link.hasAttribute('target')) {
+      automaticTargets.set(link, !link.relList.contains('noopener'));
+      link.relList.add('noopener');
+      link.target = '_blank';
+    } else if (automaticTargets.has(link) && (!newTab || link.target !== '_blank')) {
+      if (link.target === '_blank') link.removeAttribute('target');
+      if (automaticTargets.get(link)) {
+        link.relList.remove('noopener');
+        if (!link.rel) link.removeAttribute('rel');
+      }
+      automaticTargets.delete(link);
+    }
+  }
+
   function update(link) {
-    link.toggleAttribute('data-jackal-external', needsArrow(link));
+    const external = ['http:', 'https:'].includes(link.protocol) && !localHosts.has(link.hostname);
+    link.toggleAttribute('data-jackal-external', external && needsArrow(link));
+    if (newTabs) updateTarget(link, external && !link.hasAttribute('download'));
   }
 
   function scan(root) {
     if (root instanceof HTMLAnchorElement) update(root);
-    else root.querySelectorAll(actions).forEach(update);
+    else root.querySelectorAll('a[href]').forEach(update);
   }
 
   scan(document.body);
@@ -32,6 +51,7 @@
       }
     }
   }).observe(document.body, {
-    subtree: true, childList: true, attributeFilter: ['href', 'class', 'role', 'data-jackal-arrow'],
+    subtree: true, childList: true,
+    attributeFilter: ['href', 'class', 'role', 'target', 'download', 'data-jackal-arrow'],
   });
 })();

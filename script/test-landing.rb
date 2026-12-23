@@ -38,15 +38,17 @@ Dir.mktmpdir("jackal-landing") do |dir|
 
   config = Jekyll.configuration(
     "source" => dir, "destination" => File.join(dir, "_site"), "quiet" => true,
-    "theme" => "jekyll-theme-jackal", "baseurl" => "/parent/example"
+    "theme" => "jekyll-theme-jackal", "baseurl" => "/parent/example",
+    "jackal" => { "external_links_new_tab" => false }
   )
   Jekyll::Site.new(config).process
   markers = { "centered" => "wrap hero-content", "illustrated" => "hero-art", "devices" => "stream-scene" }
   markers.each do |layout, marker|
     html = File.read(File.join(dir, "_site", "#{layout}.html"))
     [marker, "hero--#{layout}", 'class="header-action"', 'href="#install"', 'href="/parent/support/"',
-     'data-default-theme="dark"', 'class="steps"', "Films &amp; shows", "/parent/example/assets/jackal/palettes/coral.css",
-     "/parent/example/assets/jackal/platforms.svg?v=", '#android"'].each do |fragment|
+     'data-default-theme="dark"', 'class="steps"', "Films &amp; shows", 'data-external-links-new-tab="false"',
+     "/parent/example/assets/jackal/palettes/coral.css", "/parent/example/assets/jackal/platforms.svg?v=",
+     '#android"'].each do |fragment|
       abort "Missing #{fragment} on #{layout} landing page" unless html.include?(fragment)
     end
   end

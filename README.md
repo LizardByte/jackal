@@ -209,20 +209,29 @@ centered hero. Use `image` for a screenshot or illustration, with optional
 on the image to omit its frame. Use `devices` with `src`, `alt`, and
 an optional `label` to show one image on a monitor and handheld.
 
-### Link arrows
+### External links
+
+Jackal opens external HTTP and HTTPS links in a new tab by default, including
+ordinary links in Markdown. It preserves explicit targets and download links.
+Use `target="_self"` for an individual link, or disable automatic new tabs
+across the site in `_config.yml` while keeping the arrows.
+
+```yaml
+jackal:
+  external_links_new_tab: false
+```
 
 Jackal automatically adds an accent-colored ↗ to external HTTP and HTTPS links in
 the main navigation, header and footer actions, text links and buttons. This works
-on every layout, including links inserted or updated by JavaScript. Arrows appear
-only when the hostname changes. Same-page jumps, sibling paths, port changes
-and HTTP-to-HTTPS links on the same host stay unmarked. During previews, both
+on every layout, including links inserted or updated by JavaScript. Both behaviors
+depend on the hostname changing. Same-page jumps, sibling paths, port changes
+and HTTP-to-HTTPS links on the same host stay in the same tab. During previews, both
 the preview hostname and the site's canonical hostname count as local.
 
 Use `class="jackal-action"` on a custom link to opt into the same detection.
 The built-in `button`, `btn`, `text-link` classes and `role="button"` already
-opt in. Ordinary prose links and icon-only controls are left alone.
-Use `data-jackal-arrow="false"` to suppress automatic decoration. Links keep
-their original targets and labels.
+opt in. Ordinary prose links and icon-only controls get no arrow.
+Use `data-jackal-arrow="false"` to hide the arrow without affecting the target.
 
 ### Landing pages
 
