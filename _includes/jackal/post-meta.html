@@ -1,0 +1,13 @@
+{% assign date_format = site.jackal.date_format | default: site.date_format | default: '%d %b %Y' %}
+{% assign updated = include.post.last_updated | default: include.post['last-updated'] %}
+<div class="jackal-meta">
+  <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: date_format | escape }}</time>
+  {% if updated %}
+    · Updated <time datetime="{{ updated | date_to_xmlschema }}">{{ updated | date: date_format | escape }}</time>
+  {% endif %}
+  {% if include.reading_time %}
+    {% assign words = include.body | default: include.post.content | strip_html | number_of_words %}
+    {% assign minutes = words | plus: 199 | divided_by: 200 | at_least: 1 %}
+    <span> · {{ minutes }} min read</span>
+  {% endif %}
+</div>

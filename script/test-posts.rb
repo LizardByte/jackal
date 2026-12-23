@@ -61,4 +61,30 @@ Dir.mktmpdir("jackal-posts") do |dir|
   abort "Missing plain author" unless byline.call(post.call("second"))&.include?("Alex")
   abort "Missing author list" unless byline.call(post.call("team"))&.match?(/Alex.*Morgan/m)
   abort "Unexpected byline" if byline.call(post.call("anonymous"))
+
+  File.write(File.join(dir, "blog.html"), "---\nlayout: blog\n---\n")
+  File.write(File.join(posts, "2020-01-03-news.md"), <<~POST)
+    ---
+    layout: post
+    permalink: /news/
+    subtitle: Weekly roundup
+    author: Alex
+    last-updated: 2020-01-04
+    tags: [news]
+    thumbnail: /news.png
+    ---
+    Hidden summary
+  POST
+  config["jackal"] = {
+    "tags" => "/tags/", "date_format" => "%Y/%m/%d",
+    "blog" => { "show_authors" => true, "show_reading_time" => true, "show_read_more" => true,
+                "show_subtitle" => true, "show_excerpt" => false, "show_tags" => false }
+  }
+  Jekyll::Site.new(config).process
+  blog = File.read(File.join(dest, "blog.html"))
+  ['class="jackal-post-thumbnail" href="/project/news/"', "2020/01/03", "2020/01/04",
+   "Weekly roundup", "Alex", "1 min read", "Read more"].each do |fragment|
+    abort "Missing blog detail #{fragment}" unless blog.include?(fragment)
+  end
+  abort "Hidden blog details visible" if blog.include?("Hidden summary") || blog.include?('aria-label="Tags"')
 end

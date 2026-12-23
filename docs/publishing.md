@@ -48,6 +48,25 @@ preview text. Otherwise Jackal uses the excerpt, skips introductory headings
 and callout markers, and previews the first two items of a leading list.
 `excerpt_length` defaults to 32 words, with a 220-character cap.
 
+Thumbnails open the article. Choose which details appear on blog rows and
+post cards in the site configuration. These are the defaults.
+
+```yaml
+jackal:
+  date_format: "%d %b %Y"
+  blog:
+    show_authors: false
+    show_reading_time: false
+    show_subtitle: false
+    show_read_more: false
+    show_excerpt: true
+    show_tags: true
+```
+
+Set `last_updated` or `last-updated` on a post for a second date. Article
+reading time remains independent of listing preferences. The top-level
+`date_format`, `feed_show_excerpt` and `feed_show_tags` settings are fallbacks.
+
 For pagination, enable `jekyll-paginate` under `plugins` and put the blog layout
 in `blog/index.html`. The example uses `paginate: 10` and
 `paginate_path: /blog/page:num/` in `_config.yml`. Adjust `paginate` to change
