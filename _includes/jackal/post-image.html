@@ -1,0 +1,10 @@
+{%- assign item = include.post -%}
+{%- if include.social -%}
+  {%- assign media = item.share_image | default: item.cover | default: item.thumbnail | default: site.jackal.share_image -%}
+{%- elsif item.thumbnail == nil -%}
+  {%- assign media = item.cover -%}
+{%- else -%}
+  {%- assign media = item.thumbnail -%}
+{%- endif -%}
+{%- assign image = media | first | default: media -%}
+{{- image.src | default: image -}}

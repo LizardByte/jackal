@@ -15,7 +15,8 @@
         <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
         <description>
           {% if post.subtitle %}{{ post.subtitle | strip_html | xml_escape }} - {% endif %}
-          {{ post.content | strip_html | normalize_whitespace | truncatewords: excerpt_length | xml_escape }}
+          {% capture preview %}{% include jackal/post-summary.html post=post limit=excerpt_length %}{% endcapture %}
+          {{ preview | strip_html | strip | escape_once }}
         </description>
       </item>
     {% endfor %}

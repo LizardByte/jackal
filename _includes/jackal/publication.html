@@ -1,0 +1,22 @@
+{% assign keywords = page.keywords | default: site.jackal.keywords %}
+{% if keywords %}<meta name="keywords" content="{{ keywords | join: ', ' | escape }}">{% endif %}
+{% assign color = page.theme_color | default: site.jackal.theme_color %}
+{% if color %}<meta name="theme-color" content="{{ color | escape }}">{% endif %}
+{% if jackal_article and page.date %}
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+{% endif %}
+{% assign contributors = page.authors %}
+{% if contributors == nil and page.author %}
+  {% assign contributors = '' | split: '' | push: page.author %}
+{% endif %}
+{% assign creator = page.twitter_creator %}
+{% for contributor in contributors %}
+  {% assign profile = site.data.authors[contributor] | default: contributor %}
+  {% assign byline = profile.name | default: profile.github | default: profile %}
+  <meta name="author" content="{{ byline | escape }}">
+  {% assign creator = creator | default: profile.twitter %}
+{% endfor %}
+{% assign creator = creator | default: site.jackal.twitter_creator %}
+{% if creator %}
+  <meta name="twitter:creator" content="@{{ creator | remove: '@' | escape }}">
+{% endif %}

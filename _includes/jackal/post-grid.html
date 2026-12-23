@@ -5,8 +5,8 @@
   {% assign jackal_post_limit = include.limit | default: include.posts.size %}
   {% for jackal_post in include.posts limit: jackal_post_limit %}
     <article class="{% unless include.list %}media-category {% endunless %}jackal-post-card">
-      {% assign first_cover = jackal_post.cover | first | default: jackal_post.cover %}
-      {% assign thumbnail = jackal_post.thumbnail | default: first_cover.src | default: first_cover %}
+      {% capture thumbnail %}{% include jackal/post-image.html post=jackal_post %}{% endcapture %}
+      {% assign thumbnail = thumbnail | strip | default: nil %}
       {% if thumbnail %}
         <a class="jackal-post-thumbnail" href="{{ jackal_post.url | relative_url | escape }}"
            aria-label="{{ jackal_post.title | escape }}" tabindex="-1">
