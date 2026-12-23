@@ -110,13 +110,14 @@ cover:
     alt: The creek below the bridge
 ```
 
-Use `cover_alt` and `cover_caption` for a single path. A caption belongs to
-its slide and moves with it, including when scrolling by touch. Captions
-are visible text and do not replace alternative text. A legacy `cover-img`
-list can still use entries like `- /assets/ridge.jpg: View from the pass`.
+Use `cover_alt` and `cover_caption` for a single path. Each caption overlays
+the bottom of its image and moves with it, including when scrolling by touch.
+Keep captions short so they fit beside the controls on small screens.
+Provide separate alternative text for the image. A legacy `cover-img` list
+can still use entries like `- /assets/ridge.jpg: View from the pass`.
 
-The default crops the artwork to fill the
-banner. Set `cover_fit: contain` to show a whole graphic or logo.
+The default crops the artwork to fill the banner. Set `cover_fit: contain`
+to show a whole graphic or logo.
 
 Multiple covers advance every five seconds and loop back to the first image.
 Set `cover_interval` in front matter or `jackal.cover_interval` in site settings
