@@ -16,8 +16,10 @@
     {
       "title": {{ entry.title | jsonify }},
       "url": {{ entry.url | relative_url | jsonify }},
-      "description": {{ entry.description | default: entry.intro.description | default: entry.subtitle | default: entry.excerpt | strip_html | normalize_whitespace | jsonify }},
-      "text": {{ searchable | markdownify | strip_html | normalize_whitespace | truncate: 20000 | jsonify }},
+      "description": {{ entry.description | default: entry.intro.description | default: entry.subtitle | default: entry.excerpt
+        | strip_html | normalize_whitespace | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | jsonify }},
+      "text": {{ searchable | markdownify | strip_html | normalize_whitespace
+        | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | truncate: 20000 | jsonify }},
       "tags": {{ entry.tags | jsonify }}
     }
     {%- assign separator = ',' -%}

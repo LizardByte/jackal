@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "jekyll"
+require "json"
 require "tmpdir"
 
 Dir.mktmpdir("jackal-posts") do |dir|
@@ -8,6 +9,7 @@ Dir.mktmpdir("jackal-posts") do |dir|
   dest = File.join(dir, "_site")
   Dir.mkdir(posts)
   File.write(File.join(dir, "tags.html"), "---\nlayout: tags\n---\n")
+  File.write(File.join(dir, "search-index.json"), "---\nlayout: search-index\n---\n")
   {
     "first" => "tags: [2026, day]\nauthor: {name: Charles Jones, github: charles}",
     "second" => "tags: [DAY]\nauthor: Alex",
@@ -21,6 +23,8 @@ Dir.mktmpdir("jackal-posts") do |dir|
       #{metadata}
       ---
       Fish & chips
+
+      R&D uses `x < y` and `y > z`. The literal entity is `&lt;`.
     POST
   end
   config = Jekyll.configuration(
@@ -28,6 +32,12 @@ Dir.mktmpdir("jackal-posts") do |dir|
     "theme" => "jekyll-theme-jackal", "baseurl" => "/project"
   )
   Jekyll::Site.new(config).process
+
+  index = JSON.parse(File.read(File.join(dest, "search-index.json")))
+  entry = index.find { |item| item.fetch("url") == "/project/first/" }
+  abort "Expected plain text in the search snippet" unless entry&.fetch("description") == "Fish & chips"
+  expected_text = "Fish & chips R&D uses x < y and y > z. The literal entity is &lt;."
+  abort "Expected search text to be decoded once" unless entry.fetch("text") == expected_text
 
   tags = File.read(File.join(dest, "tags.html"))
   sections = tags.scan(%r{<section id="([^"]+)">(.*?)</section>}m)
