@@ -253,6 +253,28 @@ on pages with tabs. All panel content remains readable without JavaScript.
   Jackal shows a disclosure and marks links as sponsored. Customize the
   disclosure with `jackal.affiliate_disclosure`.
 
+### Analytics providers
+
+Configure only the providers the site uses. The existing GA4 setting is
+optional. If a tag manager container already loads GA4, omit the separate
+measurement ID to avoid counting visits twice.
+
+```yaml
+jackal:
+  gtm: GTM-EXAMPLE
+  cloudflare_analytics: "your-32-character-beacon-token"
+  matomo:
+    uri: https://stats.example.org/analytics/
+    site_id: 1
+```
+
+Use the [Cloudflare beacon token](https://developers.cloudflare.com/web-analytics/faq/),
+[Tag Manager container ID](https://developers.google.com/tag-platform/tag-manager/web)
+or [Matomo site ID](https://developer.matomo.org/guides/tracking-javascript-guide).
+Only production builds include the loader. Set `jackal.analytics: false`
+to disable every provider or `analytics: false` on a single page. For a
+migration, move the selected provider settings under `jackal` explicitly.
+
 ## Moving a Beautiful Jekyll Next site
 
 Convert these settings in front matter, site defaults, and any generators

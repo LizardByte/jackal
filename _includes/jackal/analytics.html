@@ -1,4 +1,13 @@
-{% if jekyll.environment == 'production' and site.jackal.analytics %}
-  <script src="{{ '/assets/jackal/analytics.js' | relative_url | escape }}"
-          data-measurement-id="{{ site.jackal.analytics | escape }}" defer></script>
+{% if jekyll.environment == 'production' and site.jackal.analytics != false and page.analytics != false %}
+  {% assign measurement_id = site.jackal.analytics %}
+  {% assign matomo = site.jackal.matomo %}
+  {% if measurement_id or site.jackal.gtm or site.jackal.cloudflare_analytics or matomo %}
+    <script src="{% include jackal/url.html url='/assets/jackal/analytics.js' asset=true %}" defer
+            {% if measurement_id %}data-measurement-id="{{ measurement_id | escape }}"{% endif %}
+            {% if site.jackal.gtm %}data-container="{{ site.jackal.gtm | escape }}"{% endif %}
+            {% if site.jackal.cloudflare_analytics %}data-beacon="{{ site.jackal.cloudflare_analytics | escape }}"{% endif %}
+            {% if matomo.uri and matomo.site_id %}
+              data-matomo="{{ matomo.uri | escape }}" data-site-id="{{ matomo.site_id | escape }}"
+            {% endif %}></script>
+  {% endif %}
 {% endif %}
