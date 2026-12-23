@@ -11,7 +11,17 @@
       data-jackal-type="{{ jackal_product.typography | default: site.jackal.product.typography | default: 'standard' | escape }}"
       data-code-light="{{ page.code.light | default: site.jackal.code.light | default: 'default' | escape }}"
       data-code-dark="{{ page.code.dark | default: site.jackal.code.dark | default: 'default' | escape }}">
-  {% include jackal/head.html %}
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% assign jackal_title = jackal_product.name | default: site.jackal.product.name | default: site.jackal.name | default: site.title %}
+    {% if page.layout == 'landing' %}
+      <title>{{ page.title | default: jackal_title | escape }}</title>
+    {% else %}
+      <title>{% if page.title and page.title != jackal_title %}{{ page.title | escape }} · {% endif %}{{ jackal_title | escape }}</title>
+    {% endif %}
+    {% include jackal/head.html %}
+  </head>
   <body{% if page.layout == 'product' %} class="jackal-product"{% endif %}>
     <a class="skip" href="#main">Skip to content</a>
     {% unless jackal_icon_style == 'glyph' %}

@@ -50,6 +50,22 @@ def overlay_generated(source, generated):
     shutil.copytree(generated, source, dirs_exist_ok=True)
 
 
+def unpack_generated(generated, archive_name, destination):
+    """Extract a supported archive from the root of the downloaded artifact."""
+    if Path(archive_name).name != archive_name:
+        raise SystemExit("extract_archive must be a filename")
+    archive = generated / archive_name
+    if not archive.is_file() or archive.is_symlink():
+        raise SystemExit("Archive not found at the artifact root")
+    if archive.suffix.lower() == ".zip":
+        shutil.unpack_archive(archive, destination, format="zip")
+    elif archive.name.endswith((".tar", ".tar.gz", ".tgz")):
+        shutil.unpack_archive(archive, destination, filter="data")
+    else:
+        raise SystemExit("extract_archive must use ZIP, TAR or TAR.GZ")
+    return destination
+
+
 def main():
     """Validate paths and optionally unpack and overlay a same-run artifact."""
     checkout = (Path(os.environ["GITHUB_WORKSPACE"]) / "project").resolve()
@@ -60,18 +76,7 @@ def main():
     if os.environ["SITE_ARTIFACT"]:
         generated = temp / "jackal-generated"
         if archive_name:
-            archive = generated / archive_name
-            if Path(archive_name).name != archive_name:
-                raise SystemExit("extract_archive must be a filename")
-            if not archive.is_file() or archive.is_symlink():
-                raise SystemExit("Archive not found at the artifact root")
-            generated = temp / "jackal-extracted"
-            if archive.suffix.lower() == ".zip":
-                shutil.unpack_archive(archive, generated, format="zip")
-            elif archive.name.endswith((".tar", ".tar.gz", ".tgz")):
-                shutil.unpack_archive(archive, generated, filter="data")
-            else:
-                raise SystemExit("extract_archive must use ZIP, TAR or TAR.GZ")
+            generated = unpack_generated(generated, archive_name, temp / "jackal-extracted")
         overlay_generated(source, generated)
     elif archive_name:
         raise SystemExit("extract_archive requires site_artifact")

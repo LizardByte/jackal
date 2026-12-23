@@ -1,12 +1,12 @@
 {%- assign jackal_scene = include.scene -%}
 {%- capture jackal_scene_image -%}{% include jackal/url.html url=jackal_scene.src %}{%- endcapture -%}
-<div class="stream-scene" role="img" aria-label="{{ jackal_scene.alt | escape }}">
+<div class="stream-scene">
   <div class="scene-orbit orbit-one"></div><div class="scene-orbit orbit-two"></div>
   {% if jackal_scene.top_caption %}<span class="scene-coordinate coordinate-top">{{ jackal_scene.top_caption | escape }}</span>{% endif %}
   <div class="monitor">
     <div class="monitor-screen">
       <img src="{{ jackal_scene_image }}" {% if jackal_scene.width and jackal_scene.height %}width="{{ jackal_scene.width | escape }}"
-           height="{{ jackal_scene.height | escape }}" {% endif %}alt="">
+           height="{{ jackal_scene.height | escape }}" {% endif %}alt="{{ jackal_scene.alt | escape }}">
       {% if jackal_scene.label %}
         <span class="screen-mark">
           {% if jackal_scene.label_icon %}
@@ -21,7 +21,7 @@
   {% if jackal_scene.connection %}
     <div class="connection-tag"><span class="connection-dot"></span> {{ jackal_scene.connection | escape }}</div>
   {% endif %}
-  <div class="handheld">
+  <div class="handheld" aria-hidden="true">
     <div class="handheld-left"><span class="joystick"></span><span class="dpad"></span></div>
     <img class="handheld-screen" src="{{ jackal_scene_image }}" {% if jackal_scene.width and jackal_scene.height %}
          width="{{ jackal_scene.width | escape }}" height="{{ jackal_scene.height | escape }}" {% endif %}alt="">

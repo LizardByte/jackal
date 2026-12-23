@@ -99,7 +99,7 @@
     }
 
     refresh();
-    if (carousel.hasAttribute('data-jackal-cover')) {
+    if (Object.hasOwn(carousel.dataset, 'jackalCover')) {
       new MutationObserver(refresh).observe(track, { childList: true });
     }
     previous.addEventListener('click', () => reveal(active - 1));

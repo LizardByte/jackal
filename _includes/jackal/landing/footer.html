@@ -19,7 +19,7 @@
   <div class="footer-bottom">
     {% if jackal_parent.name %}
       <p class="umbrella">A
-        <a href="{% include jackal/url.html url='/' scope='umbrella' %}" aria-label="{{ jackal_parent.name | escape }} home">
+        <a href="{% include jackal/url.html url='/' scope='umbrella' %}">
           {% if jackal_parent.logo %}
             <img src="{% include jackal/url.html url=jackal_parent.logo scope=jackal_parent.logo_scope %}"
                  width="126" height="30" alt="{{ jackal_parent.name | escape }}">

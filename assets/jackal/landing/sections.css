@@ -302,9 +302,13 @@
   display: flex;
   flex-direction: column;
   align-items: start;
-  transition: border-color .2s, transform .2s;
+  transition: border-color .2s;
 }
-.client-card:hover { border-color: var(--jackal-accent); transform: translateY(-4px); }
+.client-card:hover { border-color: var(--jackal-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .client-card { transition-property: border-color, transform; }
+  .client-card:hover { transform: translateY(-4px); }
+}
 .client-card > .icon { color: var(--jackal-feature-accent); margin-bottom: 28px; width: 30px; height: 30px; }
 .client-label {
   color: var(--jackal-muted);

@@ -1,6 +1,6 @@
 const OWNER_REPO = /^[A-Za-z0-9_.-]+$/;
 const SHA = /^[a-f0-9]{40}$/;
-const POSITIVE_INTEGER = /^[1-9][0-9]*$/;
+const POSITIVE_INTEGER = /^[1-9]\d*$/;
 // The server configuration is fixed. The downloaded site is only mounted as read-only content.
 const PREVIEW_SERVER = "echo 'server { listen 80; root /usr/share/nginx/html; error_page 404 /404.html; }' " +
   "> /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'";

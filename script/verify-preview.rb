@@ -41,6 +41,7 @@ end
 
 pages.each do |path|
   html = read_page(site_dir, path)
+  abort "Expected one page title on #{path}" unless html.scan(%r{<title>[^<]+</title>}).size == 1
   require_fragment(html, %(href="#{baseurl}/assets/jackal/landing.css?v=#{version}"))
   require_fragment(html, %(src="#{baseurl}/assets/jackal/landing/theme.js"))
   require_fragment(html, %(src="#{baseurl}/assets/jackal/links.js"))
@@ -66,6 +67,7 @@ require_fragment(home, %(href="#{baseurl}/assets/jackal/social.svg#rss"))
 
 guide = read_page(site_dir, "getting-started/index.html")
 require_fragment(guide, 'data-jackal-gallery="Example layouts"')
+require_fragment(guide, 'alt="Maple Makers community homepage"')
 require_fragment(guide, %(href="#{baseurl}/assets/example/trail-ledger-preview.jpg"))
 require_fragment(guide, %(src="#{baseurl}/assets/jackal/lightbox.js"))
 viewer = guide[/<dialog class="jackal-lightbox".*?<figure>(.*?)<\/figure>/m, 1].to_s
@@ -102,6 +104,8 @@ require_fragment(product, %(href="#{baseurl}/#{showcase_path}"))
 
 multi_cover = read_page(site_dir, "#{post_path}index.html")
 require_fragment(multi_cover, 'data-jackal-cover')
+require_fragment(multi_cover, '<title>A home for each project · Jackal</title>')
+require_fragment(multi_cover, '<figure data-carousel-track>')
 require_fragment(multi_cover, 'data-carousel-controls')
 require_fragment(multi_cover, 'data-carousel-interval="5"')
 require_fragment(multi_cover, 'aria-label="Pause slideshow"')

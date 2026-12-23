@@ -14,6 +14,9 @@ Dir.mktmpdir("jackal-landing") do |dir|
         name: Parent
         url: /parent
       product:
+        name: Sample Project
+        wordmark: Sample
+        wordmark_suffix: "."
         palette: coral
         default_theme: dark
         action: {label: Install, url: '#install'}
@@ -22,8 +25,8 @@ Dir.mktmpdir("jackal-landing") do |dir|
             - {label: Support, url: /support/, scope: umbrella}
       hero:
         layout: #{layout}
-        image: {src: /banner.jpg}
-        devices: {src: /screen.jpg}
+        image: {src: /banner.jpg, alt: "Sunrise & mountains"}
+        devices: {src: /screen.jpg, alt: "Desktop & handheld"}
       sections:
         - type: steps
           items:
@@ -45,6 +48,12 @@ Dir.mktmpdir("jackal-landing") do |dir|
   markers = { "centered" => "wrap hero-content", "illustrated" => "hero-art", "devices" => "stream-scene" }
   markers.each do |layout, marker|
     html = File.read(File.join(dir, "_site", "#{layout}.html"))
+    abort "Unexpected landing title" unless html.scan(%r{<title>(.*?)</title>}).flatten == ["Sample"]
+    abort "Brand link overrides the wordmark" if html.match?(/<a class="brand"[^>]*aria-label=/)
+    abort "Missing illustration alt" if layout == "illustrated" && !html.include?('alt="Sunrise &amp; mountains"')
+    if layout == "devices" && html.scan('alt="Desktop &amp; handheld"').size != 1
+      abort "Expected one accessible description of the device scene"
+    end
     [marker, "hero--#{layout}", 'class="header-action"', 'href="#install"', 'href="/parent/support/"',
      'data-default-theme="dark"', 'class="steps"', "Films &amp; shows", 'data-external-links-new-tab="false"',
      "/parent/example/assets/jackal/palettes/coral.css", "/parent/example/assets/jackal/platforms.svg?v=",

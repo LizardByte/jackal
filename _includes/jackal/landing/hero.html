@@ -24,13 +24,13 @@
         {% include jackal/landing/hero-copy.html hero=jackal_hero composition='illustrated' %}
       </div>
       {% if jackal_hero.image.src %}
-        {% assign jackal_image = jackal_hero.image %}
+        {% assign jackal_art = jackal_hero.image %}
         <figure class="hero-art">
-          <img src="{% include jackal/url.html url=jackal_image.src %}" alt="{{ jackal_image.alt | escape }}"
-               {% if jackal_image.width and jackal_image.height %}
-                 width="{{ jackal_image.width | escape }}" height="{{ jackal_image.height | escape }}"
+          <img src="{% include jackal/url.html url=jackal_art.src %}" alt="{{ jackal_art.alt | escape }}"
+               {% if jackal_art.width and jackal_art.height %}
+                 width="{{ jackal_art.width | escape }}" height="{{ jackal_art.height | escape }}"
                {% endif %}fetchpriority="high">
-          {% if jackal_image.caption %}<figcaption>{{ jackal_image.caption | escape }}</figcaption>{% endif %}
+          {% if jackal_art.caption %}<figcaption>{{ jackal_art.caption | escape }}</figcaption>{% endif %}
         </figure>
       {% endif %}
     </section>

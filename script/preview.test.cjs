@@ -54,6 +54,8 @@ test('the local commands download one specific run attempt and mount it read-onl
   assert.ok(body.includes('tar -xf "$archive" -C "$preview/site"'));
   assert.ok(body.includes('tar -xf "$preview/.jackal-preview.tar" -C "$preview/site"'));
   assert.throws(() => formatPreview(repository, '45; echo wrong', commit, 2), /Invalid repository or run ID/);
+  assert.throws(() => formatPreview(repository, 45, commit, '02'), /Invalid build commit or run attempt/);
+  assert.match(formatPreview(repository, 45, commit, 12), /-12 --dir/);
 });
 
 test('a fork build can report to the correct PR without PR numbers in the workflow event', async () => {
