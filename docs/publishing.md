@@ -209,8 +209,9 @@ load afterward, so a rule like `.highlight .mf` can override numeric literals.
 
 Jackal adapts the [Pygments styles from Beautiful Jekyll Next](https://github.com/LizardByte/beautiful-jekyll-next/tree/8de303e7982859cef0fba8f3f32a81ef009aedd7/_includes/pygment_highlights)
 and includes their [license](../_includes/jackal/code-themes/LICENSE).
-Some foreground colors differ from the originals to improve contrast where a
-rule specifies both the text color and its background.
+Some foreground colors differ from the originals to improve contrast.
+For example, Vim uses a lighter blue for comments, headings, and prompts on
+black. Everforest Light line numbers inherit the code block's text color.
 
 ## Covers and screenshot galleries
 

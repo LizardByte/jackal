@@ -4,6 +4,7 @@ const { join } = require('node:path');
 const test = require('node:test');
 
 const css = readFileSync(require.resolve('../assets/jackal/jackal.css'), 'utf8');
+const directory = join(__dirname, '../_includes/jackal/code-themes');
 
 test('later .highlight token rules can override Jackal at equal specificity', () => {
   const selectors = css.split('}').filter(rule => rule.includes('.highlight :is('))
@@ -28,7 +29,6 @@ function contrast(first, second) {
 }
 
 test('Pygments rules with explicit text and background colors have readable contrast', () => {
-  const directory = join(__dirname, '../_includes/jackal/code-themes');
   for (const file of readdirSync(directory, { recursive: true }).filter(name => name.endsWith('.css'))) {
     const styles = readFileSync(join(directory, file), 'utf8');
     for (const line of styles.split('\n')) {
@@ -39,6 +39,27 @@ test('Pygments rules with explicit text and background colors have readable cont
         assert.ok(ratio >= 4.5, `${file} has ${ratio}:1 contrast in ${line}`);
       }
     }
+  }
+});
+
+test('Everforest Light line numbers inherit the code foreground', () => {
+  const rules = readFileSync(join(directory, 'pygments-styles/everforest-light.css'), 'utf8').split('\n');
+  for (const selector of ['td.linenos .normal', 'span.linenos']) {
+    const rule = rules.find(line => line.startsWith(selector + ' {'));
+    assert.ok(rule?.includes(' color: inherit;'), selector);
+  }
+});
+
+test('Vim comments, headings and prompts contrast with the code block background', () => {
+  const rules = readFileSync(join(directory, 'pygments/vim.css'), 'utf8').split('\n');
+  const background = rules.find(line => line.startsWith('.highlight {'))?.match(/ background: #([\da-f]+)/iu);
+  assert.ok(background);
+  for (const token of ['c', 'ch', 'cm', 'cp', 'cpf', 'c1', 'gh', 'gp']) {
+    const rule = rules.find(line => line.startsWith(`.highlight .${token} {`));
+    const text = rule?.match(/ color: #([\da-f]+)/iu);
+    assert.ok(text, token);
+    const ratio = contrast(luminance(text[1]), luminance(background[1]));
+    assert.ok(ratio >= 4.5, `${token} contrast ${ratio}`);
   }
 });
 
