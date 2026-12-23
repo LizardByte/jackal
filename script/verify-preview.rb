@@ -19,8 +19,10 @@ post_path = "2026-01-01-a-home-for-each-project/"
 showcase_path = "blog/markdown-showcase/"
 pages = %w[index.html sunshine/index.html themerr/index.html koko/index.html catalog/index.html
            blog/index.html about/index.html getting-started/index.html examples/index.html
-           examples/community/index.html examples/product/index.html blog/page2/index.html
+           examples/community/index.html examples/product/index.html
            search/index.html tags/index.html 404.html] + ["#{post_path}index.html", "#{showcase_path}index.html"]
+
+pages << "blog/page2/index.html" unless baseurl.empty?
 
 home = read_page(site_dir, "index.html")
 version = home[%r{/assets/jackal/landing\.css\?v=(\d+)"}, 1]
@@ -117,13 +119,22 @@ require_fragment(showcase, 'data-code-dark="slate"')
 
 blog = read_page(site_dir, "blog/index.html")
 require_fragment(blog, 'class="jackal-post-thumbnail"')
-require_fragment(blog, %(rel="next" href="#{baseurl}/blog/page2/"))
-require_fragment(blog, "Page 1 of 2")
-older_posts = read_page(site_dir, "blog/page2/index.html")
-require_fragment(older_posts, %(rel="prev" href="#{baseurl}/blog/"))
-require_fragment(older_posts, "Page 2 of 2")
-require_fragment(older_posts, %(href="#{baseurl}/#{post_path}"))
-abort "Pagination repeated a newer post" if older_posts.include?(%(href="#{baseurl}/#{showcase_path}"))
+require_fragment(blog, 'class="jackal-post-list"')
+if baseurl.empty?
+  abort "Expected both posts on the first page" unless blog.scan('class="jackal-post-card"').size == 2
+else
+  require_fragment(blog, %(rel="next" href="#{baseurl}/blog/page2/"))
+  require_fragment(blog, "Page 1 of 2")
+  older_posts = read_page(site_dir, "blog/page2/index.html")
+  require_fragment(older_posts, %(rel="prev" href="#{baseurl}/blog/"))
+  require_fragment(older_posts, "Page 2 of 2")
+  require_fragment(older_posts, %(href="#{baseurl}/#{post_path}"))
+  abort "Pagination repeated a newer post" if older_posts.include?(%(href="#{baseurl}/#{showcase_path}"))
+end
+
+first_cover = baseurl.empty? ? blog : older_posts
+require_fragment(first_cover, %(src="#{baseurl}/assets/example/maple-makers-preview.jpg"))
+require_fragment(first_cover, "<p>Give several sites a shared design and their own identities.</p>")
 
 archive = read_page(site_dir, "tags/index.html")
 require_fragment(archive, 'id="markdown"')
@@ -143,6 +154,9 @@ require_fragment(guide, 'role="tablist"')
 require_fragment(guide, 'class="jackal-notice admonition tip')
 require_fragment(guide, %(src="#{baseurl}/assets/jackal/tabs.js"))
 abort "Unexpected tabs on search page" if search.include?("/assets/jackal/tabs.js")
+require_fragment(search, %(src="#{baseurl}/assets/jackal/search.js?v=#{version}"))
+require_fragment(search, %(src="#{baseurl}/assets/jackal/clear-search.js?v=#{version}"))
+require_fragment(search, %(href="#{baseurl}/assets/jackal/clear-search.css?v=#{version}"))
 require_fragment(search, %(data-search-index="#{baseurl}/search-index.json"))
 %w[system light dark].each do |mode|
   require_fragment(search, %(data-theme-icon="#{mode}"))
@@ -183,7 +197,7 @@ require_fragment(sunshine, 'class="stream-scene"')
 require_fragment(sunshine, 'class="hero hero--devices wrap"')
 require_fragment(sunshine, 'class="platform-strip wrap"')
 require_fragment(sunshine, 'class="download-grid"')
-require_fragment(sunshine, %(src="#{baseurl}/assets/example/sunshine.js"))
+require_fragment(sunshine, %(src="#{baseurl}/assets/example/sunshine.js?v=#{version}"))
 require_fragment(sunshine, "sunshine-web-ui-dark.jpg")
 require_fragment(sunshine, %(href="#download"))
 platforms = read_page(site_dir, "assets/jackal/platforms.svg")
@@ -217,7 +231,8 @@ require_fragment(sunshine, 'Do I need an NVIDIA graphics card?')
 require_fragment(koko, 'class="development-panel"')
 
 catalog = read_page(site_dir, "catalog/index.html")
-require_fragment(catalog, %(src="#{baseurl}/assets/example/catalog.js"))
+require_fragment(catalog, %(src="#{baseurl}/assets/example/catalog.js?v=#{version}"))
+require_fragment(catalog, %(src="#{baseurl}/assets/jackal/clear-search.js?v=#{version}"))
 require_fragment(catalog, %(href="#{baseurl}/catalog/index.json"))
 require_fragment(catalog, 'class="jackal-wrap jackal-catalog jackal-full-width"')
 require_fragment(catalog, 'class="jackal-prose"')
@@ -232,6 +247,7 @@ abort "Catalog JSON contains unexpected organizations" unless orgs.sort == %w[Ko
    assets/example/jackal.svg assets/example/catalog.js assets/example/sunshine.js assets/example/sunshine-brand.css
    assets/example/themerr-brand.css assets/example/koko-brand.css assets/example/maple-makers.css
    assets/example/trail-ledger.css assets/example/jackal-theme.jpg assets/jackal/search.js
+   assets/jackal/clear-search.js assets/jackal/clear-search.css
    assets/example/maple-makers-preview.jpg assets/example/trail-ledger-preview.jpg assets/jackal/social.svg
    assets/jackal/carousel.js assets/jackal/lightbox.js assets/jackal/lightbox.css assets/jackal/cover.css
    assets/jackal/links.js].each do |path|

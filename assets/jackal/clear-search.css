@@ -1,0 +1,33 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.jackal-search-field {
+  display: block;
+  position: relative;
+  min-width: 0;
+}
+main .jackal-search-field > input[type="search"] {
+  width: 100%;
+}
+main .jackal-search-field:has(> .jackal-clear-search:not([hidden])) > input[type="search"] {
+  padding-inline-end: 2.75rem;
+}
+.jackal-search-field input::-webkit-search-cancel-button { appearance: none; }
+.jackal-clear-search {
+  position: absolute;
+  inset-block: 1px;
+  inset-inline-end: 1px;
+  width: 2.55rem;
+  border: 0;
+  border-inline-start: 1px solid var(--jackal-border);
+  border-start-end-radius: .4rem;
+  border-end-end-radius: .4rem;
+  background: transparent;
+  color: var(--jackal-muted);
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.jackal-clear-search:is(:hover, :focus-visible) {
+  background: var(--jackal-accent-soft);
+  color: var(--jackal-accent);
+}

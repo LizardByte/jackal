@@ -52,6 +52,9 @@
   {% if page.layout != 'landing' or page.sections %}
     <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/jackal.css' asset=true %}">
   {% endif %}
+  {% if jackal_has_search %}
+    <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/clear-search.css' asset=true %}">
+  {% endif %}
   {% if jackal_covers or page.dynamic_cover %}
     <link rel="stylesheet" href="{% include jackal/url.html url='/assets/jackal/cover.css' asset=true %}">
   {% endif %}

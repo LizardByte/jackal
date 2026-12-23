@@ -21,6 +21,11 @@ pages and posts, including their text and tags. Set `search: false` to exclude
 a page from search, or `noindex: true` to exclude it from search and the sitemap.
 Use `sitemap: false` to exclude a page from the sitemap alone.
 
+Jackal adds a clear button to `<input type="search">` fields. Clicking it or
+pressing Escape clears the value and sends a bubbling `input` event. Listen for
+an empty value to restore the unfiltered results. For a custom control, add
+`data-no-clear` to the input to opt out.
+
 The index skips search pages and secondary blog listings. It includes hero,
 introduction and section text. For pages that loop over a data file, set
 `search_data: products` to include the name, title, category, tagline and
@@ -33,9 +38,15 @@ original publication dates, and canonical URLs as both links and GUIDs.
 Use `jackal.feed_description` and `jackal.feed_excerpt_length` to customize
 the feed description and the number of words in each entry's summary.
 
-The `blog` layout lists all posts by default. To paginate, list `jekyll-paginate` under
-`plugins`, place the blog layout in `blog/index.html`, and set `paginate: 10`
-and `paginate_path: /blog/page:num/` in `_config.yml`.
+The `blog` layout lists one post per row with an optional thumbnail on the right.
+It falls back to the first cover image. Set a post's `description` to choose the
+preview text. Otherwise Jackal uses the excerpt or the first substantial paragraph.
+`excerpt_length` defaults to 32 words, with a 220-character cap.
+
+For pagination, enable `jekyll-paginate` under `plugins` and put the blog layout
+in `blog/index.html`. The example uses `paginate: 10` and
+`paginate_path: /blog/page:num/` in `_config.yml`. Adjust `paginate` to change
+the number of posts on each page. Without the plugin all posts remain accessible.
 
 ## Posts and appearance
 

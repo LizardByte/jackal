@@ -1,4 +1,7 @@
 <script src="{{ '/assets/jackal/links.js' | relative_url | escape }}" defer></script>
+{% if jackal_has_search %}
+  <script src="{% include jackal/url.html url='/assets/jackal/clear-search.js' asset=true %}" defer></script>
+{% endif %}
 {% include jackal/resources.html kind='script' resources=site.jackal.scripts %}
 {% assign external_scripts = page['ext-js'] %}
 {% include jackal/resources.html kind='script' resources=external_scripts %}

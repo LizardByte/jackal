@@ -71,7 +71,7 @@
   gap: .65rem;
   margin-block-end: 1.25rem;
 }
-.jackal-prose .input-group > :is(input, select) { flex: 1 1 12rem; min-width: 0; }
+.jackal-prose .input-group > :is(input, select, .jackal-search-field) { flex: 1 1 12rem; min-width: 0; }
 .jackal-prose .btn { cursor: pointer; }
 .jackal-prose .btn:disabled { opacity: .6; cursor: default; }
 .jackal-prose .pagination { flex-wrap: wrap; }

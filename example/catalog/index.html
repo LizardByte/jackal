@@ -10,9 +10,10 @@ js:
 ---
 <p>This example uses release links for the projects featured in the <a href="{{ '/examples/' | relative_url }}">examples gallery</a>.</p>
 <div class="jackal-catalog-toolbar" hidden data-catalog-toolbar>
-  <label>Search by project or organization
-    <input class="jackal-input" type="search" data-catalog-search>
-  </label>
+  <div>
+    <label for="catalog-query">Search by project or organization</label>
+    <input id="catalog-query" class="jackal-input" type="search" data-catalog-search>
+  </div>
   <output data-catalog-status></output>
 </div>
 <div class="jackal-table-wrap">

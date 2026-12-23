@@ -46,13 +46,21 @@
       message.value = count ? `${count} ${unit}` : 'No results found.';
     } catch {
       entries = undefined;
-      message.value = 'Site search is temporarily unavailable.';
+      if (query === input.value) message.value = 'Site search is temporarily unavailable.';
     }
   }
 
   const params = new URLSearchParams(location.search);
   input.value = params.get('q') ?? '';
   if (input.value) void search(input.value);
+  input.addEventListener('input', () => {
+    if (input.value) return;
+    const url = new URL(location.href);
+    url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    results.replaceChildren();
+    message.value = '';
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
     const url = new URL(location.href);

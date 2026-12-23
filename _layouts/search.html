@@ -14,4 +14,4 @@ search: false
 </form>
 <output id="jackal-search-status" for="jackal-query"></output>
 <ul class="jackal-search-results" id="jackal-search-results"></ul>
-<script src="{{ '/assets/jackal/search.js' | relative_url | escape }}" defer></script>
+<script src="{% include jackal/url.html url='/assets/jackal/search.js' asset=true %}" defer></script>

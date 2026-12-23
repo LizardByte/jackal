@@ -1,6 +1,9 @@
 <!doctype html>
 {% assign jackal_product = page.product | default: site.jackal.product %}
 {% assign jackal_icon_style = jackal_product.icon_style | default: site.jackal.product.icon_style %}
+{% if page.layout == 'catalog' or content contains 'type="search"' or content contains "type='search'" %}
+  {% assign jackal_has_search = true %}
+{% endif %}
 {% assign jackal_covers = page.cover | default: page['cover-img'] %}
 <html lang="{{ page.lang | default: site.lang | default: 'en' | escape }}"
       data-jackal-container="{{ jackal_product.container | default: site.jackal.product.container | default: 'standard' | escape }}"

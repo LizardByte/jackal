@@ -7,7 +7,7 @@ permalink: /:year-:month-:day-:title/
 strict_front_matter: true
 plugins:
   - jekyll-paginate
-paginate: 1
+paginate: 10
 paginate_path: /blog/page:num/
 liquid:
   error_mode: strict
