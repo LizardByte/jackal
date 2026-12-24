@@ -323,8 +323,12 @@ scripts:
 ### Icons
 
 Use `jackal/icon.html` next to a visible label. The [catalog](../example/catalog/index.html)
-uses both libraries. Jackal loads the pinned library from jsDelivr only on
-pages that use it. Lucide icons in HTML templates are ready to clone.
+uses both libraries. Jackal loads each library from cdnjs only on pages
+that use it. Lucide icons in HTML templates are ready to clone.
+
+Keep the cdnjs URL and `integrity` attribute together in each icon or MathJax
+tag. Renovate's HTML manager updates both when the library version changes.
+Run `ruby script/verify-cdn.rb` to check the hashes against the published files.
 
 ```liquid
 {% include jackal/icon.html name="git-fork" %} Forks

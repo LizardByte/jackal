@@ -256,7 +256,8 @@ require_fragment(catalog, "Download catalog JSON")
 require_fragment(catalog, 'data-lucide="search"')
 require_fragment(catalog, 'class="jackal-icon fa-solid fa-tag"')
 require_fragment(catalog, %(src="#{baseurl}/assets/jackal/lucide-init.js?v=#{version}"))
-%w[lucide@ @fortawesome/fontawesome-free@].each do |library|
+%w[lucide font-awesome].each do |name|
+  library = "https://cdnjs.cloudflare.com/ajax/libs/#{name}/"
   require_fragment(catalog, library)
   abort "Unnecessary icon library on home page" if home.include?(library)
 end

@@ -63,6 +63,9 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
 
+      - name: Verify CDN integrity hashes
+        run: ruby script/verify-cdn.rb
+
       - name: Download the same files offered to reviewers
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
