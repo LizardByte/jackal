@@ -1,7 +1,13 @@
 {% assign giscus = site.jackal.giscus %}
-{% if page.comments and giscus.repo and giscus.repo_id and giscus.category_id %}
+{% assign utterances = site.jackal.utterances %}
+{% if page.comments and page.comments != 'utterances' and giscus.repo and giscus.repo_id and giscus.category_id %}
+  {% assign hostname = giscus.hostname | default: 'giscus.app' %}
+  {% assign theme = giscus.theme | default: 'preferred_color_scheme' %}
+  {% if giscus.theme_path and giscus.theme_path != empty and site.url and site.url != empty %}
+    {% assign theme = giscus.theme_path | absolute_url %}
+  {% endif %}
   <section class="jackal-comments" aria-label="Comments">
-    <script src="https://giscus.app/client.js"
+    <script src="https://{{ hostname | escape }}/client.js"
             data-repo="{{ giscus.repo | escape }}"
             data-repo-id="{{ giscus.repo_id | escape }}"
             data-category="{{ giscus.category | escape }}"
@@ -12,9 +18,18 @@
             data-reactions-enabled="{{ giscus.reactions_enabled | default: '1' | escape }}"
             data-emit-metadata="0"
             data-input-position="{{ giscus.input_position | default: 'bottom' | escape }}"
-            data-theme="{{ giscus.theme | default: 'preferred_color_scheme' | escape }}"
+            data-theme="{{ theme | escape }}"
             data-lang="{{ giscus.lang | default: page.lang | default: site.lang | default: 'en' | escape }}"
-            data-loading="lazy"
+            {% unless giscus.lazy_loading == false %}data-loading="lazy"{% endunless %}
+            crossorigin="anonymous" async></script>
+  </section>
+{% elsif page.comments and page.comments != 'giscus' and utterances.repo %}
+  <section class="jackal-comments" aria-label="Comments">
+    <script src="https://utteranc.es/client.js"
+            repo="{{ utterances.repo | escape }}"
+            issue-term="{{ utterances.issue_term | default: 'pathname' | escape }}"
+            {% if utterances.label %}label="{{ utterances.label | escape }}"{% endif %}
+            theme="{{ utterances.theme | default: 'preferred-color-scheme' | escape }}"
             crossorigin="anonymous" async></script>
   </section>
 {% endif %}
