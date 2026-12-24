@@ -430,33 +430,96 @@ data endpoints. Record the title, canonical URL, summary and share image
 for a representative release post. Check an existing tag bookmark with
 its original spelling and capitalization.
 
-Start a parallel config such as `_config_jackal.yml`. Copy the site's
-`url`, `baseurl`, `timezone`, `permalink`, collections, defaults, plugins,
-exclusions and pagination paths. Keep its current publishing workflow
-until the preview works. Replace the old theme declaration with
-`theme: jekyll-theme-jackal` in this config.
+Start a parallel config such as `_config_jackal.yml`. Keep the site's
+`url`, `baseurl`, `timezone`, `permalink`, collections, exclusions and
+pagination paths. Review the defaults and plugins before copying them.
+Replace the old `theme` or `remote_theme` with `theme: jekyll-theme-jackal`
+and remove `jekyll-remote-theme` from the new config. Leave the current
+publishing workflow in place while testing.
+
+Jackal's reusable workflow installs the frozen bundle from the revision
+you pin. Jekyll 3 is no longer supported. For a [custom build](../README.md#use-jackal),
+remove any conflicting Jekyll pin or match the exact version required by the
+[theme gemspec](../jekyll-theme-jackal.gemspec).
 
 ### 2. Map the site settings
 
+The tables use dots to show nesting. In YAML, place `nav` inside `jackal`
+as in the [example project](#example-project-configuration).
+
+#### Navigation and branding
+
 | Beautiful Jekyll Next setting | Jackal destination |
 | --- | --- |
-| `navbar-links` | `jackal.nav` entries with `label` and `url`. Use `items` for a dropdown. |
-| `avatar`, `title-img` | `jackal.product.logo` and `jackal.product.logo_size`. Keep artwork in the site. |
-| `social-network-links` | `jackal.social` entries with a label, full URL and optional icon. |
-| `share-links-active` | `jackal.share` and a list in `jackal.share_platforms`. |
+| `navbar-links` | `jackal.nav` entries with `label` and `url`. Use `items` for a dropdown. A configured `jackal.product.nav` takes priority. |
+| `navbar-extra` | `jackal.navbar_extra`, a list of include filenames |
+| `avatar`, `round-avatar` | `jackal.product.logo`, `jackal.product.round_logo` |
+| `title-img` | For a wordmark, set `jackal.product.logo` and `jackal.product.logo_only: true`. Set `logo_size` in pixels. |
+| `theme-switcher`, `theme-switcher-style` | `jackal.theme_switcher.enabled`, `jackal.theme_switcher.style` (`button` or `dropdown`) |
+| `page-col`, `text-col`, `link-col` | `background`, `text`, `accent` under `jackal.colors.light`. Move the `dark-` variants under `jackal.colors.dark`. |
+| `page-img`, `navbar-img`, `footer-img` | `page`, `navbar`, `footer` under `jackal.backgrounds` |
+| `pygments-theme-light`, `pygments-theme-dark` | `jackal.code.light`, `jackal.code.dark`. Keep the `pygments/` or `pygments-styles/` prefix. |
+| `post_search` | Publish the [search page and index](#publishing-routes), set `jackal.search` and add a navigation link. Use `jackal.search_mode: overlay` for live search. |
 | `site-css`, `site-js` | `jackal.styles`, `jackal.scripts` |
+
+The [desktop navbar](#standalone-pages-and-navigation) is pinned and shrinks
+on scroll by default. Set `pin_navbar` or `compact_on_scroll` to `false`
+under `jackal` to disable either behavior. There is no per-page equivalent
+of `nav-short`. Check any
+custom header or footer CSS against the [branding options](../README.md#branding-overrides).
+
+Jackal bundles the 79 [Pygments styles](#syntax-highlighting) from the two
+collections above. If you used `beautiful-jekyll-og`, omit that mode's setting
+to follow the site palette or explicitly choose another style.
+
+#### Metadata, blog and sharing
+
+| Beautiful Jekyll Next setting | Jackal destination |
+| --- | --- |
+| `language`, `title-on-all-pages` | Top-level `lang` and `jackal.append_site_title` |
+| `author` | For footer credit use `jackal.copyright`. Set `author` or `authors` on posts or in post defaults for bylines. |
+| `keywords`, `mobile-theme-col` | `jackal.keywords` as a YAML list and `jackal.theme_color` as a quoted color |
+| `social-network-links` | `jackal.social` entries with a label, full URL and optional icon. |
+| `share-links-active` | Enable `jackal.share` and list the enabled services in `jackal.share_platforms`. Use `x` for Twitter. |
 | `date_format` | `jackal.date_format` |
 | `feed_show_excerpt`, `feed_show_tags` | `jackal.blog.show_excerpt`, `jackal.blog.show_tags` |
 | `excerpt_length` | `jackal.blog.excerpt_length` and `jackal.feed_excerpt_length` |
-| `rss-description`, `gtag` | `jackal.feed_description`, `jackal.analytics` |
-| `giscus` | `jackal.giscus` with `repo`, `repo_id`, `category_id`, `reactions_enabled` and `input_position` |
+| `rss-description` | `jackal.feed_description` |
 | `edit_page_button` | `jackal.edit_url` pointing to the repository edit URL up to the branch and site directory. |
 
-Review the [optional integrations](#optional-integrations) before enabling
-third-party services.
+If another service reads the feed, compare the item GUIDs and summaries
+before switching. Jackal uses the canonical post URL as the GUID and
+omits the old `dc:creator` element.
 
-For example, a project at `https://example.org/tool/` can use the following
-configuration. Replace the addresses and artwork with the site's own.
+#### Comments and analytics
+
+Preserve the repository and discussion or issue mapping so existing posts
+keep their threads. Check `comments` in both post defaults and front matter.
+With both providers configured, `comments: true` selects Giscus. Use
+`comments: utterances` to select Utterances or `comments: false` to opt out.
+
+- Move `giscus` to `jackal.giscus`. Rename `repository` to `repo`,
+  `repository-id` to `repo_id`, `category-id` to `category_id`,
+  `reactions-enabled` to `reactions_enabled`, `input-position` to
+  `input_position` and `lazy-loading` to `lazy_loading`. Keep `hostname`,
+  `category` and `mapping`. Jackal sets `data-emit-metadata` to `0`.
+  Keep Giscus theme names, URLs and widget paths in `theme`. Move a stylesheet
+  hosted by your own site to `theme_path` and check the
+  [site URL and CORS requirements](#optional-integrations).
+- Move `utterances` to `jackal.utterances`. Rename `repository` to `repo`
+  and `issue-term` to `issue_term`. Keep `theme` and `label`.
+- Move the GA4 measurement ID from `gtag` to `jackal.analytics`. Move
+  `gtm`, `cloudflare_analytics` and `matomo` under `jackal` with the same
+  names. Matomo uses `uri` and `site_id`. If you used `matomo.opt-out`,
+  provide the opt-out link yourself. Check for duplicate tracking in
+  [analytics providers](#analytics-providers).
+
+#### Example project configuration
+
+For a project at `https://example.org/tool/`, save the following as
+`_config_jackal.yml`. Replace the addresses and artwork with the site's own. Copy
+[search.html](../example/search.html) and [search-index.json](../example/search-index.json)
+into the site root to enable the search link.
 
 ```yaml
 theme: jekyll-theme-jackal
@@ -466,6 +529,12 @@ baseurl: /tool
 jackal:
   product:
     logo: /assets/mark.svg
+    palette: forest
+  code:
+    light: pygments-styles/ayu-light
+    dark: pygments-styles/ayu-dark
+  search: /search/
+  search_mode: overlay
   umbrella:
     url: https://example.org/
   nav:
@@ -474,22 +543,36 @@ jackal:
     - label: Support
       url: /support/
       scope: umbrella
+    - label: Search
+      url: /search/
 ```
 
-Documentation resolves to `/tool/docs/` and Support to `/support/`. In
-templates, pass project paths through `relative_url` once. Use
-`absolute_url` for canonical and share URLs. Load a shared profile before
-the site config to reuse organization settings. Each site can override
-its own palette, logo and navigation. A later YAML list replaces the
-earlier list in full.
+Documentation resolves to `/tool/docs/`, Support to `https://example.org/support/`
+and Search to `/tool/search/`. In templates, pass project paths through
+`relative_url` once. Use `absolute_url` for canonical and share URLs.
+
+To reuse [organization defaults](../README.md#shared-settings-across-pages-and-sites),
+load the shared config first, for example with
+`config_files: _org.yml,_config_jackal.yml` in the build workflow. Each site
+can override its own palette and logo. A later list replaces an earlier
+list in full, so include every link you want to keep when overriding `nav`.
 
 ### 3. Port layouts and content
 
-Keep release templates that add project-specific content and set their
-parent to `layout: post`. Check site-owned files named like theme layouts
-or includes, since Jekyll gives local overrides priority. Move site-specific
-extensions to hooks where possible. Copy the route stubs from the
-[publishing routes table](#publishing-routes) only for features you use.
+Jekyll gives site-owned layouts and includes priority. Check for files that
+would shadow the new theme, especially `_layouts/page.html` and
+`_layouts/post.html`. Move site-specific extensions to hooks where possible.
+
+| Existing page | Jackal layout |
+| --- | --- |
+| `home` listing posts | Use `blog` on the existing `index.html`. Keep `jekyll-paginate`, `paginate` and `paginate_path` for a paginated archive. Jackal's `home` is a landing page. |
+| `page`, `post`, `minimal` | Keep the layout name. Check the [standalone page](#standalone-pages-and-navigation) if you used `minimal`. |
+| Custom layout inheriting `base` or `default` | Use `layout: jackal` for the shared frame or `layout: page` for an article. Use `layout: post` for release templates that add content around a post. |
+
+Keep the public URLs of your [publishing routes](#publishing-routes).
+Replace old feed, tag and 404 templates with the corresponding route stubs.
+Use a single generator per URL. For example, if you keep `jekyll-sitemap`,
+skip the theme's `sitemap.xml` stub.
 
 Convert these settings in front matter, site defaults, and any generators
 that write pages. Jackal ignores the old keys.
@@ -499,20 +582,33 @@ that write pages. Jackal ignores the old keys.
 | `cover-img` | `cover` with paths or [image records](#covers-and-screenshot-galleries) |
 | `thumbnail-img`, `share-img` | `thumbnail`, `share_image` |
 | `share-title`, `share-description` | `share_title`, `share_description` |
-| `gh-repo`, `gh-badge` | `github_repository`, `github_badges` (use [badge names](#posts-and-appearance) such as `stars`) |
+| `gh-repo`, `gh-badge` | `github_repository`, `github_badges`. Change `star`, `watch` and `fork` to `stars`, `watchers` and `forks`. Keep `follow`. |
 | `readtime`, `last-updated`, `full-width` | `reading_time`, `last_updated`, `full_width` |
+| `show-avatar: false` | `hide_logo: true` |
+| `social-share`, `language` | `share`, `lang` |
+| `amazon_products`, `amazon_tags` | Supply explicit `name` and `url` records in `affiliate_products` instead of selecting products by tag. |
 | `before-content`, `after-content` | `before_content`, `after_content` |
 | `head-extra`, `footer-extra` | `head_extra`, `footer_extra` |
+| `header-extra` | For visible content above the body, use `before_content`. For navbar controls, use `navbar_extra`. |
 | `ext-css` and `css` | One ordered `styles` list |
 | `ext-js` and `js` | One ordered `scripts` list |
 
-Convert path-to-caption pairs to records with `src` and `caption`. Omit
-image overrides that match the first cover. Put hook files in the site's
-`_includes` directory and specify their filenames as a list.
+Convert path-to-caption pairs to records with `src` and `caption`. The first
+cover supplies the default thumbnail and social image. Keep `thumbnail: ""`
+to hide the image in listings. Set `description` for a hand-written summary.
+Check [post metadata](#posts-and-appearance) when a release generator
+supplies authors or social images.
 
-List dependencies before the files that use them. Supply URL strings or
-records with `href` for styles and `src` for scripts. Rename `sri` to
-`integrity` and preserve any `crossorigin` value. Put site-wide assets under
+Put hook files in the site's `_includes` directory and specify their filenames
+as a list. For a repeated banner after a post or page, define a
+[named callout](../README.md#shared-calls-to-action) under `jackal.callouts`.
+Select it with `callout` in Jekyll defaults and opt out with `callout: false`.
+
+Jackal does not load Bootstrap for you. Review custom markup and scripts
+that relied on the old theme's dependencies. List dependencies before the
+files that use them. Supply URL strings or records. Keep `href` for styles
+and rename it to `src` for scripts. For both, rename `sri` to `integrity`
+and preserve any `crossorigin` value. Put site-wide assets under
 `jackal.styles` and `jackal.scripts`.
 
 Use `layout: page` with `full_width: true` for a wide page with content hooks,
@@ -522,31 +618,46 @@ and `button` styles. The [release catalog example](../example/catalog/index.html
 shows a responsive table and filter built with Jackal styles and a small
 plain JavaScript file. Use asset lists for page-specific CSS or behavior.
 
-### 4. Test the staged site and switch publishing
+### 4. Test the staged site
 
-Run the following from a checkout of the Jackal revision you intend to pin.
-Adjust the site path. Jackal owns the Ruby bundle, so the consumer can
-use it without maintaining a second set of gem versions.
+Run these commands from the Jackal checkout at the revision you intend to
+pin. This example assumes the site is in a sibling directory named `tool`.
 
 ```sh
-bundle install
-bundle exec jekyll serve --source ../tool --config ../tool/_config_jackal.yml
+BUNDLE_FROZEN=true bundle install
+bundle exec jekyll serve --source ../tool --config ../tool/_config_jackal.yml --destination _site/tool-preview
 ```
+
+Open `/tool/` on the local server. For the two-file configuration above, use
+`--config ../tool/_org.yml,../tool/_config_jackal.yml`. Use a production build
+to verify the public origin in canonical and feed URLs.
 
 - Compare the old and new route lists. Try a deep link, the 404 page,
   one redirected URL and a downloaded file under the real project path.
 - Inspect the RSS feed, sitemap and search index. Confirm that an article
   appears only once, search finds its text and the links include the base path.
+- If using the search dialog, type a query, clear it, then submit another
+  query. Check the results page URL and open it directly.
 - Check a release with a heading first, a post without a cover, the last
   blog page and a tag with mixed capitalization. Inspect the generated
   metadata as well as the visible page.
-- Try both color modes, keyboard navigation, mobile widths and a browser
-  with reduced motion. Check that a project can load its own assets even
-  when the parent site's assets are unavailable.
-- Follow [Build and preview](build-and-preview.md) to pin the build and
-  preview-comment workflows to the same revision. Use that workflow's
-  rendered artifact to check generated catalogs and deployment paths.
-- Switch the Pages source to GitHub Actions at cutover. Verify the published
-  site before retiring a shared workflow. Migrate every caller first.
-  Keep the previous deployment revision and Pages source setting available
-  in case you need to roll back.
+- Try both color modes, a code block, keyboard navigation, mobile widths
+  and reduced motion. Check that the site can load its own assets when
+  the parent site is unavailable. Review [external link behavior](../README.md#external-links)
+  if your site already adds arrows or opens links in new tabs.
+
+### 5. Switch publishing
+
+1. Follow [Build and preview](build-and-preview.md) to pin both reusable
+   workflows to the same Jackal revision. Remove any old `ruby_version`
+   input. Set `config_files` to the new config path relative to the caller
+   checkout. Without it, the build reads `_config.yml` in the source directory.
+2. Check the PR artifact, including any generated catalogs. The build runs
+   in production mode even for PRs. To disable analytics in previews, set
+   `analytics: false` under `jackal` in a config loaded last for PR builds only.
+   Use the run summary until the preview-comment workflow is on the default
+   branch.
+3. Switch the Pages source to GitHub Actions at cutover. Verify the published
+   site before retiring a shared workflow. Migrate every caller first.
+   Keep the previous deployment revision and Pages source setting available
+   in case you need to roll back.
