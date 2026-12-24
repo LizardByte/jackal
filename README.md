@@ -38,6 +38,9 @@ for the reusable workflow, GitHub Pages publishing, and generated catalogs.
 
 See [Publishing and migration](docs/publishing.md) for feeds, search, pagination,
 post metadata, opt-in integrations, and hooks for existing project pages.
+If you're switching themes, follow the
+[Beautiful Jekyll Next migration checklist](docs/publishing.md#moving-a-beautiful-jekyll-next-site)
+to map settings and test the site before switching publishing workflows.
 
 ## Use Jackal
 
@@ -228,6 +231,7 @@ Callouts in `home` and `product` sections keep their usual width and side gutter
 - `landing` provides a shared header, footer, theme switcher, and reusable styles
   for product landing pages.
 - `page` and `post` provide a reading layout. Use `blog` for a post index.
+- `minimal` keeps the page content and a home link without the main navigation.
 - `catalog` provides a full-width layout for a data browser. Catalogs can use the
   theme's grid, table, and toolbar styles with their own data and JavaScript.
 - `jackal` provides the shared navigation, footer, typography, and theme controls
