@@ -1,7 +1,7 @@
 <script src="{{ '/assets/jackal/links.js' | relative_url | escape }}" defer
         {% if site.jackal.external_links_new_tab == false %}data-external-links-new-tab="false"{% endif %}></script>
 {% if content contains 'data-lucide=' %}
-  <script src="https://cdn.jsdelivr.net/npm/lucide@1.94.0/dist/umd/lucide.min.js"
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.96.0/dist/umd/lucide.min.js"
           integrity="sha384-79V7K2ABx1XIcmhJL1nqxIhJIS15boHtocvm5iUGC1xZ+f/rBP81SSy2YJm/k6OG" crossorigin="anonymous" defer></script>
   <script src="{% include jackal/url.html url='/assets/jackal/lucide-init.js' asset=true %}" defer></script>
 {% endif %}
