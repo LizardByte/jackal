@@ -1,0 +1,17 @@
+---
+preserve_hierarchy: true
+files:
+  - source: /_data/jackal/locales/en.json
+    dest: /websites/jackal.json
+    translation: /assets/jackal/locales/%two_letters_code%.json
+    update_option: update_as_unapproved
+    languages_mapping:
+      two_letters_code:
+        en-GB: en-GB
+        en-US: en-US
+        es-ES: es-ES
+        pt-BR: pt-BR
+        pt-PT: pt-PT
+        sv-SE: sv-SE
+        zh-CN: zh-CN
+        zh-TW: zh-TW

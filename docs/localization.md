@@ -1,0 +1,158 @@
+# Localize a Jackal site
+
+The language picker uses `?lng=fr` or `?lng=pt-BR`. English has no language
+parameter. Jekyll builds a single English page that stays readable without
+JavaScript. The browser fetches only the requested language and uses English
+for missing messages. Selecting a language reloads the same page, keeping
+its other query parameters and fragment.
+
+## Enable localization
+
+Localization is off by default. Use this in your site's `_config.yml` to
+enable it everywhere. The optional `origins` list names other sites that
+accept the same language codes. Use exact origins without a trailing slash.
+
+```yaml
+jackal:
+  i18n:
+    enabled: true
+    origins:
+      - https://other.example.org
+```
+
+In page front matter, set `i18n: true` to enable just that page, or
+`i18n: false` to disable it even when enabled site-wide. Omit the field to
+inherit the site setting. Disabled pages render no picker and load neither
+i18next nor the localization script.
+
+Links to pages on the current site or listed origins inherit the selected
+language, including links inserted later. Explicit `lng` values, fragment-only
+links, downloads and non-HTML files are left alone. Use `data-no-i18n` on a
+link to opt out. Sites using the shared-web Website Translator widget should
+use only one picker on each page. Remove the widget and its initializer from
+pages that use Jackal's JSON translations.
+
+## Add messages
+
+Put the English source in `_data/locales/en.json`. Jekyll reads it at build
+time. For example, a small site could start with this file.
+
+```json
+{
+  "hero": {
+    "title": "One trail.",
+    "accent": "Two languages."
+  },
+  "actions": {
+    "download": "Download"
+  },
+  "release": {
+    "stable": "Latest stable version {{version}}"
+  }
+}
+```
+
+Put translations in `assets/locales/<id>.json` using the same keys. Keep these
+files free of Jekyll front matter so the browser can fetch them directly.
+For French, `assets/locales/fr.json` might contain the following.
+
+```json
+{
+  "hero": {
+    "title": "Un sentier.",
+    "accent": "Deux langues."
+  },
+  "actions": {
+    "download": "Télécharger"
+  },
+  "release": {
+    "stable": "Dernière version stable {{version}}"
+  }
+}
+```
+
+The picker lists published site languages. If the site has no translated files,
+it lists the available theme languages. Jackal supplies shared controls under
+the reserved `jackal` key from `_data/jackal/locales/en.json` and
+`assets/jackal/locales/<id>.json`. Site and theme catalogs fall back to
+English independently when keys are missing. If a requested site file fails
+to load, the page stays in English.
+
+## Use the keys
+
+A landing page can reference English keys directly in front matter.
+
+```yaml
+---
+layout: landing
+i18n: true
+hero:
+  layout: centered
+  title_i18n: hero.title
+  accent_i18n: hero.accent
+  actions:
+    - i18n: actions.download
+      url: "#download"
+      primary: true
+---
+```
+
+- Use `i18n` for navigation, footer links and actions. Use `tagline_i18n`
+  for the product footer.
+- Hero text accepts `eyebrow_i18n`, `title_i18n`, `accent_i18n`,
+  `description_i18n` and `note_i18n`.
+- For the browser title and description, set `title_i18n` and
+  `description_i18n` at the page level. Supply the complete translated
+  title. Keep the ordinary English `title` and `description` for crawlers.
+
+For custom HTML, the text include looks up the English message and escapes
+it. It only adds a translation marker on enabled pages.
+
+```html
+<button>{% include jackal/text.html key="actions.download" %}</button>
+```
+
+You can also mark an existing text node with `data-i18n`. Use a separate
+span for text alongside icons. Jackal replaces the marked element's text
+and does not interpret translations as HTML. For attributes, use
+`data-i18n-aria-label`, `data-i18n-alt`, `data-i18n-placeholder`,
+`data-i18n-title` or `data-i18n-content`.
+
+```html
+<button data-i18n="actions.download">Download</button>
+```
+
+## Render dynamic text
+
+Use a deferred script or module in `scripts`. Wait for the selected catalog,
+then pass values such as a version number to `jackal.t`. Leave the English
+markup in place if localization is off or i18next could not load.
+
+```js
+async function showRelease(version) {
+  await globalThis.jackal?.ready;
+  if (!globalThis.jackal?.t) return;
+  document.querySelector('#release').textContent = globalThis.jackal.t('release.stable', { version });
+}
+```
+
+The helper returns plain text. To pluralize, pass a numeric `count` and use
+[i18next plural keys](https://www.i18next.com/translation-function/plurals)
+such as `notes.total_one` and `notes.total_other`. Translate external content
+at its source. Jackal does not scan newly inserted text for English phrases.
+
+## Connect Crowdin
+
+In the same file-based Crowdin project, add the theme and each site as
+[separate GitHub repositories](https://support.crowdin.com/github-integration/#working-with-multiple-repositories-within-one-project).
+Jackal's `crowdin.yml` maps shared strings to `/websites/jackal.json`.
+Copy the mapping into each site's `crowdin.yml`, change the source to
+`/_data/locales/en.json`, give the site a unique destination such as
+`/websites/sunshine.json`, and export to
+`/assets/locales/%two_letters_code%.json`. Keep the language mappings for
+regional variants. Add a mapping for any new regional ID before enabling
+it so filenames stay distinct. Publish the site again after merging
+translations. Shared translations ship with the theme version the site uses.
+
+To try both languages locally, build the example site and open
+`/examples/localization/` and `/examples/localization/?lng=fr`.

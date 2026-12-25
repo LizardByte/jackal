@@ -120,6 +120,16 @@ read the same list from `_data/features.yml`.
 
 Set `hide_title: true` on a page that supplies its own heading.
 
+### JSON translations
+
+Localization is off by default. Set `jackal.i18n.enabled: true` in the site
+configuration, or set `i18n: true` on a single page. A page can also set
+`i18n: false` to opt out. Jackal renders English first and uses Crowdin's
+`?lng=fr` convention to select a published JSON translation.
+
+See [Localize a site](docs/localization.md) and the
+[bilingual example](example/examples/localization.html).
+
 ### Shared components and branding
 
 Use the same layouts and navigation across sites. Each site chooses its own

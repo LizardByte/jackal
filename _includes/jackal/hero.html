@@ -3,17 +3,24 @@
   {% if jackal_hero.image.src or jackal_hero.devices.src %}jackal-hero--with-image{% endif %}
   {% if jackal_hero.alignment == 'center' %}jackal-hero--centered{% endif %}">
   <div class="jackal-hero__copy">
-    {% if jackal_hero.eyebrow %}<p class="jackal-eyebrow">{{ jackal_hero.eyebrow | escape }}</p>{% endif %}
+    {% if jackal_hero.eyebrow or jackal_hero.eyebrow_i18n %}
+      <p class="jackal-eyebrow">{% include jackal/text.html key=jackal_hero.eyebrow_i18n text=jackal_hero.eyebrow %}</p>
+    {% endif %}
     <h1>
-      <span class="jackal-hero__title">{{ jackal_hero.title | default: page.title | default: site.title | escape }}</span>
-      {% if jackal_hero.accent %}<span class="jackal-hero__accent">{{ jackal_hero.accent | escape }}</span>{% endif %}
+      {% assign hero_title = jackal_hero.title | default: page.title | default: site.title %}
+      <span class="jackal-hero__title">{% include jackal/text.html key=jackal_hero.title_i18n text=hero_title %}</span>
+      {% if jackal_hero.accent or jackal_hero.accent_i18n %}
+        <span class="jackal-hero__accent">{% include jackal/text.html key=jackal_hero.accent_i18n text=jackal_hero.accent %}</span>
+      {% endif %}
     </h1>
     {% assign jackal_hero_description = jackal_hero.description | default: page.description %}
-    {% if jackal_hero_description %}
-      <p class="jackal-lede">{{ jackal_hero_description | escape }}</p>
+    {% if jackal_hero_description or jackal_hero.description_i18n %}
+      <p class="jackal-lede">{% include jackal/text.html key=jackal_hero.description_i18n text=jackal_hero_description %}</p>
     {% endif %}
     {% include jackal/actions.html actions=jackal_hero.actions %}
-    {% if jackal_hero.note %}<p class="jackal-hero__note">{{ jackal_hero.note | escape }}</p>{% endif %}
+    {% if jackal_hero.note or jackal_hero.note_i18n %}
+      <p class="jackal-hero__note">{% include jackal/text.html key=jackal_hero.note_i18n text=jackal_hero.note %}</p>
+    {% endif %}
     {% if jackal_hero.highlights.size > 0 %}
       <ul class="jackal-hero__highlights">
         {% for jackal_highlight in jackal_hero.highlights %}<li>{{ jackal_highlight | escape }}</li>{% endfor %}

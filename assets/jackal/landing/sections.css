@@ -24,7 +24,8 @@
   letter-spacing: -.062em;
   font-weight: 800;
 }
-.hero--devices h1 > span { color: var(--jackal-accent); white-space: nowrap; }
+.hero--devices h1 > span:not([data-i18n]) { color: var(--jackal-accent); white-space: nowrap; }
+.hero h1 [data-i18n] { white-space: pre-line; }
 .hero--devices .hero-description {
   font-size: 16px;
   color: var(--jackal-muted);
@@ -703,7 +704,7 @@
   letter-spacing: -.075em;
   font-weight: 800;
 }
-.hero--illustrated h1 span { color: var(--jackal-accent); }
+.hero--illustrated h1 > span:not([data-i18n]) { color: var(--jackal-accent); }
 .hero--illustrated .lead {
   max-width: 28rem;
   color: var(--jackal-muted);

@@ -9,7 +9,7 @@
   {% endif %}
   {% assign jackal_description = jackal_description | default: site.description %}
   {% if jackal_description %}
-    <meta name="description" content="{{ jackal_description | strip_html | strip_newlines | escape_once }}">
+    <meta name="description" content="{{ jackal_description | strip_html | strip_newlines | escape_once }}"{% if jackal_i18n and page.description_i18n %} data-i18n-content="{{ page.description_i18n | escape }}"{% endif %}>
   {% endif %}
   {% if site.url and site.url != empty %}
     <link rel="canonical" href="{{ page.url | absolute_url | escape }}">

@@ -6,6 +6,7 @@ require "open3"
 # Renovate's HTML manager pairs a cdnjs URL with the integrity attribute in the same tag.
 assets = {
   "font-awesome" => "head.html",
+  "i18next" => "scripts.html",
   "lucide" => "scripts.html",
   "mathjax" => "scripts.html",
 }

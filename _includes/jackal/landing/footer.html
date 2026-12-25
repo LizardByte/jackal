@@ -5,13 +5,15 @@
 <footer class="site-footer wrap{% if jackal_footer.style == 'inline' %} site-footer--inline{% endif %}">
   <div class="footer-top">
     {% include jackal/landing/brand.html size=jackal_footer_brand_size %}
-    {% if jackal_footer.tagline %}<p>{{ jackal_footer.tagline | escape }}</p>{% endif %}
+    {% if jackal_footer.tagline or jackal_footer.tagline_i18n %}
+      <p>{% include jackal/text.html key=jackal_footer.tagline_i18n text=jackal_footer.tagline %}</p>
+    {% endif %}
     {% if jackal_footer.action %}
       {% assign jackal_link = jackal_footer.action %}
       <a{% unless jackal_footer.style == 'inline' %} class="text-link"{% endunless %}
         href="{% include jackal/url.html url=jackal_link.url scope=jackal_link.scope %}"
         {% if jackal_link.repository_path %}data-repo-path="{{ jackal_link.repository_path | escape }}"{% endif %}>
-        {{- jackal_link.label | escape -}}
+        {%- include jackal/text.html key=jackal_link.i18n text=jackal_link.label -%}
         {%- if jackal_link.icon %} {% include jackal/landing/icon.html name=jackal_link.icon small=true %}{% endif -%}
       </a>
     {% endif %}
@@ -31,10 +33,10 @@
       </p>
     {% endif %}
     {% if jackal_footer_links.size > 0 %}
-      <nav aria-label="Footer navigation">
+      <nav aria-label="Footer navigation"{% if jackal_i18n %} data-i18n-aria-label="jackal.footer"{% endif %}>
         {% for jackal_link in jackal_footer_links %}
           <a href="{% include jackal/url.html url=jackal_link.url scope=jackal_link.scope %}"
-             {% if jackal_link.rel %}rel="{{ jackal_link.rel | escape }}"{% endif %}>{{ jackal_link.label | escape }}</a>
+             {% if jackal_link.rel %}rel="{{ jackal_link.rel | escape }}"{% endif %}>{% include jackal/text.html key=jackal_link.i18n text=jackal_link.label %}</a>
         {% endfor %}
       </nav>
     {% endif %}

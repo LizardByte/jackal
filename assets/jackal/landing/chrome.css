@@ -74,7 +74,14 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-[data-jackal-theme-select] {
+.jackal-language .icon { display: none; }
+[data-jackal-language] {
+  max-inline-size: 10rem;
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+[data-jackal-theme-select], [data-jackal-language] {
   min-height: 44px;
   max-width: 100%;
   padding-inline: .65rem;
@@ -224,6 +231,19 @@
 }
 
 @media (max-width: 64rem) {
+  .jackal-language {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--jackal-border);
+    border-radius: 50%;
+    background: var(--jackal-surface);
+  }
+  .jackal-language:focus-within { outline: 3px solid var(--jackal-accent); outline-offset: 3px; }
+  .jackal-language .icon { display: block; }
+  [data-jackal-language] { position: absolute; inset: 0; width: 100%; opacity: 0; }
   .header-inner { position: relative; gap: .5rem; min-height: 4.5rem; }
   .header-inner .brand { font-size: 1.35rem; gap: .4rem; }
   .header-inner .brand img { width: 32px; height: 32px; }
