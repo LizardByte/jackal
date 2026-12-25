@@ -13,7 +13,7 @@
 {%- endcapture -%}
 {%- assign translate_text = page.i18n -%}
 {%- if translate_text == nil -%}{%- assign translate_text = site.jackal.i18n.enabled -%}{%- endif -%}
-{%- if include.key and translate_text -%}
+{%- if include.key and translate_text != false -%}
   <span data-i18n="{{ include.key | escape }}">{{ jackal_value }}</span>
 {%- else -%}
   {{- jackal_value -}}

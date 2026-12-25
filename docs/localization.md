@@ -6,24 +6,33 @@ JavaScript. The browser fetches only the requested language and uses English
 for missing messages. Selecting a language reloads the same page, keeping
 its other query parameters and fragment.
 
-## Enable localization
+## Choose where to show the language picker
 
-Localization is off by default. Use this in your site's `_config.yml` to
-enable it everywhere. The optional `origins` list names other sites that
-accept the same language codes. Use exact origins without a trailing slash.
+Localization is on by default. With no site catalogs, the picker lists the
+theme's languages and translates shared controls such as the menu and the
+edit link. Page content stays in its original language. To disable the
+picker site-wide, add this to `_config.yml`.
 
 ```yaml
 jackal:
   i18n:
-    enabled: true
-    origins:
-      - https://other.example.org
+    enabled: false
 ```
 
 In page front matter, set `i18n: true` to enable just that page, or
 `i18n: false` to disable it even when enabled site-wide. Omit the field to
 inherit the site setting. Disabled pages render no picker and load neither
 i18next nor the localization script.
+
+To share the language choice with other sites, list their exact origins
+without a trailing slash. Only include sites that accept the same language codes.
+
+```yaml
+jackal:
+  i18n:
+    origins:
+      - https://other.example.org
+```
 
 Links to pages on the current site or listed origins inherit the selected
 language, including links inserted later. Explicit `lng` values, fragment-only
@@ -88,7 +97,6 @@ A landing page can reference English keys directly in front matter.
 ```yaml
 ---
 layout: landing
-i18n: true
 hero:
   layout: centered
   title_i18n: hero.title
@@ -168,5 +176,6 @@ Jackal discovers new JSON files when the site builds. Publish the site
 again after merging translations. Shared translations ship with the theme
 version the site uses.
 
-To try both languages locally, build the example site and open
-`/examples/localization/` and `/examples/localization/?lng=fr`.
+Build the example site and compare `/` with `/?lng=de`. The footer's
+**Edit page** link changes to **Seite bearbeiten**. Follow a link to another
+page and check that the language choice travels with you.

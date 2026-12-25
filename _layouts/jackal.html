@@ -1,6 +1,7 @@
 <!doctype html>
 {% assign jackal_i18n = page.i18n %}
 {% if jackal_i18n == nil %}{% assign jackal_i18n = site.jackal.i18n.enabled %}{% endif %}
+{% if jackal_i18n == nil %}{% assign jackal_i18n = true %}{% endif %}
 {% assign jackal_product = page.product | default: site.jackal.product %}
 {% assign jackal_icon_style = jackal_product.icon_style | default: site.jackal.product.icon_style %}
 {% if site.jackal.search_mode == 'overlay' and site.jackal.search and page.layout != 'search' %}

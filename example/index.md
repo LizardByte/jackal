@@ -2,35 +2,43 @@
 layout: home
 title: Jackal
 hero:
-  title: Build a site
-  accent: with Jackal.
+  eyebrow: An open-source Jekyll theme
+  marker: dot
+  title: Give your project
+  accent: a home.
   description: >-
-    A Jekyll theme for project sites, communities, blogs, and catalogs. Choose your layouts, add your
-    brand, and publish.
+    Publish a project site, a community calendar or a blog with Jackal. Start with Markdown and make
+    the design your own.
   actions:
+    - label: Get started
+      url: /getting-started/
+      primary: true
     - label: Explore examples
       url: /examples/
-      primary: true
-    - label: Getting started
-      url: /getting-started/
 sections:
+  - type: custom
+    id: sample-sites
+    template: site-previews.html
+    data: demos
   - type: cards
-    title: What you can build
+    title: Inside the theme
     items:
-      - title: Project and community sites
-        description: Give a tool or community its own homepage, navigation, and colors.
+      - title: Write a field guide
+        description: Pair Markdown with a cover slideshow, author profiles, code samples and footnotes.
         actions:
-          - label: View sample sites
-            url: /examples/#sample-sites
-      - title: Blogs and articles
-        description: Publish project updates, personal notes, or guides written in Markdown.
+          - label: Read the Markdown showcase
+            url: /blog/markdown-showcase/
+      - title: Publish a catalog
+        description: Turn one data file into a searchable release table and a JSON download.
         actions:
-          - label: View the sample blog
-            url: /blog/
-      - title: Catalogs
-        description: Give collections of releases, packages, or resources a wide layout with room to browse.
-        actions:
-          - label: View the release catalog
+          - label: Browse releases
             url: /catalog/
-posts_title: Sample posts
+      - title: Reach more readers
+        description: >-
+          Try the language menu in the header. Jackal translates shared controls and picks up your
+          own JSON files at build time.
+        actions:
+          - label: Try the language menu
+            url: /getting-started/#try-the-language-menu
+posts_title: From the blog
 ---

@@ -31,6 +31,8 @@ a [product page](example/examples/product.md),
 a [Markdown showcase](example/_posts/2026-01-02-markdown-showcase.md),
 and a filterable release catalog. The gallery links to the project sites directly.
 Example content and assets are separate from the theme package.
+The example footer uses the [LizardByte logo](https://github.com/LizardByte/.github/tree/master/branding/logos)
+by [BenDev9](https://github.com/BenDev9).
 
 For a PR, copy the preview command from the CI run summary or preview comment.
 It serves the files GitHub already built. See [Build and preview a Jackal site](docs/build-and-preview.md)
@@ -122,13 +124,11 @@ Set `hide_title: true` on a page that supplies its own heading.
 
 ### JSON translations
 
-Localization is off by default. Set `jackal.i18n.enabled: true` in the site
-configuration, or set `i18n: true` on a single page. A page can also set
-`i18n: false` to opt out. Jackal renders English first and uses Crowdin's
-`?lng=fr` convention to select a published JSON translation.
-
-See [Localize a site](docs/localization.md) and the
-[bilingual example](example/examples/localization.html).
+Jackal enables the language picker by default. Try the [example site in French](https://app.lizardbyte.dev/jackal/?lng=fr)
+to see the shared controls change. Page content stays in English until you
+[add your own translations](docs/localization.md). Set `jackal.i18n.enabled: false`
+to disable localization site-wide. A page can override either setting with
+`i18n: true` or `i18n: false` in its front matter.
 
 ### Shared components and branding
 

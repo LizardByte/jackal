@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 510" width="640" height="510">
+  <defs>
+    <pattern id="pegs" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="2.2" fill="#e5ac53"/>
+    </pattern>
+    <g id="pencil" stroke="#1e305c" stroke-width="4" stroke-linejoin="round">
+      <path fill="#ffb32d" d="M0 0v-88l7-24 7 24V0Z"/>
+      <path fill="#fff0cb" d="M0-88l7-24 7 24Z"/>
+    </g>
+    <g id="spark" fill="#fff9e3">
+      <path d="M0-19Q1-1 14 0 2 1 0 19-1 1-14 0-2-1 0-19"/>
+    </g>
+  </defs>
+  <rect x="58" y="45" width="524" height="399" fill="#ffcf75" rx="80"/>
+  <rect x="58" y="45" width="524" height="399" fill="url(#pegs)" rx="80"/>
+  <path fill="#ffe6ab" d="m162 141 77-37 170 275H110Z"/>
+  <g stroke="#1e305c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Window and the tree outside -->
+    <path fill="#fff5d8" d="M364 212V104a91 91 0 0 1 182 0v108Z"/>
+    <path fill="#94c4ee" d="M380 195v-91a75 75 0 0 1 150 0v91Z"/>
+    <circle cx="484" cy="77" r="19" fill="#fff1b9" stroke="none"/>
+    <path fill="#56896d" d="M380 195v-65q0-27 19-26c-4-35 48-32 43 5q29-1 21 28 31 0 26 31 16-34 41-29v56Z"/>
+    <path fill="none" d="M415 195v-80m0 39-18-21m18 41 27-30M455 30v165m-75-72h148"/>
+    <path fill="#fff6dc" d="M352 201h207v19H352Z"/>
+    <!-- Hanging square, mallet and saw -->
+    <path fill="#f15834" d="M267 79h23v117h-23z"/>
+    <path fill="#2d54ac" d="M232 63h91v35h-91z"/>
+    <path fill="#fff6dc" d="M297 63h26v35h-26z"/>
+    <path fill="#f15834" d="M295 167h39v108h-39zm13 19v36h12v-36Z"/>
+    <path fill="#fff6dc" d="M284 248h60v30l-11 11 11 9-11 11 11 9-11 11 9 10-11 11 7 9-7 20h-30Z"/>
+    <!-- Lamp -->
+    <path fill="none" stroke-width="19" d="M94 369 42 208l113-120"/>
+    <path fill="none" stroke="#537bdd" stroke-width="8" d="M94 369 42 208l113-120"/>
+    <circle fill="#f45935" cx="42" cy="208" r="16"/>
+    <path fill="#2246a2" d="m147 84-15-29 37-19 15 31"/>
+    <circle fill="#fff8ce" cx="202" cy="138" r="28"/>
+    <path fill="#2b54c0" d="M135 175q-42-82 20-111 56-28 107 48Z"/>
+    <path fill="none" stroke="#81abf9" d="M139 126q-5-28 15-40"/>
+    <path fill="#2246a2" d="M39 386q0-34 32-34h47q32 0 32 34Z"/>
+    <!-- Hardwood bench -->
+    <path fill="#df7e42" d="M71 406h68v78H71zm439 0h68v78h-68Z"/>
+    <path fill="#ffb359" d="M24 379h592v59H24z"/>
+    <path fill="#ffe7b4" d="M13 379h614v19H13z"/>
+    <path stroke="#b96634" stroke-width="4" fill="none" d="M41 415q103-10 157 4t116-1m112 3q74-13 159-6M99 452v18m434-13v13"/>
+    <!-- Birdhouse -->
+    <path fill="#f69a43" d="M339 274h115v104H339Z"/>
+    <path fill="#ffe8af" d="m386 273 61-60 60 60v105H386Z"/>
+    <path fill="#f15834" d="m310 283 74-82h64l-66 82Z"/>
+    <path fill="#f15834" d="m365 283 82-88 81 88-15 13-66-72-67 72Z"/>
+    <circle cx="447" cy="289" r="21" fill="#1e305c"/>
+    <rect x="429" y="330" width="29" height="12" rx="6" fill="#f15834"/>
+    <path stroke-width="3" stroke="#b46735" d="M353 300v34m14-9v41m-14-22v6"/>
+    <!-- Pot of pencils -->
+    <use href="#pencil" transform="translate(189 351) rotate(-16)"/>
+    <use href="#pencil" transform="translate(200 346) rotate(8)"/>
+    <path fill="#ff6341" d="M157 296h81l-10 82h-61Z"/>
+    <path fill="none" stroke="#fff2b4" d="m181 313 4 46"/>
+    <!-- Plant -->
+    <path fill="#538467" d="M568 310q-79-22-64-68 61 5 64 68Zm0-11q-7-94 47-85 11 49-47 85Zm5 13q28-55 59-35-4 40-59 35Z"/>
+    <path d="M570 333q-4-45 11-66" fill="none"/>
+    <path fill="#315bc6" d="M529 314h81l-10 64h-58Z"/>
+    <path fill="#80adfa" d="M527 310h86v18h-86Z"/>
+    <!-- Vise and handle -->
+    <rect x="204" y="365" width="114" height="72" rx="8" fill="#315bc6"/>
+    <circle cx="261" cy="405" r="18" fill="#97bced"/>
+    <path d="m248 385 58 99" stroke-width="14"/>
+    <path d="m248 385 58 99" stroke-width="5" stroke="#fff4d7"/>
+    <circle cx="307" cy="484" r="9" fill="#f15834"/>
+  </g>
+  <use href="#spark" x="148" y="236"/>
+  <use href="#spark" x="235" y="200"/>
+  <use href="#spark" x="594" y="122"/>
+</svg>

@@ -58,7 +58,7 @@ Dir.mktmpdir("jackal-i18n") do |dir|
     config["jackal"]["i18n"] = { "enabled" => site_setting } unless site_setting.nil?
     Jekyll::Site.new(config).process
     pages.each do |name, setting|
-      check_page(destination, name, setting.nil? ? site_setting == true : setting)
+      check_page(destination, name, setting.nil? ? site_setting != false : setting)
     end
     minimal = File.read(File.join(destination, "minimal.html"))
     abort "Missing minimal picker" unless minimal.scan(LANGUAGE_PICKER).size == 1

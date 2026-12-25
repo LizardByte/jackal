@@ -1,9 +1,27 @@
 :root {
-  --jackal-paper: light-dark(#f3f6fc, #151d2b);
-  --jackal-surface: light-dark(#fff, #202c40);
-  --jackal-ink: light-dark(#17233a, #eef3fc);
-  --jackal-muted: light-dark(#4a5c7a, #b7c6de);
-  --jackal-accent: light-dark(#2c569a, #a8c6ff);
-  --jackal-accent-soft: light-dark(#d4e2fc, #29436b);
-  --jackal-border: light-dark(#cbd7eb, #405373);
+  --jackal-paper: light-dark(#fffaec, #161d33);
+  --jackal-surface: light-dark(#fffdf7, #202b46);
+  --jackal-ink: light-dark(#19294e, #fff9ea);
+  --jackal-muted: light-dark(#474f69, #c3cde2);
+  --jackal-accent: light-dark(#234bb2, #a8c6ff);
+  --jackal-accent-soft: light-dark(#e5eafc, #29436b);
+  --jackal-border: light-dark(#dfd9c5, #405373);
+  --jackal-button: var(--jackal-accent);
+  --jackal-dot: #f15834;
 }
+
+.hero--illustrated h1 {
+  font-weight: 800;
+}
+
+.button, .client-card {
+  border-radius: .7rem;
+}
+
+#workshops .client-card {
+  border-top: .32rem solid var(--jackal-accent);
+}
+
+#workshops .client-card:nth-child(2) { border-top-color: #f15834; }
+#workshops .client-card:nth-child(3) { border-top-color: #f4b431; }
+#workshops strong { color: var(--jackal-accent); }

@@ -3,30 +3,25 @@ layout: home
 title: Examples
 show_posts: false
 hero:
+  eyebrow: Jackal examples
   title: One theme.
   accent: Different sites.
-  description: Explore sample sites and see how Jackal handles Markdown, blog posts, and structured data.
+  description: >-
+    Compare a community workshop with a field journal. Visit either fictional site, or scroll down to
+    explore real projects built with Jackal.
+  actions:
+    - label: Visit Maple Makers
+      url: /examples/community/
+      primary: true
+    - label: Visit Trail Ledger
+      url: /examples/product/
 sections:
-  - type: cards
+  - type: carousel
     id: sample-sites
-    title: Sample sites
-    items:
-      - title: Language selection
-        description: A hiking guide with English and French text, including a note count rendered by JavaScript.
-        actions:
-          - label: Visit the bilingual example
-            url: /examples/localization/
-      - title: Maple Makers
-        description: A fictional community homepage with workshops, membership details, and its own navigation.
-        actions:
-          - label: Visit the community example
-            url: /examples/community/
-      - title: Trail Ledger
-        description: A fictional product site built with feature cards, a callout, and an expandable FAQ.
-        actions:
-          - label: Visit the product example
-            url: /examples/product/
+    interval: 7
+    data: demos
   - type: cards
+    eyebrow: Built with Jackal
     title: Product sites
     items:
       - title: Sunshine
@@ -72,15 +67,16 @@ sections:
           - label: Visit libvirtualhid
             url: https://app.lizardbyte.dev/libvirtualhid/
   - type: cards
-    title: Content examples
+    id: publishing
+    title: Explore the layouts
     items:
       - title: Markdown showcase
-        description: A cover image, two authors, tags, and a sample of everyday Markdown.
+        description: Compare the Markdown for a trail journal with the finished article.
         actions:
           - label: Read the Markdown sample
             url: /blog/markdown-showcase/
       - title: Blog index
-        description: A paginated list of articles with thumbnails and excerpts.
+        description: A reading list with thumbnails, author profiles, tags and excerpts.
         actions:
           - label: Browse posts
             url: /blog/
@@ -98,19 +94,4 @@ sections:
             url: /tags/
           - label: See the 404 page
             url: /404.html
-  - type: carousel
-    id: layout-gallery
-    interval: 7
-    title: Community and product layouts
-    items:
-      - src: /assets/example/maple-makers-preview.jpg
-        alt: The Maple Makers homepage with its workshop and membership links.
-        caption: Maple Makers community homepage
-        width: 1120
-        height: 684
-      - src: /assets/example/trail-ledger-preview.jpg
-        alt: The Trail Ledger homepage with its hiking journal and feature links.
-        caption: Trail Ledger product homepage
-        width: 1120
-        height: 684
 ---

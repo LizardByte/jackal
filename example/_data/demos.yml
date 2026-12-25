@@ -1,0 +1,17 @@
+---
+- title: Maple Makers
+  description: Community workshop
+  alt: Maple Makers community homepage
+  caption: Maple Makers pairs an illustrated welcome with a workshop calendar.
+  width: 1120
+  height: 684
+  url: /examples/community/
+  src: /assets/example/maple-makers-preview.jpg
+- title: Trail Ledger
+  description: Outdoor journal
+  alt: Trail Ledger product homepage
+  caption: Trail Ledger puts the journal download and a sample entry first.
+  width: 1120
+  height: 684
+  url: /examples/product/
+  src: /assets/example/trail-ledger-preview.jpg

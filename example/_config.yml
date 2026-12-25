@@ -14,11 +14,22 @@ liquid:
 
 jackal:
   name: Jackal
+  styles:
+    - /assets/example/showcase.css
   feed: /feed.xml
   search: /search/
   search_mode: overlay
   tags: /tags/
   share: true
+  share_image: /assets/example/jackal-theme.jpg
+  share_platforms:
+    - bluesky
+    - facebook
+    - linkedin
+    - reddit
+    - x
+    - email
+  edit_url: https://github.com/LizardByte/jackal/edit/master/example/
   date_format: "%B %-d, %Y"
   blog:
     show_authors: true
@@ -29,31 +40,80 @@ jackal:
     light: ayu
     dark: slate
   social:
+    - label: RSS
+      icon: rss
+      url: /feed.xml
+    - label: Discord
+      icon: discord
+      url: https://discord.gg/d6MpcrbYQs
+    - label: Facebook
+      icon: facebook
+      url: https://www.facebook.com/LizardByteDev
     - label: GitHub
       icon: github
-      url: https://github.com/LizardByte/jackal
-    - label: RSS
-      url: /feed.xml
+      url: https://github.com/LizardByte
+    - label: Patreon
+      icon: patreon
+      url: https://patreon.com/LizardByte
+    - label: Reddit
+      icon: reddit
+      url: https://www.reddit.com/r/LizardByte/
+    - label: X
+      icon: x
+      url: https://x.com/LizardByteDev
+    - label: YouTube
+      icon: youtube
+      url: https://www.youtube.com/c/LizardByteDev
+  umbrella:
+    name: LizardByte
+    url: https://app.lizardbyte.dev/
+    logo: /assets/example/lizardbyte.svg
   product:
     logo: /assets/example/jackal.svg
+    footer:
+      tagline: An open-source Jekyll theme from LizardByte.
+      action:
+        label: View on GitHub
+        url: https://github.com/LizardByte/jackal
   nav:
     - label: Getting started
       url: /getting-started/
     - label: Examples
-      url: /examples/
+      items:
+        - label: All examples
+          url: /examples/
+        - label: Maple Makers
+          url: /examples/community/
+        - label: Trail Ledger
+          url: /examples/product/
+        - label: Markdown showcase
+          url: /blog/markdown-showcase/
     - label: Blog
       url: /blog/
+    - label: Catalog
+      url: /catalog/
     - label: Search
       url: /search/
     - label: GitHub
       url: https://github.com/LizardByte/jackal
   footer:
-    - label: Getting started
-      url: /getting-started/
-    - label: Examples
-      url: /examples/
     - label: About Jackal
       url: /about/
+    - label: Explore projects
+      scope: umbrella
+      url: /
+    - label: Get support
+      scope: umbrella
+      url: /support/
+    - label: Privacy
+      scope: umbrella
+      url: /privacy/
+    - label: Terms
+      scope: umbrella
+      url: /terms/
+    - label: Licenses
+      scope: umbrella
+      url: /licenses/
   copyright: LizardByte
   callouts:
     start:
