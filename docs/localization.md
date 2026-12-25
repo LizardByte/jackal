@@ -148,11 +148,12 @@ at its source. Jackal does not scan newly inserted text for English phrases.
 
 In the same file-based Crowdin project, add the theme and each site as
 [separate GitHub repositories](https://support.crowdin.com/github-integration/#working-with-multiple-repositories-within-one-project).
-Jackal's `crowdin.yml` maps shared strings to `/websites/jackal.json`.
-Copy `crowdin.yml` to each site repository and adjust three fields.
+Crowdin groups files by repository and branch. Jackal's `crowdin.yml`
+places `jackal.json` at the root of its branch in Crowdin. Copy
+`crowdin.yml` to each site repository and adjust three fields.
 
 - Set `source` to `/_data/locales/en.json`.
-- Give `dest` a unique path such as `/websites/sunshine.json`.
+- Set `dest` to a filename at the branch root, such as `/sunshine.json`.
 - Set `translation` to `/assets/locales/%two_letters_code%.%file_extension%`.
 
 Keep `type: i18next_json` so [Crowdin recognizes plural forms](https://store.crowdin.com/i18next-json).
