@@ -74,8 +74,10 @@
     });
     // Values are plain text, including interpolated application data.
     jackal.t = (key, values = {}) => i18n.t(key, { replace: values, count: values.count });
-    document.documentElement.lang = jackal.language;
-    document.documentElement.dir = i18n.dir();
+    if (jackal.language !== 'en' && requested.dataset.site) {
+      document.documentElement.lang = jackal.language;
+      document.documentElement.dir = i18n.dir();
+    }
     translate(i18n);
     setupSelector();
   }

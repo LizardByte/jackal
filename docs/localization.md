@@ -72,8 +72,11 @@ For French, `assets/locales/fr.json` might contain the following.
 ```
 
 The picker lists published site languages. If the site has no translated files,
-it lists the available theme languages. Jackal supplies shared controls under
-the reserved `jackal` key from `_data/jackal/locales/en.json` and
+it lists the available theme languages. Translating only the theme leaves
+the page's language and text direction unchanged.
+
+Jackal supplies shared controls under the reserved `jackal` key from
+`_data/jackal/locales/en.json` and
 `assets/jackal/locales/<id>.json`. Site and theme catalogs fall back to
 English independently when keys are missing. If a requested site file fails
 to load, the page stays in English.
@@ -151,6 +154,10 @@ Copy `crowdin.yml` to each site repository and adjust three fields.
 - Set `source` to `/_data/locales/en.json`.
 - Give `dest` a unique path such as `/websites/sunshine.json`.
 - Set `translation` to `/assets/locales/%two_letters_code%.%file_extension%`.
+
+Keep `type: i18next_json` so [Crowdin recognizes plural forms](https://store.crowdin.com/i18next-json).
+For example, Russian uses `notes.total_few` for a count of 2 even though
+the English source only has `notes.total_one` and `notes.total_other`.
 
 Keep the `crowdin` and `l10n` labels for translation pull requests.
 Use the same `languages_mapping` in Jackal and each site so filenames

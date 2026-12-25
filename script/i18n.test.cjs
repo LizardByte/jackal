@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const script = readFileSync(require.resolve('../assets/jackal/i18n.js'), 'utf8');
 
 // Keep this suite offline. The test double records the resources and options passed to i18next.
-async function load(query, { library = true, fail, site = true } = {}) {
+async function load(query, { library = true, fail, site = true, language = 'pt-BR' } = {}) {
   const location = {
     href: 'https://example.org/project/?item=42' + query + '#download',
     assign(url) { this.href = url.href; },
@@ -15,14 +15,14 @@ async function load(query, { library = true, fail, site = true } = {}) {
     parentElement: { hidden: true },
     options: [
       { value: 'en' },
-      { value: 'pt-BR', dataset: { site: site ? '/project/site.json' : undefined, theme: '/project/theme.json' } },
+      { value: language, dataset: { site: site ? '/project/site.json' : undefined, theme: '/project/theme.json' } },
     ],
   });
   const label = { dataset: { i18n: 'title' }, textContent: 'Original' };
   const unknown = { dataset: { i18n: 'absent' }, textContent: 'Untouched' };
   const control = { getAttribute: () => 'jackal.menu', setAttribute(key, value) { this[key] = value; } };
   const document = {
-    documentElement: { lang: 'en' },
+    documentElement: { lang: 'en', dir: '' },
     currentScript: { dataset: { english: '{"title":"Hikes"}', shared: '{"menu":"Menu"}' } },
     querySelector: () => select,
     querySelectorAll(selector) {
@@ -35,13 +35,14 @@ async function load(query, { library = true, fail, site = true } = {}) {
   const fetch = async path => {
     calls.push(path);
     if (fail === path) throw new Error('Offline');
-    const data = path.includes('site') ? { title: '<em>Trilhas</em>' } : { menu: 'Navegação' };
+    const menu = language === 'ar' ? 'القائمة' : 'Navegação';
+    const data = path.includes('site') ? { title: '<em>Trilhas</em>' } : { menu };
     return { ok: true, json: async () => data };
   };
   let config;
   const translator = {
     init(options) { config = options; },
-    dir: () => 'ltr',
+    dir: () => config.lng === 'ar' ? 'rtl' : 'ltr',
     exists: key => key !== 'absent',
     t(key, values) {
       if (key === 'count') return values.count;
@@ -61,6 +62,7 @@ test('query selects an exact regional locale and separates shared messages from 
   const page = await load('&lng=pt-BR');
   assert.deepEqual(page.calls, ['/project/site.json', '/project/theme.json']);
   assert.equal(page.root.lang, 'pt-BR');
+  assert.equal(page.root.dir, 'ltr');
   assert.equal(page.select.value, 'pt-BR');
   assert.equal(page.select.parentElement.hidden, false);
   assert.equal(page.label.textContent, '<em>Trilhas</em>');
@@ -86,16 +88,22 @@ test('English and unsupported languages never request a file from the query', as
   }
 });
 
+test('an Arabic theme alone preserves the English page language and direction', async () => {
+  const page = await load('&lng=ar', { language: 'ar', site: false });
+  assert.deepEqual(page.calls, ['/project/theme.json']);
+  assert.equal(page.select.value, 'ar');
+  assert.equal(page.control['aria-label'], 'القائمة');
+  assert.equal(page.label.textContent, 'Hikes');
+  assert.deepEqual(page.root, { lang: 'en', dir: '' });
+});
+
 test('unavailable translations and library preserve readable content', async () => {
   const shared = await load('&lng=pt-BR', { fail: '/project/theme.json' });
   assert.equal(shared.control['aria-label'], 'Menu');
   assert.equal(shared.root.lang, 'pt-BR');
   const unavailable = await load('&lng=pt-BR', { fail: '/project/site.json' });
-  assert.equal(unavailable.root.lang, 'en');
+  assert.deepEqual(unavailable.root, { lang: 'en', dir: '' });
   assert.equal(unavailable.label.textContent, 'Hikes');
-  const themeOnly = await load('&lng=pt-BR', { site: false });
-  assert.equal(themeOnly.control['aria-label'], 'Navegação');
-  assert.equal(themeOnly.label.textContent, 'Hikes');
   const offline = await load('&lng=pt-BR', { library: false });
   assert.deepEqual(offline.calls, []);
   assert.equal(offline.label.textContent, 'Original');

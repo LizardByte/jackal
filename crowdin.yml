@@ -13,6 +13,7 @@ files:
   - source: /_data/jackal/locales/en.json
     dest: /websites/jackal.json
     translation: /assets/jackal/locales/%two_letters_code%.%file_extension%
+    type: i18next_json
     languages_mapping:
       two_letters_code:
         en-GB: en-GB
