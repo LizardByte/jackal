@@ -9,13 +9,18 @@
   const origins = document.currentScript?.dataset.origins;
   let language;
 
+  function isPage(pathname) {
+    const filename = pathname.slice(pathname.lastIndexOf('/') + 1);
+    const dot = filename.indexOf('.');
+    return dot === -1 || dot === filename.length - 1 || /\.html?$/i.test(filename);
+  }
+
   function carryLanguage(link) {
     const href = link.getAttribute('href')?.trim();
-    if (!href || href.startsWith('#') || link.hasAttribute('download') || link.hasAttribute('data-no-i18n') ||
+    if (!href || href.startsWith('#') || link.hasAttribute('download') || Object.hasOwn(link.dataset, 'noI18n') ||
         !['http:', 'https:'].includes(link.protocol)) return;
     const target = new URL(link.href);
-    if (!language.origins.has(target.origin) || target.searchParams.has('lng') ||
-        (/\.[^/]+$/.test(target.pathname) && !/\.html?$/i.test(target.pathname))) return;
+    if (!language.origins.has(target.origin) || target.searchParams.has('lng') || !isPage(target.pathname)) return;
     target.searchParams.set('lng', language.code);
     link.href = target.href;
   }

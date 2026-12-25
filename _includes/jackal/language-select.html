@@ -9,7 +9,8 @@
     <ellipse cx="12" cy="12" rx="4" ry="9"/>
     <path d="M3 12h18"/>
   </svg>
-  <select data-jackal-language aria-label="Language" data-i18n-aria-label="jackal.language">
+  <span class="jackal-visually-hidden" data-i18n="jackal.language">Language</span>
+  <select data-jackal-language>
     <option value="en" lang="en">English</option>
     {% for language in languages %}
       {% if language == 'en' %}{% continue %}{% endif %}

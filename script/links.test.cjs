@@ -54,11 +54,13 @@ test('carry the selected language only to eligible local and participating links
   const local = new Anchor('https://example.org/page/?a=3#part');
   const partner = new Anchor('https://partner.test/guide/');
   const excluded = [
-    '#heading', 'https://example.org/file.zip', 'https://example.org/page?lng=de',
+    '#heading', 'https://example.org/file.zip', 'https://example.org/file.tar.gz', 'https://example.org/page?lng=de',
     'https://other.test/', 'http://partner.test/', 'mailto:hello@example.org',
   ].map(href => new Anchor(href));
   excluded.push(Object.assign(new Anchor('https://example.org/archive'), { download: '' }));
-  excluded.push(Object.assign(new Anchor('https://example.org/skip'), { 'data-no-i18n': '' }));
+  const skip = new Anchor('https://example.org/skip');
+  skip.dataset.noI18n = '';
+  excluded.push(skip);
   const original = excluded.map(link => link.href);
   const jackal = { language: 'pt-BR', ready: Promise.resolve() };
   const update = scan([local, partner, ...excluded], { origins: '["https://partner.test"]' }, jackal);
@@ -70,6 +72,11 @@ test('carry the selected language only to eligible local and participating links
   update(dynamic);
   update(dynamic);
   assert.equal(dynamic.href, 'http://localhost:8080/new.html?lng=pt-BR');
+  for (const path of ['v1.2/guide', 'v1.2/', 'article.en.HTM']) {
+    const link = new Anchor('https://example.org/' + path);
+    update(link);
+    assert.equal(link.href, 'https://example.org/' + path + '?lng=pt-BR');
+  }
 });
 
 test('new tabs apply to external web links independently of action arrows', () => {
