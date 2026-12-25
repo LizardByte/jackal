@@ -239,3 +239,54 @@
     :where(:root[data-jackal-type="editorial"]) h2 { font-size: 37px; }
   }
 }
+
+/* Crowdin injects unlayered rules after the theme. Keep these overrides unlayered too. */
+body #crowdin-language-picker.cr-position-bottom-left {
+  font-family: inherit;
+
+  .cr-picker-button, .cr-picker-submenu {
+    max-width: min(22rem, calc(100vw - 2rem));
+    border: 1px solid var(--jackal-border);
+    border-radius: .55rem;
+    background: var(--jackal-surface);
+    color: var(--jackal-ink);
+    font-size: .875rem;
+  }
+
+  .cr-picker-button {
+    padding: 11px 1rem;
+    font-weight: 650;
+  }
+
+  &.cr-submenu-top-left .cr-picker-submenu {
+    width: max-content;
+    bottom: calc(100% + .375rem);
+    max-height: calc(100dvh - 6rem);
+  }
+
+  .cr-picker-submenu > a {
+    padding: .625rem 1rem;
+    color: var(--jackal-ink);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .cr-picker-submenu > a.cr-selected {
+    color: var(--jackal-accent);
+    font-weight: 800;
+  }
+
+  &.cr-shown .cr-picker-button,
+  .cr-picker-button:is(:hover, :focus-visible, :active),
+  .cr-picker-submenu > a:is(:hover, :focus-visible) {
+    background: var(--jackal-accent-soft);
+    color: var(--jackal-accent);
+  }
+
+  .cr-picker-submenu > a:focus-visible { outline-offset: -3px; }
+}
+
+/* Leave room for the fixed button below the last row of footer links. */
+.site-footer:has(~ #crowdin-language-picker.cr-position-bottom-left) {
+  padding-block-end: 4.5rem;
+}
