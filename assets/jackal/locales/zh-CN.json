@@ -1,0 +1,16 @@
+{
+  "skip": "跳转到内容",
+  "language": "语言",
+  "menu": "菜单",
+  "navigation": "主导航",
+  "footer": "Footer navigation",
+  "home": "首页",
+  "edit": "编辑页面",
+  "theme": {
+    "label": "颜色主题",
+    "system": "系统",
+    "light": "亮色的",
+    "dark": "深色",
+    "toggle": "配色方案： {{current}}。切换至 {{next}}。"
+  }
+}
