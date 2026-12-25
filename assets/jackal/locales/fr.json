@@ -3,13 +3,13 @@
   "language": "Langue",
   "menu": "Menu",
   "navigation": "Navigation principale",
-  "footer": "Footer navigation",
-  "home": "maison",
+  "footer": "Navigation de pied de page",
+  "home": "accueil",
   "edit": "Modifier la page",
   "theme": {
     "label": "Thème de couleur",
     "system": "Système",
-    "light": "Lumière",
+    "light": "Clair",
     "dark": "Sombre",
     "toggle": "Thème de couleur : {{current}}. Passez à {{next}}."
   }
