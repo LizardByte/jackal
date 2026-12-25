@@ -1,16 +1,16 @@
 {
-  "skip": "Aller au contenu",
-  "language": "Langue",
+  "skip": "Skip to content",
+  "language": "Language",
   "menu": "Menu",
-  "navigation": "Navigation principale",
-  "footer": "Navigation de pied de page",
-  "home": "accueil",
-  "edit": "Modifier la page",
+  "navigation": "Main navigation",
+  "footer": "Footer navigation",
+  "home": "home",
+  "edit": "Edit page",
   "theme": {
-    "label": "Thème de couleurs",
-    "system": "Système",
-    "light": "Clair",
-    "dark": "Sombre",
-    "toggle": "Thème de couleurs actuel : {{current}}. Passer au thème {{next}}."
+    "label": "Color theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "toggle": "Color theme: {{current}}. Switch to {{next}}."
   }
 }
