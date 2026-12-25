@@ -11,6 +11,6 @@
     "system": "系统",
     "light": "亮色的",
     "dark": "深色",
-    "toggle": "配色方案： {{current}}。切换至 {{next}}。"
+    "toggle": "Color theme: {{current}}. Switch to {{next}}."
   }
 }
