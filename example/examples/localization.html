@@ -1,0 +1,47 @@
+---
+layout: landing
+title: Trail Ledger · A bilingual hiking journal
+title_i18n: title
+description: Switch between English and French to explore a hiking guide.
+description_i18n: hero.description
+permalink: /examples/localization/
+i18n: true
+scripts:
+  - src: /assets/example/localization.js
+    type: module
+product:
+  name: Trail Ledger
+  palette: forest
+  social: []
+  nav:
+    - i18n: links.examples
+      url: /examples/
+    - i18n: links.journal
+      url: /examples/product/
+  footer:
+    links:
+      - i18n: links.examples
+        url: /examples/
+hero:
+  layout: centered
+  eyebrow_i18n: hero.eyebrow
+  title_i18n: hero.title
+  accent_i18n: hero.accent
+  description_i18n: hero.description
+  actions:
+    - i18n: links.journal
+      primary: true
+      url: /examples/product/
+    - i18n: links.entry
+      url: /blog/markdown-showcase/
+---
+<div class="wrap features">
+  <section class="feature">
+    <h2>{% include jackal/text.html key="route.title" %}</h2>
+    <p data-i18n="route.summary">{{ site.data.locales.en.route.summary | escape }}</p>
+  </section>
+  <section class="feature">
+    <h2>{% include jackal/text.html key="notes.title" %}</h2>
+    <p id="note-count">{% include jackal/text.html key="notes.summary" %}</p>
+  </section>
+</div>

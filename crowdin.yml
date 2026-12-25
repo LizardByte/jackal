@@ -1,0 +1,27 @@
+---
+base_path: "."
+base_url: "https://api.crowdin.com"
+preserve_hierarchy: true
+commit_message: "chore(l10n): update translations %original_file_name% (%language%)"
+append_commit_message: false
+pull_request_title: "chore(l10n): update translations"
+pull_request_labels:
+  - crowdin
+  - l10n
+
+files:
+  - source: /_data/jackal/locales/en.json
+    dest: /websites/jackal.json
+    translation: /assets/jackal/locales/%two_letters_code%.%file_extension%
+    type: i18next_json
+    languages_mapping:
+      two_letters_code:
+        en-GB: en-GB
+        en-US: en-US
+        es-ES: es-ES
+        pt-BR: pt-BR
+        pt-PT: pt-PT
+        sv-SE: sv-SE
+        zh-CN: zh-CN
+        zh-TW: zh-TW
+    update_option: update_as_unapproved

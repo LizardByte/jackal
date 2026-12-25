@@ -11,7 +11,7 @@
         {%- if action.icon and include.hero != true -%}
           {% include jackal/icon.html name=action.icon library=action.icon_library style=action.icon_style %}
         {%- endif -%}
-        {{- action.label | escape -}}
+        {%- include jackal/text.html key=action.i18n text=action.label -%}
         {%- if action.icon and include.hero -%}
           {% if include.composition == 'devices' and action.primary != true %}
             {% include jackal/landing/icon.html name=action.icon small=true %}

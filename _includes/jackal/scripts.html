@@ -1,4 +1,13 @@
+{% if jackal_i18n %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/i18next/27.2.17/i18next.min.js"
+          integrity="sha512-sbS4ISSkivjsbvI4rlCz3eG7Yg0Z7SZvIKiEbTRaWOlcTtBvwIx2g4F21sty/nleWtwYjdYNu9hRb4TrUgKkeg=="
+          crossorigin="anonymous" defer></script>
+  <script src="{% include jackal/url.html url='/assets/jackal/i18n.js' asset=true %}" defer
+          data-english="{{ site.data.locales.en | jsonify | escape }}"
+          data-shared="{{ site.data.jackal.locales.en | jsonify | escape }}"></script>
+{% endif %}
 <script src="{{ '/assets/jackal/links.js' | relative_url | escape }}" defer
+        {% if jackal_i18n %}data-origins="{{ site.jackal.i18n.origins | jsonify | escape }}"{% endif %}
         {% if site.jackal.external_links_new_tab == false %}data-external-links-new-tab="false"{% endif %}></script>
 {% if content contains 'data-lucide=' %}
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.96.0/lucide.min.js"

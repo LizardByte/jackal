@@ -82,6 +82,12 @@ viewer = guide[/<dialog class="jackal-lightbox".*?<figure>(.*?)<\/figure>/m, 1].
 abort "Expected navigation beside the screenshot" unless viewer.match?(/data-previous.*?<img .*?data-next/m)
 abort "Lightbox loaded on a page without a gallery" if home.include?('lightbox.js')
 
+localized = read_page(site_dir, "examples/localization/index.html")
+require_fragment(localized, 'data-i18n="hero.title">One trail.</span>')
+require_fragment(localized, %(data-site="#{baseurl}/assets/locales/fr.json?v=#{version}"))
+require_fragment(localized, %(data-theme="#{baseurl}/assets/jackal/locales/fr.json?v=#{version}"))
+require_fragment(localized, %(src="#{baseurl}/assets/jackal/i18n.js?v=#{version}"))
+abort "Localization loaded by default" if home.include?("i18next.min.js")
 gallery = read_page(site_dir, "examples/index.html")
 %w[sunshine themerr koko].each do |project|
   require_fragment(gallery, %(href="https://#{project}.lizardbyte.dev/"))

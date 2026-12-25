@@ -6,6 +6,24 @@
   const localHosts = new Set([location.hostname, new URL(site).hostname]);
   const newTabs = document.currentScript?.dataset.externalLinksNewTab !== 'false';
   const automaticTargets = new WeakMap();
+  const origins = document.currentScript?.dataset.origins;
+  let language;
+
+  function isPage(pathname) {
+    const filename = pathname.slice(pathname.lastIndexOf('/') + 1);
+    const dot = filename.indexOf('.');
+    return dot === -1 || dot === filename.length - 1 || /\.html?$/i.test(filename);
+  }
+
+  function carryLanguage(link) {
+    const href = link.getAttribute('href')?.trim();
+    if (!href || href.startsWith('#') || link.hasAttribute('download') || Object.hasOwn(link.dataset, 'noI18n') ||
+        !['http:', 'https:'].includes(link.protocol)) return;
+    const target = new URL(link.href);
+    if (!language.origins.has(target.origin) || target.searchParams.has('lng') || !isPage(target.pathname)) return;
+    target.searchParams.set('lng', language.code);
+    link.href = target.href;
+  }
 
   function needsArrow(link) {
     if (!link.matches(actions) || link.dataset.jackalArrow === 'false') return false;
@@ -31,6 +49,7 @@
   }
 
   function update(link) {
+    if (language) carryLanguage(link);
     const external = ['http:', 'https:'].includes(link.protocol) && !localHosts.has(link.hostname);
     link.toggleAttribute('data-jackal-external', external && needsArrow(link));
     if (newTabs) updateTarget(link, external && !link.hasAttribute('download'));
@@ -42,6 +61,15 @@
   }
 
   scan(document.body);
+  if (origins && globalThis.jackal?.ready) {
+    globalThis.jackal.ready.then(() => {
+      const code = globalThis.jackal.language;
+      if (code === 'en') return;
+      const extra = JSON.parse(origins) ?? [];
+      language = { code, origins: new Set([location.origin, new URL(site).origin, ...extra]) };
+      document.querySelectorAll('a[href]').forEach(carryLanguage);
+    });
+  }
   // Catalogs can insert actions after loading data or reuse a link for another item.
   new MutationObserver(records => {
     for (const record of records) {

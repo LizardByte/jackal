@@ -1,0 +1,24 @@
+{
+  "title": "Trail Ledger · A bilingual hiking journal",
+  "links": {
+    "examples": "Jackal examples",
+    "journal": "Explore the journal",
+    "entry": "Read a sample entry"
+  },
+  "hero": {
+    "eyebrow": "A bilingual hiking journal",
+    "title": "One trail.",
+    "accent": "Two languages.",
+    "description": "Switch between English and French to see how Jackal translates a field guide, including the number of notes below."
+  },
+  "route": {
+    "title": "Cedar Ridge",
+    "summary": "Follow the creek to the footbridge, then climb through the cedars to the lookout."
+  },
+  "notes": {
+    "title": "Field notes",
+    "summary": "Check the latest trail conditions before you set out.",
+    "total_one": "{{count}} note on this route.",
+    "total_other": "{{count}} notes on this route."
+  }
+}

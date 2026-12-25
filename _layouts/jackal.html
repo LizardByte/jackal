@@ -1,4 +1,6 @@
 <!doctype html>
+{% assign jackal_i18n = page.i18n %}
+{% if jackal_i18n == nil %}{% assign jackal_i18n = site.jackal.i18n.enabled %}{% endif %}
 {% assign jackal_product = page.product | default: site.jackal.product %}
 {% assign jackal_icon_style = jackal_product.icon_style | default: site.jackal.product.icon_style %}
 {% if site.jackal.search_mode == 'overlay' and site.jackal.search and page.layout != 'search' %}
@@ -25,16 +27,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% assign jackal_title = jackal_product.name | default: site.jackal.product.name | default: site.jackal.name | default: site.title %}
+    {% if jackal_i18n and page.title_i18n %}{% capture title_key %} data-i18n="{{ page.title_i18n | escape }}"{% endcapture %}{% endif %}
     {% if page.layout == 'landing' %}
-      <title>{{ page.title | default: jackal_title | escape }}</title>
+      <title{{ title_key }}>{{ page.title | default: jackal_title | escape }}</title>
     {% else %}
       {% assign separator = site.jackal.title_separator | default: ' · ' %}
-      <title>{% if page.title and page.title != jackal_title %}{{ page.title | escape }}{% unless site.jackal.append_site_title == false %}{{ separator | escape }}{{ jackal_title | escape }}{% endunless %}{% else %}{{ jackal_title | escape }}{% endif %}</title>
+      <title{{ title_key }}>{% if page.title and page.title != jackal_title %}{{ page.title | escape }}{% unless site.jackal.append_site_title == false %}{{ separator | escape }}{{ jackal_title | escape }}{% endunless %}{% else %}{{ jackal_title | escape }}{% endif %}</title>
     {% endif %}
     {% include jackal/head.html %}
   </head>
   <body{% if page.layout == 'product' %} class="jackal-product"{% endif %}>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main"{% if jackal_i18n %} data-i18n="jackal.skip"{% endif %}>Skip to content</a>
     {% unless jackal_icon_style == 'glyph' %}
       {% assign jackal_icons = jackal_product.icons | default: site.jackal.product.icons | default: 'jackal/landing/icons.html' %}
       {% include {{ jackal_icons }} %}
@@ -53,6 +56,7 @@
     {% if page.layout == 'minimal' %}
       <footer class="site-footer wrap">
         <a href="{% include jackal/url.html url='/' %}">{{ jackal_title | escape }}</a>
+        {% if jackal_i18n %}{% include jackal/language-select.html %}{% endif %}
         {% include jackal/edit.html %}
       </footer>
     {% else %}

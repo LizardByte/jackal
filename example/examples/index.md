@@ -11,6 +11,11 @@ sections:
     id: sample-sites
     title: Sample sites
     items:
+      - title: Language selection
+        description: A hiking guide with English and French text, including a note count rendered by JavaScript.
+        actions:
+          - label: Visit the bilingual example
+            url: /examples/localization/
       - title: Maple Makers
         description: A fictional community homepage with workshops, membership details, and its own navigation.
         actions:
