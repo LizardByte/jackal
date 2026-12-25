@@ -146,13 +146,19 @@ at its source. Jackal does not scan newly inserted text for English phrases.
 In the same file-based Crowdin project, add the theme and each site as
 [separate GitHub repositories](https://support.crowdin.com/github-integration/#working-with-multiple-repositories-within-one-project).
 Jackal's `crowdin.yml` maps shared strings to `/websites/jackal.json`.
-Copy the mapping into each site's `crowdin.yml`, change the source to
-`/_data/locales/en.json`, give the site a unique destination such as
-`/websites/sunshine.json`, and export to
-`/assets/locales/%two_letters_code%.json`. Keep the language mappings for
-regional variants. Add a mapping for any new regional ID before enabling
-it so filenames stay distinct. Publish the site again after merging
-translations. Shared translations ship with the theme version the site uses.
+Copy `crowdin.yml` to each site repository and adjust three fields.
+
+- Set `source` to `/_data/locales/en.json`.
+- Give `dest` a unique path such as `/websites/sunshine.json`.
+- Set `translation` to `/assets/locales/%two_letters_code%.%file_extension%`.
+
+Keep the `crowdin` and `l10n` labels for translation pull requests.
+Use the same `languages_mapping` in Jackal and each site so filenames
+match the language in the URL. For example, `?lng=pt-BR` selects
+`pt-BR.json`. Add a mapping for each new regional ID before enabling it.
+Jackal discovers new JSON files when the site builds. Publish the site
+again after merging translations. Shared translations ship with the theme
+version the site uses.
 
 To try both languages locally, build the example site and open
 `/examples/localization/` and `/examples/localization/?lng=fr`.
