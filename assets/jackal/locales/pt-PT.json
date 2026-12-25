@@ -1,0 +1,16 @@
+{
+  "skip": "Pular para o conteúdo",
+  "language": "IDIOMA",
+  "menu": "Menu",
+  "navigation": "Navegação principal",
+  "footer": "Footer navigation",
+  "home": "casa",
+  "edit": "Editar página",
+  "theme": {
+    "label": "Tema de cor",
+    "system": "SISTEMA",
+    "light": "Fino",
+    "dark": "Escuro",
+    "toggle": "Tema de cores: {{current}}. Alterne para {{next}}."
+  }
+}

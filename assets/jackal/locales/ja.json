@@ -1,0 +1,16 @@
+{
+  "skip": "コンテンツにスキップ",
+  "language": "言語",
+  "menu": "メニュー",
+  "navigation": "メインナビゲーション",
+  "footer": "Footer navigation",
+  "home": "ホーム",
+  "edit": "ページを編集",
+  "theme": {
+    "label": "カラーテーマ",
+    "system": "システム",
+    "light": "ライト",
+    "dark": "ダーク",
+    "toggle": "カラーテーマ： {{current}}。 {{next}} に切り替えます。"
+  }
+}

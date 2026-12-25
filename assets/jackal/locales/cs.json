@@ -1,0 +1,16 @@
+{
+  "skip": "Přeskočit na obsah",
+  "language": "Jazyk",
+  "menu": "Menu",
+  "navigation": "Hlavní navigace",
+  "footer": "Footer navigation",
+  "home": "domov",
+  "edit": "Upravit stránku",
+  "theme": {
+    "label": "Barevný motiv",
+    "system": "Systém",
+    "light": "Světlý",
+    "dark": "Tmavý",
+    "toggle": "Barevné téma: {{current}}. Přepněte na {{next}}."
+  }
+}

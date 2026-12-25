@@ -1,16 +1,16 @@
 {
-  "skip": "Aller au contenu",
+  "skip": "Passer au contenu",
   "language": "Langue",
   "menu": "Menu",
   "navigation": "Navigation principale",
-  "footer": "Navigation de pied de page",
-  "home": "accueil",
+  "footer": "Footer navigation",
+  "home": "maison",
   "edit": "Modifier la page",
   "theme": {
-    "label": "Thème de couleurs",
+    "label": "Thème de couleur",
     "system": "Système",
-    "light": "Clair",
+    "light": "Lumière",
     "dark": "Sombre",
-    "toggle": "Thème de couleurs actuel : {{current}}. Passer au thème {{next}}."
+    "toggle": "Thème de couleur : {{current}}. Passez à {{next}}."
   }
 }

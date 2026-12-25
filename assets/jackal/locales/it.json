@@ -1,0 +1,16 @@
+{
+  "skip": "Salta al contenuto",
+  "language": "Lingua",
+  "menu": "Menu",
+  "navigation": "Navigazione principale",
+  "footer": "Footer navigation",
+  "home": "home",
+  "edit": "Modifica pagina",
+  "theme": {
+    "label": "Colore tema",
+    "system": "Sistema",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "toggle": "Tema colore: {{current}}. Passa a {{next}}."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "skip": "İçeriğe atla",
+  "language": "Dil",
+  "menu": "Menü",
+  "navigation": "Ana gezinme menüsü",
+  "footer": "Altbilgi gezinme menüsü",
+  "home": "ana sayfa",
+  "edit": "Sayfayı düzenle",
+  "theme": {
+    "label": "Renk teması",
+    "system": "Sistem",
+    "light": "Işık",
+    "dark": "Karanlık",
+    "toggle": "Renk teması: {{current}}. {{next}}  adresine geçin."
+  }
+}
