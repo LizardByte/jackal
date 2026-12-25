@@ -402,6 +402,28 @@ on pages with tabs. All panel content remains readable without JavaScript.
   Jackal shows a disclosure and marks links as sponsored. Customize the
   disclosure with `jackal.affiliate_disclosure`.
 
+### Crowdin language picker
+
+Jackal styles the bottom-left language picker from
+[shared-web](https://github.com/LizardByte/shared-web/tree/master/examples/jekyll)
+using the site's surface, border, text and accent colors. It follows the
+theme switcher, including on landing pages.
+
+For a LizardByte site, load the shared-web bundle before the site's initializer.
+Use a published version in place of `latest` to pin the bundle.
+
+```yaml
+jackal:
+  scripts:
+    - https://cdn.jsdelivr.net/npm/@lizardbyte/shared-web@latest/dist/crowdin.js
+    - /assets/js/crowdin-init.js
+```
+
+In `assets/js/crowdin-init.js`, call `globalThis.initCrowdIn('LizardByte', 'jekyll');`.
+Sites migrating from Beautiful Jekyll Next can keep those two scripts and
+remove `crowdin-bootstrap-css.css`. Jackal makes no requests to Crowdin on
+its own.
+
 ### Analytics providers
 
 Configure only the providers the site uses. The existing GA4 setting is
