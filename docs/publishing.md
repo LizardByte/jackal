@@ -391,10 +391,13 @@ on pages with tabs. All panel content remains readable without JavaScript.
 - Set `jackal.social` to footer links with `label`, `url`, and an optional
   `icon`. Jackal includes Bluesky, Discord, Facebook, GitHub, Instagram, LinkedIn,
   Mastodon, Patreon, Reddit, RSS, X, and YouTube icons. Use a lowercase icon name
-  when the visible label differs from the platform name. Set `jackal.share: true`
-  for post sharing links site-wide, with `share: false` for individual posts.
-  Choose `bluesky`, `linkedin`, `email`, `facebook`, `reddit`, or `x` in
-  `jackal.share_platforms` or a page's `share_platforms` list.
+  when the visible label differs from the platform name. Social links are
+  centered on their own row, independent of the edit link and copyright notice.
+- Set `jackal.share: true` to show sharing links on posts. By default, Jackal
+  shows all six platforms in order — `bluesky`, `facebook`, `linkedin`, `reddit`,
+  `x` and `email`. Set `jackal.share_platforms` to choose a subset or a
+  different order. A post can override the list with `share_platforms` or
+  disable sharing with `share: false`.
 - Set `jackal.edit_url` to the repository's edit URL up to the branch name.
   Jackal appends the source file's path.
 - Set `mathjax: true` on pages using TeX math. MathJax loads on those pages.
@@ -506,7 +509,7 @@ to follow the site palette or explicitly choose another style.
 | `author` | For footer credit use `jackal.copyright`. Set `author` or `authors` on posts or in post defaults for bylines. |
 | `keywords`, `mobile-theme-col` | `jackal.keywords` as a YAML list and `jackal.theme_color` as a quoted color |
 | `social-network-links` | `jackal.social` entries with a label, full URL and optional icon. |
-| `share-links-active` | Enable `jackal.share` and list the enabled services in `jackal.share_platforms`. Use `x` for Twitter. |
+| `share-links-active` | Enable `jackal.share` for all services or limit them with `jackal.share_platforms`. Use `x` for Twitter. |
 | `date_format` | `jackal.date_format` |
 | `feed_show_excerpt`, `feed_show_tags` | `jackal.blog.show_excerpt`, `jackal.blog.show_tags` |
 | `excerpt_length` | `jackal.blog.excerpt_length` and `jackal.feed_excerpt_length` |

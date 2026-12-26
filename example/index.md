@@ -16,9 +16,8 @@ hero:
     - label: Explore examples
       url: /examples/
 sections:
-  - type: custom
+  - type: gallery
     id: sample-sites
-    template: site-previews.html
     data: demos
   - type: cards
     title: Inside the theme

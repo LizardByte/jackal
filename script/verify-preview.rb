@@ -55,7 +55,8 @@ pages.each do |path|
   require_fragment(html, 'class="umbrella"')
   require_fragment(html, %(src="#{baseurl}/assets/example/lizardbyte.svg"))
   require_fragment(html, 'href="https://app.lizardbyte.dev/support/"')
-  social = html[%r{<nav class="jackal-social".*?</nav>}m].to_s
+  social = html[%r{</div>\s*(<nav class="jackal-social".*?</nav>)\s*</footer>}m, 1]
+  abort "Expected a separate social row in the footer on #{path}" unless social
   %w[rss discord facebook github patreon reddit x youtube].each do |icon|
     require_fragment(social, %(href="#{baseurl}/assets/jackal/social.svg##{icon}"))
   end
@@ -81,9 +82,9 @@ require_fragment(home, 'class="client-grid jackal-section-cards"')
 require_fragment(home, %(href="#{baseurl}/#{post_path}"))
 require_fragment(home, %(href="#{baseurl}/examples/"))
 require_fragment(home, %(href="#{baseurl}/getting-started/"))
-require_fragment(home, 'class="site-previews"')
+abort "The homepage should use the theme styles" if home.match?(%r{href="[^"]*/assets/example/[^"]+\.css})
 %w[community product].each do |demo|
-  require_fragment(home, %(class="site-preview" href="#{baseurl}/examples/#{demo}/"))
+  require_fragment(home, %(class="jackal-gallery-link" href="#{baseurl}/examples/#{demo}/"))
 end
 
 about = read_page(site_dir, "about/index.html")
@@ -301,7 +302,7 @@ abort "Catalog JSON contains unexpected organizations" unless orgs.sort == %w[Ko
    assets/example/404.gif assets/example/sunshine.svg assets/example/koko.svg assets/example/themerr-icon.png
    assets/example/jackal.svg assets/example/catalog.js assets/example/maple-makers.css
    assets/example/trail-ledger.css assets/example/jackal-theme.jpg assets/jackal/search.js
-   assets/example/maple.svg assets/example/trail.svg assets/example/lizardbyte.svg assets/example/showcase.css
+   assets/example/maple.svg assets/example/trail.svg assets/example/lizardbyte.svg
    assets/example/workshop.svg assets/example/ridge.svg assets/example/field-note.md
    assets/jackal/clear-search.js assets/jackal/clear-search.css assets/jackal/lucide-init.js
    assets/example/maple-makers-preview.jpg assets/example/trail-ledger-preview.jpg assets/jackal/social.svg

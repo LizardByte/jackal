@@ -744,6 +744,9 @@
 .section-heading--split { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
 .section-heading--split > p { max-width: 24rem; color: var(--jackal-muted); font-size: .9rem; }
 .media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 3rem; }
+.media-grid:has(> .jackal-post-card:nth-child(2):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
 .media-category { position: relative; border-top: 1px solid var(--jackal-border); padding-top: 1.65rem; }
 .category-icon {
   display: grid;

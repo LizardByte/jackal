@@ -14,41 +14,11 @@
   font-family: Georgia, "Times New Roman", serif;
 }
 
-.jackal-product .jackal-hero {
-  padding-bottom: clamp(4rem, 10vw, 8rem);
-}
-
 .jackal-product .jackal-hero h1 {
-  font-size: clamp(2.8rem, 6.6vw, 5.85rem);
   font-weight: 500;
   letter-spacing: -.055em;
 }
 
 .jackal-hero__accent {
   font-style: italic;
-}
-
-.field-note {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
-  align-items: center;
-  gap: 2rem;
-  padding: clamp(1.25rem, 5vw, 4rem);
-  background: var(--jackal-accent-soft);
-  border-radius: 1.5rem;
-}
-
-.field-note p {
-  margin-bottom: 1rem;
-}
-
-.field-note pre {
-  margin: 0;
-  padding: 1.25rem;
-  background: var(--jackal-surface);
-  border-radius: .5rem;
-  box-shadow: 0 .5rem 2rem #142f2614;
-  overflow: auto;
-  font-size: .84rem;
-  line-height: 1.65;
 }

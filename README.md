@@ -254,7 +254,8 @@ Provide an inline `items` list or set `data: setup_steps` to read the list from
 
 - `cards` for features, linked projects, or platform downloads.
 - `gallery` for screenshots, with optional alternate images for dark mode.
-  Enable `lightbox: true` on a page for thumbnails and a keyboard-accessible viewer.
+  Give an image a `url` to link its preview and caption to another page.
+  Set `lightbox: true` on the page to open the thumbnails in a keyboard-accessible viewer instead.
   See [covers and screenshot galleries](docs/publishing.md#covers-and-screenshot-galleries)
   for full-width cover images, carousels and galleries loaded by JavaScript.
 - `carousel` for a browsable row of screenshots using the same image fields as `gallery`.

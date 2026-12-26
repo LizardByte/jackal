@@ -14,21 +14,12 @@ liquid:
 
 jackal:
   name: Jackal
-  styles:
-    - /assets/example/showcase.css
   feed: /feed.xml
   search: /search/
   search_mode: overlay
   tags: /tags/
   share: true
   share_image: /assets/example/jackal-theme.jpg
-  share_platforms:
-    - bluesky
-    - facebook
-    - linkedin
-    - reddit
-    - x
-    - email
   edit_url: https://github.com/LizardByte/jackal/edit/master/example/
   date_format: "%B %-d, %Y"
   blog:

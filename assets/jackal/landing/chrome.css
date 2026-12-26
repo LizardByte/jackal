@@ -168,7 +168,14 @@
 
 .menu-toggle { display: none; }
 
-.site-footer .jackal-social { display: flex; flex-wrap: wrap; gap: .45rem; }
+.site-footer .jackal-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  margin: 1.3rem auto 0;
+}
 .site-footer .jackal-social a.jackal-social-link {
   display: grid;
   place-items: center;
@@ -194,6 +201,7 @@
 .footer-top .brand { font-size: 1.5rem; }
 .footer-top > p, .footer-top .text-link { font-size: .77rem; color: var(--jackal-muted); }
 .footer-bottom { border-top: 1px solid var(--jackal-border); padding-top: 1.3rem; }
+.footer-bottom > a { font-size: .85rem; color: var(--jackal-muted); }
 .umbrella { display: flex; align-items: center; flex-shrink: 0; gap: .45rem; font-size: .78rem; }
 .umbrella a { display: block; }
 .umbrella img { width: 102px; height: 25px; object-fit: contain; }
@@ -293,6 +301,7 @@
 }
 
 @media (max-width: 680px) {
+  .footer-bottom, .footer-bottom nav { justify-content: center; }
   :where(:root:not([data-jackal-density="compact"])) .site-footer:not(.site-footer--inline) .footer-top {
     gap: .5rem 1rem;
   }
@@ -312,6 +321,7 @@
 
 @media (max-width: 30rem) {
   .site-header .header-action { display: none; }
+  .site-footer .jackal-social { max-width: 14rem; }
   .site-footer--inline .brand { gap: 5px; }
   .site-footer--inline .brand > img { width: 33px; height: 33px; }
 }

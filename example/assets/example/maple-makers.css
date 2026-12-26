@@ -9,19 +9,3 @@
   --jackal-button: var(--jackal-accent);
   --jackal-dot: #f15834;
 }
-
-.hero--illustrated h1 {
-  font-weight: 800;
-}
-
-.button, .client-card {
-  border-radius: .7rem;
-}
-
-#workshops .client-card {
-  border-top: .32rem solid var(--jackal-accent);
-}
-
-#workshops .client-card:nth-child(2) { border-top-color: #f15834; }
-#workshops .client-card:nth-child(3) { border-top-color: #f4b431; }
-#workshops strong { color: var(--jackal-accent); }
