@@ -3,6 +3,11 @@ source "https://rubygems.org"
 # The gemspec pins Jekyll for both site builds and consumers of the theme.
 gemspec
 
+# Pin upstream until a release supports Ruby 4.1 without the removed untyped data API.
+# https://github.com/eventmachine/eventmachine/issues/1032
+gem "eventmachine", "1.3.0.dev.1", git: "https://github.com/eventmachine/eventmachine.git",
+    ref: "e4f55083c576148e97c50cfdb6714b32eff224f6"
+
 gem "jekyll-paginate", "1.1.0"
 gem "jekyll-redirect-from", "0.17.0"
 gem "jekyll-sitemap", "1.4.0"
