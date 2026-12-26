@@ -391,8 +391,9 @@ on pages with tabs. All panel content remains readable without JavaScript.
 - Set `jackal.social` to footer links with `label`, `url`, and an optional
   `icon`. Jackal includes Bluesky, Discord, Facebook, GitHub, Instagram, LinkedIn,
   Mastodon, Patreon, Reddit, RSS, X, and YouTube icons. Use a lowercase icon name
-  when the visible label differs from the platform name. Social links are
-  centered on their own row, independent of the edit link and copyright notice.
+  when the visible label differs from the platform name. Footer navigation
+  stays centered with or without the edit link. Social links are centered
+  on a separate row.
 - Set `jackal.share: true` to show sharing links on posts. By default, Jackal
   shows all six platforms in order — `bluesky`, `facebook`, `linkedin`, `reddit`,
   `x` and `email`. Set `jackal.share_platforms` to choose a subset or a

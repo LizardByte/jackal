@@ -3,14 +3,11 @@
 require "digest"
 require "open3"
 
-SCRIPTS_TEMPLATE = "scripts.html"
-
 # Renovate's HTML manager pairs a cdnjs URL with the integrity attribute in the same tag.
 assets = {
   "font-awesome" => "head.html",
-  "i18next" => SCRIPTS_TEMPLATE,
-  "lucide" => SCRIPTS_TEMPLATE,
-  "mathjax" => SCRIPTS_TEMPLATE,
+  "lucide" => "scripts.html",
+  "mathjax" => "scripts.html",
 }
 
 assets.each do |library, file|

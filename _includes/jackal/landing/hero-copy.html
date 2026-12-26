@@ -9,46 +9,41 @@
 {%- elsif jackal_composition == 'centered' -%}
   {%- assign jackal_actions_class = 'intro-actions' -%}
 {%- endif -%}
-{% if jackal_hero.eyebrow or jackal_hero.eyebrow_i18n %}
+{% if jackal_hero.eyebrow %}
   <p class="eyebrow">
     {% case jackal_hero.marker %}
       {% when 'dot' %}<span class="accent-dot" aria-hidden="true"></span>
       {% when 'status' %}<span class="status-dot" aria-hidden="true"></span>
       {% when 'bars' %}<span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     {% endcase %}
-    {%- include jackal/text.html key=jackal_hero.eyebrow_i18n text=jackal_hero.eyebrow -%}
+    {{- jackal_hero.eyebrow | escape -}}
   </p>
 {% endif %}
 <h1 id="hero-title">
-  {%- assign hero_title = jackal_hero.title | default: page.title | default: site.title -%}
-  {%- include jackal/text.html key=jackal_hero.title_i18n text=hero_title multiline=true -%}
-  {%- if jackal_hero.accent or jackal_hero.accent_i18n -%}
+  {{- jackal_hero.title | default: page.title | default: site.title | escape | newline_to_br -}}
+  {%- if jackal_hero.accent -%}
     {%- if jackal_composition == 'centered' -%}
-      {{ ' ' }}<em>{% include jackal/text.html key=jackal_hero.accent_i18n text=jackal_hero.accent %}</em>
+      {{ ' ' }}<em>{{ jackal_hero.accent | escape }}</em>
     {%- else -%}
-      <br><span>{% include jackal/text.html key=jackal_hero.accent_i18n text=jackal_hero.accent %}</span>
+      <br><span>{{ jackal_hero.accent | escape }}</span>
     {%- endif -%}
   {%- endif -%}
 </h1>
-{% if jackal_hero.description or jackal_hero.description_i18n %}
-  <p class="{{ jackal_description_class }}">{% include jackal/text.html key=jackal_hero.description_i18n text=jackal_hero.description %}</p>
-{% endif %}
+{% if jackal_hero.description %}<p class="{{ jackal_description_class }}">{{ jackal_hero.description | escape }}</p>{% endif %}
 {% include jackal/actions.html actions=jackal_hero.actions class=jackal_actions_class
    primary=jackal_primary_class text=true hero=true composition=jackal_composition %}
-{% if jackal_hero.note or jackal_hero.note_i18n %}
+{% if jackal_hero.note %}
   <p class="{% if jackal_composition == 'devices' %}hero-footnote{% else %}development-note{% endif %}">
     {% if jackal_hero.note_check %}<span class="checkmark" aria-hidden="true">✓</span>{% endif %}
-    {% include jackal/text.html key=jackal_hero.note_i18n text=jackal_hero.note %}
-    {% if jackal_hero.note_detail or jackal_hero.note_detail_i18n %}
-      <span aria-hidden="true">·</span> {% include jackal/text.html key=jackal_hero.note_detail_i18n text=jackal_hero.note_detail %}
-    {% endif %}
+    {{ jackal_hero.note | escape }}
+    {% if jackal_hero.note_detail %}<span aria-hidden="true">·</span> {{ jackal_hero.note_detail | escape }}{% endif %}
   </p>
 {% endif %}
 {% if jackal_hero.highlights.size > 0 %}
   <ul class="platforms"{% if jackal_hero.highlights_label %} aria-label="{{ jackal_hero.highlights_label | escape }}"{% endif %}>
     {% for jackal_item in jackal_hero.highlights %}
       <li>{% if jackal_item.mark %}<span class="{{ jackal_item.mark | escape }}" aria-hidden="true"></span>{% endif %}
-        {% include jackal/text.html key=jackal_item.i18n text=jackal_item.label %}</li>
+        {{ jackal_item.label | escape }}</li>
     {% endfor %}
   </ul>
 {% endif %}

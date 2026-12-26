@@ -2,6 +2,6 @@
 {%- assign jackal_nav_current = page.url | relative_url | escape -%}
 <a href="{{ jackal_nav_url }}"{% if jackal_nav_url == jackal_nav_current %} aria-current="page"{% endif %}
    {% if include.link.repository_path %}data-repo-path="{{ include.link.repository_path | escape }}"{% endif %}>
-  {%- include jackal/text.html key=include.link.i18n text=include.link.label -%}
+  {{- include.link.label | escape -}}
   {%- if include.link.icon %} {% include jackal/landing/icon.html name=include.link.icon small=true %}{% endif -%}
 </a>

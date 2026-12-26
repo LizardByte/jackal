@@ -30,9 +30,7 @@
                {% if jackal_art.width and jackal_art.height %}
                  width="{{ jackal_art.width | escape }}" height="{{ jackal_art.height | escape }}"
                {% endif %}fetchpriority="high">
-          {% if jackal_art.caption or jackal_art.caption_i18n %}
-            <figcaption>{% include jackal/text.html key=jackal_art.caption_i18n text=jackal_art.caption %}</figcaption>
-          {% endif %}
+          {% if jackal_art.caption %}<figcaption>{{ jackal_art.caption | escape }}</figcaption>{% endif %}
         </figure>
       {% endif %}
     </section>

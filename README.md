@@ -122,14 +122,6 @@ read the same list from `_data/features.yml`.
 
 Set `hide_title: true` on a page that supplies its own heading.
 
-### JSON translations
-
-Jackal enables the language picker by default. Try the [example site in French](https://app.lizardbyte.dev/jackal/?lng=fr)
-to see the shared controls change. Page content stays in English until you
-[add your own translations](docs/localization.md). Set `jackal.i18n.enabled: false`
-to disable localization site-wide. A page can override either setting with
-`i18n: true` or `i18n: false` in its front matter.
-
 ### Shared components and branding
 
 Use the same layouts and navigation across sites. Each site chooses its own

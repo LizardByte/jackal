@@ -32,12 +32,11 @@ sections:
         actions:
           - label: Browse releases
             url: /catalog/
-      - title: Reach more readers
+      - title: Make the theme yours
         description: >-
-          Try the language menu in the header. Jackal translates shared controls and picks up your
-          own JSON files at build time.
+          See how a workshop and a trail journal use different layouts, artwork and calls to action.
         actions:
-          - label: Try the language menu
-            url: /getting-started/#try-the-language-menu
+          - label: Compare the designs
+            url: /2026-01-01-a-home-for-each-project/
 posts_title: From the blog
 ---

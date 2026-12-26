@@ -68,21 +68,18 @@ describes how to configure a logo, navigation, styles, and links to a parent sit
 
 {% include jackal/gallery.html items=site.data.demos label="Example layouts" %}
 
-## Try the language menu
+## Let readers share posts
 
-Choose a language at the top of this page or
-[try German]({{ '/getting-started/?lng=de#try-the-language-menu' | relative_url }}).
-These labels use the same translations as the theme controls.
+Add this to `_config.yml` to show all six sharing links at the end of each post.
+See them in the [Markdown showcase]({{ '/blog/markdown-showcase/' | relative_url }}).
 
-| Translation key | Current label |
-| --- | --- |
-| `jackal.edit` | <span data-i18n="jackal.edit">Edit page</span> |
-| `jackal.skip` | <span data-i18n="jackal.skip">Skip to content</span> |
-| `jackal.theme.label` | <span data-i18n="jackal.theme.label">Color theme</span> |
+```yaml
+jackal:
+  share: true
+```
 
-Jackal discovers language files each time the site builds. To translate your
-own content, [add your site’s JSON catalogs](https://github.com/LizardByte/jackal/blob/master/docs/localization.md).
-Set `i18n: false` on an individual page to hide its language menu.
+To offer fewer choices, list the platforms under `jackal.share_platforms`.
+To hide the links on one post, set `share: false` in its front matter.
 
 ## Build the site
 

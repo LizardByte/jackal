@@ -115,7 +115,7 @@ the two sites again.
 }
 ```
 
-{% include jackal/admonition.html type="note" title="Keep the useful defaults" body="Both pages inherit the language menu and LizardByte links. The sites can change their main navigation without repeating the footer in each file." %}
+{% include jackal/admonition.html type="note" title="Keep the useful defaults" body="Both pages inherit the theme switcher and LizardByte links. Each project can change its main navigation without repeating the footer in each file." %}
 
 ## Start with the closest example
 

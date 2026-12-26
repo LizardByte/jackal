@@ -41,8 +41,6 @@ Dir.glob(File.join(site_dir, "**", "*.{html,js,css}")).each do |file|
   end
 end
 
-catalogs = Dir.glob(File.join(site_dir, "assets/jackal/locales/*.json")).map { |file| File.basename(file, ".json") }
-abort "Missing shared language catalogs" if catalogs.empty?
 pages.each do |path|
   html = read_page(site_dir, path)
   abort "Expected one page title on #{path}" unless html.scan(%r{<title>[^<]+</title>}).size == 1
@@ -61,14 +59,9 @@ pages.each do |path|
     require_fragment(social, %(href="#{baseurl}/assets/jackal/social.svg##{icon}"))
   end
   require_fragment(social, 'href="https://github.com/LizardByte"')
-  require_fragment(html, %(src="#{baseurl}/assets/jackal/i18n.js?v=#{version}"))
-  require_fragment(html, "i18next.min.js")
-  abort "Expected one language menu on #{path}" unless html.scan("data-jackal-language").size == 1
-  picker = html[%r{<select data-jackal-language>.*?</select>}m].to_s
-  languages = picker.scan(/<option value="([^"]+)"/).flatten.sort
-  abort "Incomplete language menu on #{path}" unless languages == (catalogs + ["en"]).sort
-  catalogs.each { |id| require_fragment(picker, %(data-theme="#{baseurl}/assets/jackal/locales/#{id}.json?v=#{version}")) }
-  require_fragment(html, 'data-i18n="jackal.edit"')
+  meta = html[%r{<div class="footer-meta">(.*?)</div>}m, 1].to_s
+  require_fragment(meta, ">Edit page</a>")
+  require_fragment(meta, 'class="copyright"')
   public_path = path.delete_suffix(INDEX_FILE)
   require_fragment(html, %(rel="canonical" href="#{origin}#{baseurl}/#{public_path}"))
   require_fragment(html, %(href="#{baseurl}/feed.xml"))
