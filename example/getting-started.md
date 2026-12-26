@@ -36,6 +36,7 @@ you want to use, then run `bundle install`.
 ```ruby
 source "https://rubygems.org"
 gem "jekyll-theme-jackal", git: "https://github.com/LizardByte/jackal.git", ref: "YOUR_THEME_REF"
+gem "bigdecimal", "4.1.4"
 ```
 
 Select the theme in `_config.yml` and give your site a title.
