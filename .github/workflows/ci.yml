@@ -132,7 +132,6 @@ jobs:
         run: |
           bundle exec ruby script/test-dependencies.rb
           bundle exec ruby script/test-landing.rb
-          bundle exec ruby script/test-i18n.rb
           bundle exec ruby script/test-posts.rb
           bundle exec ruby script/test-post-summary.rb
           bundle exec ruby script/test-comments.rb

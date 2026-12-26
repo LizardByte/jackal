@@ -1,0 +1,13 @@
+---
+- alt: Maple Makers community homepage
+  caption: Maple Makers pairs an illustrated welcome with a workshop calendar.
+  width: 1120
+  height: 640
+  url: /examples/community/
+  src: /assets/example/maple-makers-preview.jpg
+- alt: Trail Ledger product homepage
+  caption: Trail Ledger puts the journal download and a sample entry first.
+  width: 1120
+  height: 640
+  url: /examples/product/
+  src: /assets/example/trail-ledger-preview.jpg

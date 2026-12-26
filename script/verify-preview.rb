@@ -50,7 +50,18 @@ pages.each do |path|
   require_fragment(html, 'class="wrap header-inner"')
   abort "Expected a single theme button in #{path}" unless html.scan('class="theme-toggle"').size == 1
   require_fragment(html, %(href="#{baseurl}/assets/jackal/jackal.css?v=#{version}"))
-  abort "Unexpected umbrella branding in #{path}" if html.include?('class="umbrella"')
+  require_fragment(html, 'class="umbrella"')
+  require_fragment(html, %(src="#{baseurl}/assets/example/lizardbyte.svg"))
+  require_fragment(html, 'href="https://app.lizardbyte.dev/support/"')
+  social = html[%r{</div>\s*(<nav class="jackal-social".*?</nav>)\s*</footer>}m, 1]
+  abort "Expected a separate social row in the footer on #{path}" unless social
+  %w[rss discord facebook github patreon reddit x youtube].each do |icon|
+    require_fragment(social, %(href="#{baseurl}/assets/jackal/social.svg##{icon}"))
+  end
+  require_fragment(social, 'href="https://github.com/LizardByte"')
+  meta = html[%r{<div class="footer-meta">(.*?)</div>}m, 1].to_s
+  require_fragment(meta, ">Edit page</a>")
+  require_fragment(meta, 'class="copyright"')
   public_path = path.delete_suffix(INDEX_FILE)
   require_fragment(html, %(rel="canonical" href="#{origin}#{baseurl}/#{public_path}"))
   require_fragment(html, %(href="#{baseurl}/feed.xml"))
@@ -64,8 +75,10 @@ require_fragment(home, 'class="client-grid jackal-section-cards"')
 require_fragment(home, %(href="#{baseurl}/#{post_path}"))
 require_fragment(home, %(href="#{baseurl}/examples/"))
 require_fragment(home, %(href="#{baseurl}/getting-started/"))
-require_fragment(home, %(href="#{baseurl}/assets/jackal/social.svg#github"))
-require_fragment(home, %(href="#{baseurl}/assets/jackal/social.svg#rss"))
+abort "The homepage should use the theme styles" if home.match?(%r{href="[^"]*/assets/example/[^"]+\.css})
+%w[community product].each do |demo|
+  require_fragment(home, %(class="jackal-gallery-link" href="#{baseurl}/examples/#{demo}/"))
+end
 
 about = read_page(site_dir, "about/index.html")
 require_fragment(about, "jackal-section--callout")
@@ -82,12 +95,6 @@ viewer = guide[/<dialog class="jackal-lightbox".*?<figure>(.*?)<\/figure>/m, 1].
 abort "Expected navigation beside the screenshot" unless viewer.match?(/data-previous.*?<img .*?data-next/m)
 abort "Lightbox loaded on a page without a gallery" if home.include?('lightbox.js')
 
-localized = read_page(site_dir, "examples/localization/index.html")
-require_fragment(localized, 'data-i18n="hero.title">One trail.</span>')
-require_fragment(localized, %(data-site="#{baseurl}/assets/locales/fr.json?v=#{version}"))
-require_fragment(localized, %(data-theme="#{baseurl}/assets/jackal/locales/fr.json?v=#{version}"))
-require_fragment(localized, %(src="#{baseurl}/assets/jackal/i18n.js?v=#{version}"))
-abort "Localization loaded by default" if home.include?("i18next.min.js")
 gallery = read_page(site_dir, "examples/index.html")
 %w[sunshine themerr koko].each do |project|
   require_fragment(gallery, %(href="https://#{project}.lizardbyte.dev/"))
@@ -109,11 +116,15 @@ abort "Carousel script loaded outside the gallery" if home.include?("carousel.js
 community = read_page(site_dir, "examples/community/index.html")
 require_fragment(community, %(href="#{baseurl}/assets/example/maple-makers.css?v=#{version}"))
 require_fragment(community, 'id="workshops"')
+require_fragment(community, 'id="visit"')
+require_fragment(community, %(src="#{baseurl}/assets/example/workshop.svg"))
 require_fragment(community, 'id="membership"')
 
 product = read_page(site_dir, "examples/product/index.html")
 require_fragment(product, %(href="#{baseurl}/assets/example/trail-ledger.css?v=#{version}"))
 require_fragment(product, 'class="jackal-faq"')
+require_fragment(product, %(src="#{baseurl}/assets/example/ridge.svg"))
+require_fragment(product, %(href="#{baseurl}/assets/example/field-note.md" download))
 require_fragment(product, %(href="#{baseurl}/#{showcase_path}"))
 
 multi_cover = read_page(site_dir, "#{post_path}index.html")
@@ -134,10 +145,12 @@ require_fragment(multi_cover, "<figcaption>Trail Ledger keeps route notes and fi
 showcase = read_page(site_dir, "#{showcase_path}index.html")
 %w[<blockquote> <table> <pre <sup].each { |fragment| require_fragment(showcase, fragment) }
 require_fragment(showcase, %(src="#{jackal_icon}"))
-require_fragment(showcase, %(property="og:image" content="#{origin}#{baseurl}/assets/example/jackal-theme.jpg"))
+require_fragment(showcase, %(property="og:image" content="#{origin}#{baseurl}/assets/example/trail-ledger-preview.jpg"))
 require_fragment(showcase, 'name="twitter:card" content="summary_large_image"')
 require_fragment(showcase, 'data-jackal-cover')
-require_fragment(showcase, %(src="#{baseurl}/assets/example/jackal-theme.jpg"))
+require_fragment(showcase, %(src="#{baseurl}/assets/example/ridge.svg"))
+require_fragment(showcase, 'role="tablist" aria-label="Route table"')
+require_fragment(showcase, %(href="#{baseurl}/assets/example/field-note.md"))
 abort "Single cover has navigation" if showcase.include?("data-carousel-controls")
 abort "Unexpected cover caption" if showcase.include?("jackal-cover-slide")
 require_fragment(showcase, "Jackal maintainers")
@@ -145,8 +158,12 @@ require_fragment(showcase, "Trail Ledger")
 require_fragment(showcase, " min read")
 require_fragment(showcase, %(href="#{baseurl}/tags/#markdown"))
 require_fragment(showcase, %(rel="prev" href="#{baseurl}/#{post_path}"))
-require_fragment(showcase, 'class="jackal-share"')
-require_fragment(showcase, %(href="#{baseurl}/assets/jackal/social.svg#bluesky"))
+[showcase, multi_cover].each do |article|
+  share = article[%r{<nav class="jackal-share".*?</nav>}m].to_s
+  %w[bluesky facebook linkedin reddit x email].each do |icon|
+    require_fragment(share, %(href="#{baseurl}/assets/jackal/social.svg##{icon}"))
+  end
+end
 require_fragment(showcase, 'data-code-dark="slate"')
 
 blog = read_page(site_dir, "blog/index.html")
@@ -164,15 +181,17 @@ if paginated
   older_posts = read_page(site_dir, "blog/page2/index.html")
   require_fragment(older_posts, %(rel="prev" href="#{baseurl}/blog/"))
   require_fragment(older_posts, "Page 2 of 2")
-  require_fragment(older_posts, %(href="#{baseurl}/#{post_path}"))
-  abort "Pagination repeated a newer post" if older_posts.include?(%(href="#{baseurl}/#{showcase_path}"))
+  older_cards = older_posts.scan(%r{<article class="jackal-post-card">.*?</article>}m)
+  abort "Expected one older post" unless older_cards.size == 1
+  require_fragment(older_cards.first, %(href="#{baseurl}/#{post_path}"))
+  abort "Pagination repeated a newer post" if older_cards.first.include?(%(href="#{baseurl}/#{showcase_path}"))
 else
   abort "Expected both posts on the first page" unless blog.scan('class="jackal-post-card"').size == 2
 end
 
 first_cover = paginated ? older_posts : blog
 require_fragment(first_cover, %(src="#{baseurl}/assets/example/maple-makers-preview.jpg"))
-require_fragment(first_cover, "<p>Give several sites a shared design and their own identities.</p>")
+require_fragment(first_cover, "<p>See how a neighborhood workshop and a trail journal use different layouts, palettes and navigation in a single Jekyll build.</p>")
 
 archive = read_page(site_dir, "tags/index.html")
 require_fragment(archive, 'id="markdown"')
@@ -276,6 +295,8 @@ abort "Catalog JSON contains unexpected organizations" unless orgs.sort == %w[Ko
    assets/example/404.gif assets/example/sunshine.svg assets/example/koko.svg assets/example/themerr-icon.png
    assets/example/jackal.svg assets/example/catalog.js assets/example/maple-makers.css
    assets/example/trail-ledger.css assets/example/jackal-theme.jpg assets/jackal/search.js
+   assets/example/maple.svg assets/example/trail.svg assets/example/lizardbyte.svg
+   assets/example/workshop.svg assets/example/ridge.svg assets/example/field-note.md
    assets/jackal/clear-search.js assets/jackal/clear-search.css assets/jackal/lucide-init.js
    assets/example/maple-makers-preview.jpg assets/example/trail-ledger-preview.jpg assets/jackal/social.svg
    assets/jackal/carousel.js assets/jackal/lightbox.js assets/jackal/lightbox.css assets/jackal/cover.css

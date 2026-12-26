@@ -119,6 +119,7 @@
 
 .jackal-section + .jackal-section { margin-top: clamp(3rem, 7vw, 6rem); }
 .jackal-section.section + .jackal-section.section { margin-top: 0; padding-top: 0; }
+.hero + .jackal-section.section:not(:has(> .section-heading--editorial)) { padding-top: 0; }
 .jackal-section-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .jackal-section h2 + .jackal-lede { margin-top: -0.6rem; }
 
@@ -177,6 +178,9 @@
 }
 
 .jackal-media figcaption, .jackal-meta { margin-top: 0.5rem; color: var(--jackal-muted); font-size: 0.9rem; }
+.jackal-gallery-link { min-width: 0; }
+.jackal-gallery-link figcaption { color: var(--jackal-accent); }
+.jackal-gallery-link:is(:hover, :focus-visible) img { border-color: var(--jackal-accent); }
 .jackal-faq details { max-width: 52rem; padding-block: 0.8rem; border-bottom: 1px solid var(--jackal-border); }
 .jackal-faq summary { font-weight: 700; }
 .jackal-faq details > div { margin-inline-start: 1.15rem; }
@@ -379,7 +383,11 @@ html:has(.jackal-search-dialog[open]) { overflow: hidden; }
   .jackal-error-image[src$=".gif" i] { display: none; }
 }
 .jackal-error h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 3rem); }
-.jackal-share a { display: inline-flex; align-items: center; gap: .35rem; }
+.jackal-share { border-top: 1px solid var(--jackal-border); padding-top: 1.25rem; }
+.jackal-share a { gap: .35rem; min-height: 2.75rem; padding: .5rem .75rem; }
+@media (max-width: 36rem) {
+  .jackal-share a { flex: 1 1 40%; }
+}
 
 @media (max-width: 46rem) {
   .jackal-hero--with-image { grid-template-columns: minmax(0, 1fr); }

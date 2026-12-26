@@ -11,11 +11,15 @@
                   {%- if section_type == 'callout' %} jackal-section--callout{% endif %}
                   {%- if include.callout %} jackal-section--named-callout{% endif %}"
            {% if jackal_section.id %}id="{{ jackal_section.id | escape }}"{% endif %}>
-    {% if include.landing %}<div class="section-heading--editorial">{% endif %}
-      {% if jackal_section.eyebrow %}<p class="eyebrow">{{ jackal_section.eyebrow | escape }}</p>{% endif %}
-      {% if jackal_section.title %}<h2>{{ jackal_section.title | escape }}</h2>{% endif %}
+    {% if jackal_section.eyebrow or jackal_section.title or jackal_section.description %}
+      {% if include.landing %}<div class="section-heading--editorial">{% endif %}
+      {% if include.landing and jackal_section.eyebrow %}<div>{% endif %}
+        {% if jackal_section.eyebrow %}<p class="eyebrow">{{ jackal_section.eyebrow | escape }}</p>{% endif %}
+        {% if jackal_section.title %}<h2>{{ jackal_section.title | escape }}</h2>{% endif %}
+      {% if include.landing and jackal_section.eyebrow %}</div>{% endif %}
       {% if jackal_section.description %}<p class="jackal-lede">{{ jackal_section.description | escape }}</p>{% endif %}
-    {% if include.landing %}</div>{% endif %}
+      {% if include.landing %}</div>{% endif %}
+    {% endif %}
     {% case section_type %}
       {% when 'cards' %}
         <div class="{% if include.landing %}client-grid jackal-section-cards{% else %}jackal-grid{% endif %}">
@@ -40,7 +44,11 @@
         {% else %}
           <div class="jackal-grid">
             {% for jackal_gallery_image in section_items %}
+              {% if jackal_gallery_image.url %}
+                <a class="jackal-gallery-link" href="{% include jackal/url.html url=jackal_gallery_image.url %}">
+              {% endif %}
               {% include jackal/media.html image=jackal_gallery_image %}
+              {% if jackal_gallery_image.url %}</a>{% endif %}
             {% endfor %}
           </div>
         {% endif %}

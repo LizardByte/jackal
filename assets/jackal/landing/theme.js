@@ -32,11 +32,7 @@
     if (select) select.value = mode;
     const toggle = document.querySelector('.theme-toggle');
     if (toggle) {
-      const t = document.querySelector('[data-jackal-language]') && globalThis.jackal?.t;
-      const label = t ? t('jackal.theme.toggle', {
-        current: t('jackal.theme.' + mode),
-        next: t('jackal.theme.' + nextMode()),
-      }) : `Color theme: ${modeLabels[mode]}. Switch to ${modeLabels[nextMode()]}.`;
+      const label = `Color theme: ${modeLabels[mode]}. Switch to ${modeLabels[nextMode()]}.`;
       toggle.dataset.mode = mode;
       toggle.querySelector('[data-theme-label]').textContent = label;
       toggle.title = label;
@@ -152,7 +148,6 @@
     }
     applyTheme();
     updateControls();
-    if (document.querySelector('[data-jackal-language]')) globalThis.jackal?.ready?.then(updateControls);
     system.addEventListener('change', applyTheme);
     setupMenu();
     setupDialogDismissal();

@@ -31,6 +31,8 @@ a [product page](example/examples/product.md),
 a [Markdown showcase](example/_posts/2026-01-02-markdown-showcase.md),
 and a filterable release catalog. The gallery links to the project sites directly.
 Example content and assets are separate from the theme package.
+The example footer uses the [LizardByte logo](https://github.com/LizardByte/.github/tree/master/branding/logos)
+by [BenDev9](https://github.com/BenDev9).
 
 For a PR, copy the preview command from the CI run summary or preview comment.
 It serves the files GitHub already built. See [Build and preview a Jackal site](docs/build-and-preview.md)
@@ -119,16 +121,6 @@ For a cards section, supply an inline `items` list or set `data: features` to
 read the same list from `_data/features.yml`.
 
 Set `hide_title: true` on a page that supplies its own heading.
-
-### JSON translations
-
-Localization is off by default. Set `jackal.i18n.enabled: true` in the site
-configuration, or set `i18n: true` on a single page. A page can also set
-`i18n: false` to opt out. Jackal renders English first and uses Crowdin's
-`?lng=fr` convention to select a published JSON translation.
-
-See [Localize a site](docs/localization.md) and the
-[bilingual example](example/examples/localization.html).
 
 ### Shared components and branding
 
@@ -254,7 +246,8 @@ Provide an inline `items` list or set `data: setup_steps` to read the list from
 
 - `cards` for features, linked projects, or platform downloads.
 - `gallery` for screenshots, with optional alternate images for dark mode.
-  Enable `lightbox: true` on a page for thumbnails and a keyboard-accessible viewer.
+  Give an image a `url` to link its preview and caption to another page.
+  Set `lightbox: true` on the page to open the thumbnails in a keyboard-accessible viewer instead.
   See [covers and screenshot galleries](docs/publishing.md#covers-and-screenshot-galleries)
   for full-width cover images, carousels and galleries loaded by JavaScript.
 - `carousel` for a browsable row of screenshots using the same image fields as `gallery`.

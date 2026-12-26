@@ -27,12 +27,11 @@ class Anchor {
   matches() { return this.action; }
   querySelector() { return null; }
   hasAttribute(name) { return Object.hasOwn(this, name); }
-  getAttribute(name) { return this[name]; }
   removeAttribute(name) { delete this[name]; }
   toggleAttribute(name, value) { this[name] = value; }
 }
 
-function scan(links, dataset = {}, jackal) {
+function scan(links, dataset = {}) {
   let observe;
   class MutationObserver {
     constructor(callback) { observe = callback; }
@@ -40,44 +39,14 @@ function scan(links, dataset = {}, jackal) {
   }
   const document = {
     body: { querySelectorAll: selector => selector === 'a[href]' ? links : links.filter(link => link.action) },
-    querySelectorAll: () => links,
     querySelector: () => ({ href: 'https://example.org/site/' }),
     currentScript: { dataset },
   };
   vm.runInNewContext(script, {
-    document, location, URL, MutationObserver, HTMLAnchorElement: Anchor, HTMLElement: Anchor, jackal,
+    document, location, URL, MutationObserver, HTMLAnchorElement: Anchor, HTMLElement: Anchor,
   });
   return target => observe([{ target, addedNodes: [] }]);
 }
-
-test('carry the selected language only to eligible local and participating links', async () => {
-  const local = new Anchor('https://example.org/page/?a=3#part');
-  const partner = new Anchor('https://partner.test/guide/');
-  const excluded = [
-    '#heading', 'https://example.org/file.zip', 'https://example.org/file.tar.gz', 'https://example.org/page?lng=de',
-    'https://other.test/', 'http://partner.test/', 'mailto:hello@example.org',
-  ].map(href => new Anchor(href));
-  excluded.push(Object.assign(new Anchor('https://example.org/archive'), { download: '' }));
-  const skip = new Anchor('https://example.org/skip');
-  skip.dataset.noI18n = '';
-  excluded.push(skip);
-  const original = excluded.map(link => link.href);
-  const jackal = { language: 'pt-BR', ready: Promise.resolve() };
-  const update = scan([local, partner, ...excluded], { origins: '["https://partner.test"]' }, jackal);
-  await jackal.ready;
-  assert.equal(local.href, 'https://example.org/page/?a=3&lng=pt-BR#part');
-  assert.equal(partner.href, 'https://partner.test/guide/?lng=pt-BR');
-  assert.deepEqual(excluded.map(link => link.href), original);
-  const dynamic = new Anchor('http://localhost:8080/new.html');
-  update(dynamic);
-  update(dynamic);
-  assert.equal(dynamic.href, 'http://localhost:8080/new.html?lng=pt-BR');
-  for (const path of ['v1.2/guide', 'v1.2/', 'article.en.HTM']) {
-    const link = new Anchor('https://example.org/' + path);
-    update(link);
-    assert.equal(link.href, 'https://example.org/' + path + '?lng=pt-BR');
-  }
-});
 
 test('new tabs apply to external web links independently of action arrows', () => {
   const prose = new Anchor('https://docs.example.org/');

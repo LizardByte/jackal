@@ -6,6 +6,11 @@ require "tmpdir"
 
 ENV["TZ"] = "UTC"
 
+def share_platforms(html)
+  share = html[%r{<nav class="jackal-share".*?</nav>}m].to_s
+  share.scan(%r{social\.svg#([a-z]+)"}).flatten
+end
+
 Dir.mktmpdir("jackal-posts") do |dir|
   posts = File.join(dir, "_posts")
   dest = File.join(dir, "_site")
@@ -26,6 +31,7 @@ Dir.mktmpdir("jackal-posts") do |dir|
     ---
     layout: post
     permalink: /quotes/
+    share: true
     ---
     Use `printf "hello" 'world'` to print a message. Keep `&quot;` literal.
   POST
@@ -33,6 +39,7 @@ Dir.mktmpdir("jackal-posts") do |dir|
     ---
     layout: release
     permalink: /release/
+    share: false
     thumbnail: /release.png
     author: {name: Taylor, twitter: "@taylor"}
     ---
@@ -103,6 +110,10 @@ Dir.mktmpdir("jackal-posts") do |dir|
   post = ->(slug) { File.read(File.join(dest, slug, "index.html")) }
   first = post.call("first")
   release = post.call("release")
+  abort "Sharing enabled without opting in" if first.include?('class="jackal-share"')
+  unless share_platforms(post.call("quotes")) == %w[bluesky facebook linkedin reddit x email]
+    abort "Expected all sharing platforms by default"
+  end
   summary = "This release fixes login."
   ['property="og:type" content="article"', 'property="article:published_time" content="2020-01-02',
    'name="author" content="Taylor"', 'name="twitter:creator" content="@taylor"',
@@ -149,6 +160,9 @@ Dir.mktmpdir("jackal-posts") do |dir|
     layout: post
     permalink: /news/
     subtitle: Weekly roundup
+    share_platforms:
+      - x
+      - email
     author: Alex
     last_updated: 2020-01-04
     tags: [news]
@@ -171,6 +185,7 @@ Dir.mktmpdir("jackal-posts") do |dir|
   POST
   config["jackal"] = {
     "tags" => "/tags/", "date_format" => "%Y/%m/%d",
+    "share" => true, "share_platforms" => %w[reddit bluesky],
     "share_image" => [{ "src" => "/site.jpg" }, { "src" => "/alternate.jpg" }],
     "blog" => { "show_authors" => true, "show_reading_time" => true, "show_read_more" => true,
                 "show_subtitle" => true, "show_excerpt" => false, "show_tags" => false }
@@ -183,6 +198,9 @@ Dir.mktmpdir("jackal-posts") do |dir|
   end
   abort "Legacy front matter produced a thumbnail" if blog.include?("legacy-")
   news = post.call("news")
+  abort "Site sharing list ignored" unless share_platforms(post.call("first")) == %w[reddit bluesky]
+  abort "Post sharing list ignored" unless share_platforms(news) == %w[x email]
+  abort "Post sharing opt-out ignored" if post.call("release").include?('class="jackal-share"')
   ["jackal-full-width", "1 min read", "github/stars/example/news", "/project/news.css?",
    'integrity="test-integrity" crossorigin="anonymous"'].each do |fragment|
     abort "Missing post detail #{fragment}" unless news.include?(fragment)

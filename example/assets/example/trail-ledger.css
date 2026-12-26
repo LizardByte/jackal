@@ -3,8 +3,22 @@
   --jackal-surface: light-dark(#fcfdf7, #232d20);
   --jackal-ink: light-dark(#253124, #edf3e8);
   --jackal-muted: light-dark(#52624e, #b9c8b4);
-  --jackal-accent: light-dark(#38634b, #a8d7b5);
+  --jackal-accent: light-dark(#1c624d, #a8d7b5);
   --jackal-accent-soft: light-dark(#dde8d7, #314b38);
   --jackal-border: light-dark(#cfddca, #42533d);
+  --jackal-button: var(--jackal-accent);
   --jackal-muted-surface: var(--jackal-accent-soft);
+}
+
+.jackal-product :is(h1, h2, h3), .brand {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.jackal-product .jackal-hero h1 {
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+
+.jackal-hero__accent {
+  font-style: italic;
 }

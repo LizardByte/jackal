@@ -3,7 +3,7 @@
 {% if share %}
   {% assign share_url = page.url | absolute_url | url_encode %}
   {% assign share_title = page.title | url_encode %}
-  {% assign default_platforms = 'bluesky,linkedin,email' | split: ',' %}
+  {% assign default_platforms = 'bluesky,facebook,linkedin,reddit,x,email' | split: ',' %}
   {% assign platforms = page.share_platforms | default: site.jackal.share_platforms | default: default_platforms %}
   <nav class="jackal-share" aria-label="Share this post">
     {% for platform in platforms %}
@@ -29,7 +29,9 @@
           {% capture href %}https://twitter.com/intent/tweet?url={{ share_url }}&text={{ share_title }}{% endcapture %}
       {% endcase %}
       {% if label %}
-        <a href="{{ href | escape }}">{% include jackal/social-icon.html name=platform %} {{ label }}</a>
+        <a class="button button-outline" href="{{ href | escape }}" data-jackal-arrow="false">
+          {% include jackal/social-icon.html name=platform %} {{ label }}
+        </a>
       {% endif %}
     {% endfor %}
   </nav>
