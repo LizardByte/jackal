@@ -466,7 +466,7 @@ jackal:
 ```
 
 In `assets/js/crowdin-init.js`, call `globalThis.initCrowdIn('LizardByte', 'jekyll');`.
-Sites migrating from an older setup can keep those two scripts and
+Sites migrating from Beautiful Jekyll Next can keep those two scripts and
 remove `crowdin-bootstrap-css.css`. Jackal makes no requests to Crowdin on
 its own.
 
@@ -492,7 +492,7 @@ Only production builds include the loader. Set `jackal.analytics: false`
 to disable every provider or `analytics: false` on a single page. For a
 migration, move the selected provider settings under `jackal` explicitly.
 
-## Migrating an existing Jekyll site
+## Moving a Beautiful Jekyll Next site
 
 ### 1. Preserve the public addresses
 
@@ -521,7 +521,7 @@ as in the [example project](#example-project-configuration).
 
 #### Navigation and branding
 
-| Previous setting | Jackal destination |
+| Beautiful Jekyll Next setting | Jackal destination |
 | --- | --- |
 | `navbar-links` | `jackal.nav` entries with `label` and `url`. Use `items` for a dropdown. A configured `jackal.product.nav` takes priority. |
 | `navbar-extra` | `jackal.navbar_extra`, a list of include filenames |
@@ -530,7 +530,7 @@ as in the [example project](#example-project-configuration).
 | `theme-switcher`, `theme-switcher-style` | `jackal.theme_switcher.enabled`, `jackal.theme_switcher.style` (`button` or `dropdown`) |
 | `page-col`, `text-col`, `link-col` | `background`, `text`, `accent` under `jackal.colors.light`. Move the `dark-` variants under `jackal.colors.dark`. |
 | `page-img`, `navbar-img`, `footer-img` | `page`, `navbar`, `footer` under `jackal.backgrounds` |
-| `pygments-theme-light`, `pygments-theme-dark` | `jackal.code.light`, `jackal.code.dark`. Keep the `pygments/` or `pygments-styles/` prefix for [bundled styles](#syntax-highlighting). |
+| `pygments-theme-light`, `pygments-theme-dark` | `jackal.code.light`, `jackal.code.dark`. Keep the `pygments/` or `pygments-styles/` prefix. |
 | `post_search` | Publish the [search page and index](#publishing-routes), set `jackal.search` and add a navigation link. Use `jackal.search_mode: overlay` for live search. |
 | `site-css`, `site-js` | `jackal.styles`, `jackal.scripts` |
 
@@ -540,9 +540,13 @@ under `jackal` to disable either behavior. There is no per-page equivalent
 of `nav-short`. Check any
 custom header or footer CSS against the [branding options](../README.md#branding-overrides).
 
+Jackal bundles the 79 [Pygments styles](#syntax-highlighting) from the two
+collections above. If you used `beautiful-jekyll-og`, omit that mode's setting
+to follow the site palette or explicitly choose another style.
+
 #### Metadata, blog and sharing
 
-| Previous setting | Jackal destination |
+| Beautiful Jekyll Next setting | Jackal destination |
 | --- | --- |
 | `language`, `title-on-all-pages` | Top-level `lang` and `jackal.append_site_title` |
 | `author` | For footer credit use `jackal.copyright`. Set `author` or `authors` on posts or in post defaults for bylines. |
@@ -645,7 +649,7 @@ skip the theme's `sitemap.xml` stub.
 Convert these settings in front matter, site defaults, and any generators
 that write pages. Jackal ignores the old keys.
 
-| Previous setting | Jackal |
+| Beautiful Jekyll Next | Jackal |
 | --- | --- |
 | `cover-img` | `cover` with paths or [image records](#covers-and-screenshot-galleries) |
 | `thumbnail-img`, `share-img` | `thumbnail`, `share_image` |

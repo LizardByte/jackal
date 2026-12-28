@@ -41,7 +41,7 @@ for the reusable workflow, GitHub Pages publishing, and generated catalogs.
 See [Publishing and migration](docs/publishing.md) for feeds, search, pagination,
 post metadata, opt-in integrations, and hooks for existing project pages.
 If you're switching themes, follow the
-[migration checklist](docs/publishing.md#migrating-an-existing-jekyll-site)
+[Beautiful Jekyll Next migration checklist](docs/publishing.md#moving-a-beautiful-jekyll-next-site)
 to map settings and test the site before switching publishing workflows.
 
 ## Use Jackal
