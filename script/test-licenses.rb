@@ -2,8 +2,16 @@
 
 require "jekyll"
 require "tmpdir"
+require "uri"
 
 LICENSES_PAGE = "licenses.html"
+
+def cdn_paths(html)
+  html.scan(/<(?:script|link)\b[^>]*?\s(?:src|href)="([^"]+)"/i).flatten.filter_map do |source|
+    url = URI.parse(source)
+    url.path if url.host&.casecmp?("cdnjs.cloudflare.com")
+  end
+end
 
 Dir.mktmpdir("jackal-licenses") do |dir|
   output = File.join(dir, "_site")
@@ -29,13 +37,14 @@ Dir.mktmpdir("jackal-licenses") do |dir|
   abort "Missing default introduction" unless html.include?("This site uses the")
   abort "Empty site section" if html.include?("Site dependencies")
   abort "Unconfigured comment provider" if html.match?(/Giscus|Utterances/)
-  abort "Licenses loaded an optional library" if html.include?("cdnjs.cloudflare.com")
+  abort "Licenses loaded an optional library" unless cdn_paths(html).empty?
   abort "Wrong Jekyll version" unless html.include?("<small>#{Jekyll::VERSION}</small>")
-  assets = File.read(File.join(output, "assets.html"))
+  paths = cdn_paths(File.read(File.join(output, "assets.html")))
   rows = html.scan(%r{<li>.*?</li>}m)
   libraries = { "lucide" => "Lucide", "font-awesome" => "Font Awesome Free CSS and fonts", "mathjax" => "MathJax" }
   libraries.each do |id, name|
-    version = assets[%r{cdnjs\.cloudflare\.com/ajax/libs/#{id}/([^/]+)/}, 1]
+    pattern = %r{\A/ajax/libs/#{id}/([^/]+)/}
+    version = paths.filter_map { |path| path[pattern, 1] }.first
     abort "Missing #{name} asset" unless version
     row = rows.find { |item| item.include?(">#{name}</a>") }
     abort "Wrong #{name} attribution" unless row&.include?("<small>#{version}</small>")
