@@ -3,13 +3,15 @@
 require "jekyll"
 require "tmpdir"
 
+LICENSES_PAGE = "licenses.html"
+
 Dir.mktmpdir("jackal-licenses") do |dir|
   output = File.join(dir, "_site")
   config = Jekyll.configuration(
     "source" => dir, "destination" => output, "quiet" => true,
     "theme" => "jekyll-theme-jackal", "baseurl" => "/project"
   )
-  File.write(File.join(dir, "licenses.html"), "---\nlayout: licenses\ntitle: Credits\n---\n")
+  File.write(File.join(dir, LICENSES_PAGE), "---\nlayout: licenses\ntitle: Credits\n---\n")
   File.write(File.join(dir, "assets.html"), <<~HTML)
     ---
     layout: page
@@ -20,7 +22,7 @@ Dir.mktmpdir("jackal-licenses") do |dir|
   HTML
   build = lambda do
     Jekyll::Site.new(config).process
-    File.read(File.join(output, "licenses.html"))
+    File.read(File.join(output, LICENSES_PAGE))
   end
 
   html = build.call
@@ -40,7 +42,7 @@ Dir.mktmpdir("jackal-licenses") do |dir|
   end
 
   Dir.mkdir(File.join(dir, "_data"))
-  File.write(File.join(dir, "licenses.html"), "<p>Our credits</p>", mode: "a")
+  File.write(File.join(dir, LICENSES_PAGE), "<p>Our credits</p>", mode: "a")
   File.write(File.join(dir, "_data/licenses.yml"), <<~YAML)
     lucide:
       name: Stale version
