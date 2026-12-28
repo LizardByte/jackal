@@ -228,7 +228,8 @@ Callouts in `home` and `product` sections keep their usual width and side gutter
   is centered by default. Set
   `show_posts: false` to hide the post list, or use `posts_title` and
   `posts_limit` to customize it.
-- `product` displays a branded hero, page content, and reusable sections.
+- `product` displays a branded hero, page content, and reusable sections. It uses
+  [Manrope](assets/jackal/fonts/OFL-Manrope.txt) for product pages.
 - `landing` provides a shared header, footer, theme switcher, and reusable styles
   for product landing pages.
 - `page` and `post` provide a reading layout. Use `blog` for a post index.
@@ -353,7 +354,8 @@ Build and compare the new output before changing a site's publishing workflow.
 
 ## License
 
-Jackal is available under the [MIT License](LICENSE). The example gallery uses
-the branding of the projects it showcases. The
-[example licenses page](https://app.lizardbyte.dev/jackal/licenses/) lists the
-build tools and optional external libraries, which have their own licenses.
+Jackal's original code, documentation, and assets use the [MIT License](LICENSE).
+The [bundled notices](docs/landing-notices.md) cover the third-party syntax
+styles, font, and brand glyphs. The
+[example licenses page](https://app.lizardbyte.dev/jackal/licenses/) lists
+dependencies and their licenses.

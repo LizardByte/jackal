@@ -4,13 +4,33 @@ theme:
     name: Bundler
     url: https://bundler.io/
     license: MIT
+  font-awesome-brands:
+    name: Font Awesome brand icons
+    url: https://github.com/LizardByte/jackal/blob/master/docs/landing-notices.md#brand-icons
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
   jekyll:
     name: Jekyll
     url: https://jekyllrb.com/
     license: MIT
+  manrope:
+    name: Manrope
+    url: https://github.com/googlefonts/manrope
+    license: OFL-1.1
+    license_url: /assets/jackal/fonts/OFL-Manrope.txt
+  pygments:
+    name: Pygments
+    url: https://pygments.org/docs/styles/
+    license: BSD-2-Clause
+    license_url: https://github.com/pygments/pygments/blob/master/LICENSE
+  pygments-styles:
+    name: Pygments Styles
+    url: https://pygments-styles.org/
+    license: BSD-3-Clause
+    license_url: https://github.com/lepture/pygments-styles/blob/main/LICENSE
 optional:
   font-awesome:
-    name: Font Awesome Free CSS and fonts
+    name: Font Awesome
     cdn: true
     url: https://fontawesome.com/
     license: MIT and OFL-1.1

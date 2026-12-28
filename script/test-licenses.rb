@@ -41,7 +41,7 @@ Dir.mktmpdir("jackal-licenses") do |dir|
   abort "Wrong Jekyll version" unless html.include?("<small>#{Jekyll::VERSION}</small>")
   paths = cdn_paths(File.read(File.join(output, "assets.html")))
   rows = html.scan(%r{<li>.*?</li>}m)
-  libraries = { "lucide" => "Lucide", "font-awesome" => "Font Awesome Free CSS and fonts", "mathjax" => "MathJax" }
+  libraries = { "lucide" => "Lucide", "font-awesome" => "Font Awesome", "mathjax" => "MathJax" }
   libraries.each do |id, name|
     pattern = %r{\A/ajax/libs/#{id}/([^/]+)/}
     version = paths.filter_map { |path| path[pattern, 1] }.first

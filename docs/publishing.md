@@ -103,7 +103,7 @@ permalink: /licenses/
 ```
 
 Page content replaces the default introduction. Jackal lists its build tools,
-then the external libraries it can load on individual pages.
+bundled resources, and optional libraries.
 The optional section includes comment providers configured for the site.
 Jackal reads the Lucide, Font Awesome and MathJax versions from the same
 [cdnjs tags](../_includes/jackal/cdn.html) that load those libraries.
@@ -216,30 +216,41 @@ The built-in choices are `default`, `ayu`, `slate`, `paper`, `midnight`,
 `contrast-light`, and `contrast-dark`. Unknown names fall back to `default`,
 which follows the site palette.
 
-Existing `pygments/` and `pygments-styles/` settings are
-[aliases](../_data/jackal/code_themes.yml) for the closest built-in palettes.
+The gem also includes [79 Pygments styles](../_data/jackal/code_themes.yml).
+Use the full name, including the `pygments/` or `pygments-styles/` prefix.
 
 ```yaml
 jackal:
   code:
-    light: ayu
-    dark: midnight
+    light: pygments-styles/ayu-light
+    dark: pygments-styles/ayu-dark
 ```
 
+| Ayu Light | Ayu Dark |
+| --- | --- |
+| ![C++ code in Ayu Light](syntax/ayu-light.png) | ![C++ code in Ayu Dark](syntax/ayu-dark.png) |
+
 Override either mode in a page or post's front matter. With the site settings
-above, this page keeps `ayu` in light mode and uses `contrast-light` in dark mode.
+above, this page keeps Ayu Light and uses black and white in dark mode.
 
 ```yaml
 ---
 code:
-  dark: contrast-light
+  dark: pygments/bw
 ---
 ```
 
-Site and page stylesheets load afterward. Override the
-`--jackal-code-background`, `--jackal-code-text`, `--jackal-code-keyword`,
-`--jackal-code-literal`, and `--jackal-code-comment` variables to supply a custom
-palette.
+Jekyll inlines only the selected Pygments styles on pages with highlighted
+blocks. Selecting the same style twice emits it once. Styles without a base
+text color use dark text on their light backgrounds. Site and page stylesheets
+load afterward, so a rule like `.highlight .mf` can override numeric literals.
+
+The bundled [Pygments](https://pygments.org/docs/styles/) and
+[Pygments Styles](https://pygments-styles.org/) collections have separate terms.
+Jackal includes their [license notices](../_includes/jackal/code-themes/LICENSE).
+Some foreground colors differ from the originals to improve contrast.
+For example, Vim uses a lighter blue for comments, headings, and prompts on
+black. Everforest Light line numbers inherit the code block's text color.
 
 ## Covers and screenshot galleries
 
@@ -516,7 +527,7 @@ as in the [example project](#example-project-configuration).
 | `theme-switcher`, `theme-switcher-style` | `jackal.theme_switcher.enabled`, `jackal.theme_switcher.style` (`button` or `dropdown`) |
 | `page-col`, `text-col`, `link-col` | `background`, `text`, `accent` under `jackal.colors.light`. Move the `dark-` variants under `jackal.colors.dark`. |
 | `page-img`, `navbar-img`, `footer-img` | `page`, `navbar`, `footer` under `jackal.backgrounds` |
-| `pygments-theme-light`, `pygments-theme-dark` | `jackal.code.light`, `jackal.code.dark`. Choose a [built-in palette](#syntax-highlighting). |
+| `pygments-theme-light`, `pygments-theme-dark` | `jackal.code.light`, `jackal.code.dark`. Keep the `pygments/` or `pygments-styles/` prefix for [bundled styles](#syntax-highlighting). |
 | `post_search` | Publish the [search page and index](#publishing-routes), set `jackal.search` and add a navigation link. Use `jackal.search_mode: overlay` for live search. |
 | `site-css`, `site-js` | `jackal.styles`, `jackal.scripts` |
 
@@ -585,8 +596,8 @@ jackal:
     logo: /assets/mark.svg
     palette: forest
   code:
-    light: ayu
-    dark: midnight
+    light: pygments-styles/ayu-light
+    dark: pygments-styles/ayu-dark
   search: /search/
   search_mode: overlay
   umbrella:

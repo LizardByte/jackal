@@ -10,11 +10,9 @@
 {% if page.layout == 'catalog' or content contains 'type="search"' or content contains "type='search'" %}
   {% assign jackal_has_search = true %}
 {% endif %}
-{% assign jackal_code_light = page.code.light | default: site.jackal.code.light | default: 'default' %}
-{% assign jackal_code_dark = page.code.dark | default: site.jackal.code.dark | default: 'default' %}
-{% assign jackal_code_light = site.data.jackal.code_themes[jackal_code_light] | default: jackal_code_light %}
-{% assign jackal_code_dark = site.data.jackal.code_themes[jackal_code_dark] | default: jackal_code_dark %}
-{% assign code_themes = 'default,ayu,slate,paper,midnight,contrast-light,contrast-dark' | split: ',' %}
+{% assign jackal_code_light = page.code.light | default: site.jackal.code.light %}
+{% assign jackal_code_dark = page.code.dark | default: site.jackal.code.dark %}
+{% assign code_themes = 'ayu,slate,paper,midnight,contrast-light,contrast-dark' | split: ',' | concat: site.data.jackal.code_themes %}
 {% unless code_themes contains jackal_code_light %}{% assign jackal_code_light = 'default' %}{% endunless %}
 {% unless code_themes contains jackal_code_dark %}{% assign jackal_code_dark = 'default' %}{% endunless %}
 <html lang="{{ page.lang | default: site.lang | default: 'en' | escape }}"

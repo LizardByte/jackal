@@ -6,10 +6,10 @@ Gem::Specification.new do |spec|
   spec.authors = ["LizardByte"]
   spec.summary = "A shared Jekyll theme for organizations and their project sites."
   spec.homepage = "https://github.com/LizardByte/jackal"
-  spec.license = "MIT"
+  spec.licenses = %w[MIT BSD-2-Clause BSD-3-Clause CC-BY-4.0 OFL-1.1]
   spec.files = Dir.chdir(__dir__) do
     Dir.glob("{_data,_layouts,_includes,assets}/**/*").select { |path| File.file?(path) } +
-      %w[README.md LICENSE docs/publishing.md]
+      %w[README.md LICENSE docs/landing-notices.md docs/publishing.md]
   end
   spec.required_ruby_version = ">= 2.7"
   spec.add_runtime_dependency "jekyll", "4.4.1"

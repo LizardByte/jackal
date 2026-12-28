@@ -6,6 +6,14 @@
 @layer foundation {
   .jackal-icon, [data-lucide] { width: 1em; height: 1em; vertical-align: -.1em; }
 
+  @font-face {
+  font-family: Manrope;
+  src: url("./fonts/manrope.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
   :root {
     color-scheme: light dark;
     --jackal-paper: light-dark(#f7f5ee, #171715);
@@ -34,7 +42,7 @@
     --jackal-dot-ring: var(--jackal-accent-soft);
     --jackal-landing-width: 78rem;
     --jackal-landing-gutter: 2rem;
-    font-family: system-ui, sans-serif;
+    font-family: Manrope, system-ui, sans-serif;
     color: var(--jackal-ink);
     background: var(--jackal-paper);
   }
@@ -148,7 +156,7 @@
   }
 
   :root[data-jackal-type="editorial"] {
-  font-family: system-ui, sans-serif;
+  font-family: Manrope, sans-serif;
   font-synthesis: none;
 }
 
