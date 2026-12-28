@@ -7,7 +7,7 @@ gemspec
 # https://github.com/eventmachine/eventmachine/issues/1032
 # TODO: Remove this pin once we upgrade to a Jekyll release that no longer depends on EventMachine.
 # https://github.com/jekyll/jekyll/pull/10108
-gem "eventmachine", "1.3.0.dev.1", git: "https://github.com/eventmachine/eventmachine.git",
+gem "eventmachine", "v1.2.7", git: "https://github.com/eventmachine/eventmachine.git",
     ref: "e4f55083c576148e97c50cfdb6714b32eff224f6"
 
 gem "jekyll-paginate", "1.1.0"
