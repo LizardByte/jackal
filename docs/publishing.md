@@ -105,8 +105,10 @@ permalink: /licenses/
 Page content replaces the default introduction. Jackal lists its build tools,
 bundled resources, and optional libraries.
 The optional section includes comment providers configured for the site.
-Jackal reads the Lucide, Font Awesome and MathJax versions from the same
-[cdnjs tags](../_includes/jackal/cdn.html) that load those libraries.
+Jackal lists the pinned Lucide, Font Awesome, and MathJax versions from
+[its license data](../_data/jackal/licenses.yml). Renovate updates each version
+alongside its [cdnjs tag and integrity hash](../_includes/jackal/cdn.html).
+Jackal uses the running Jekyll version for the Jekyll entry.
 
 Add site dependencies to [`_data/licenses.yml`](../example/_data/licenses.yml)
 as a mapping keyed by dependency ID. For example, a site that enables pagination

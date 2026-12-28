@@ -11,11 +11,6 @@
         {% unless site.jackal[item.provider].repo %}{% continue %}{% endunless %}
       {% elsif key == 'jekyll' %}
         {% assign version = jekyll.version %}
-      {% elsif item.cdn %}
-        {% comment %}Read the pinned version without loading the library on this page.{% endcomment %}
-        {% capture tag %}{% include jackal/cdn.html library=key %}{% endcapture %}
-        {% assign prefix = '/ajax/libs/' | append: key | append: '/' %}
-        {% assign version = tag | split: prefix | last | split: '/' | first %}
       {% endif %}
       {% assign has_entries = true %}
       <li>

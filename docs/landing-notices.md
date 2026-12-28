@@ -15,7 +15,7 @@ SIL Open Font License 1.1.
 ## Brand icons
 
 The brand glyphs in [the social sprite](../assets/jackal/social.svg) are from
-[Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/tree/7.3.1),
+[Font Awesome](https://github.com/FortAwesome/Font-Awesome),
 copyright Fonticons, Inc., and licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their paths are
 unchanged and packaged as SVG symbols.
