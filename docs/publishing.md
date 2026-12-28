@@ -108,7 +108,9 @@ The optional section includes comment providers configured for the site.
 Jackal lists the pinned Lucide, Font Awesome, and MathJax versions from
 [its license data](../_data/jackal/licenses.yml). Renovate updates each version
 alongside its [cdnjs tag and integrity hash](../_includes/jackal/cdn.html).
-Jackal uses the running Jekyll version for the Jekyll entry.
+The Font Awesome entry covers the bundled brand icons and optional CDN files.
+Its version is the CDN release. Jackal uses the running Jekyll version for
+the Jekyll entry.
 
 Add site dependencies to [`_data/licenses.yml`](../example/_data/licenses.yml)
 as a mapping keyed by dependency ID. For example, a site that enables pagination

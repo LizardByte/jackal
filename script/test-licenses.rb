@@ -46,8 +46,9 @@ Dir.mktmpdir("jackal-licenses") do |dir|
     pattern = %r{\A/ajax/libs/#{id}/([^/]+)/}
     version = paths.filter_map { |path| path[pattern, 1] }.first
     abort "Missing #{name} asset" unless version
-    row = rows.find { |item| item.include?(">#{name}</a>") }
-    abort "Wrong #{name} attribution" unless row&.include?("<small>#{version}</small>")
+    matches = rows.select { |item| item.include?(">#{name}</a>") }
+    abort "Expected one #{name} attribution" unless matches.one?
+    abort "Wrong #{name} attribution" unless matches.first.include?("<small>#{version}</small>")
   end
 
   Dir.mkdir(File.join(dir, "_data"))

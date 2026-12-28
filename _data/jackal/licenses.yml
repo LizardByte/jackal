@@ -4,11 +4,13 @@ theme:
     name: Bundler
     url: https://bundler.io/
     license: MIT
-  font-awesome-brands:
-    name: Font Awesome brand icons
-    url: https://github.com/LizardByte/jackal/blob/master/docs/landing-notices.md#brand-icons
-    license: CC BY 4.0
-    license_url: https://creativecommons.org/licenses/by/4.0/
+  font-awesome:
+    name: Font Awesome
+    # renovate: datasource=cdnjs depName=font-awesome packageName=font-awesome/css/all.min.css versioning=semver
+    version: '7.3.1'
+    url: https://fontawesome.com/
+    license: CC BY 4.0, MIT and OFL-1.1
+    license_url: https://fontawesome.com/license/free
   jekyll:
     name: Jekyll
     url: https://jekyllrb.com/
@@ -29,13 +31,6 @@ theme:
     license: BSD-3-Clause
     license_url: https://github.com/lepture/pygments-styles/blob/main/LICENSE
 optional:
-  font-awesome:
-    name: Font Awesome
-    # renovate: datasource=cdnjs depName=font-awesome packageName=font-awesome/css/all.min.css versioning=semver
-    version: '7.3.1'
-    url: https://fontawesome.com/
-    license: MIT and OFL-1.1
-    license_url: https://fontawesome.com/license/free
   giscus:
     name: Giscus
     provider: giscus
