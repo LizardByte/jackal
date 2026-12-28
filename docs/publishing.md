@@ -12,6 +12,7 @@ permalink, plus a title for HTML pages. See the working files in the [example si
 | `search-index.json` | `search-index` | `/search-index.json` | `jackal.search_index` for custom URLs |
 | `search.html`       | `search`       | `/search/`           | `jackal.search: /search/`             |
 | `tags.html`         | `tags`         | `/tags/`             | `jackal.tags: /tags/`                 |
+| `licenses.md`       | `licenses`     | `/licenses/`         | Optional `_data/licenses.yml`         |
 | `404.html`          | `404`          | `/404.html`          | Excluded from search and sitemap      |
 
 The `404` layout accepts an optional `image` URL or site-relative path and
@@ -87,6 +88,43 @@ For pagination, enable `jekyll-paginate` under `plugins` and put the blog layout
 in `blog/index.html`. The example uses `paginate: 10` and
 `paginate_path: /blog/page:num/` in `_config.yml`. Adjust `paginate` to change
 the number of posts on each page. Without the plugin all posts remain accessible.
+
+## Licenses and attributions
+
+Create [a licenses page](../example/licenses.md) and link to its permalink
+from `jackal.footer`. The page works with just this front matter.
+
+```yaml
+---
+layout: licenses
+title: Licenses & Attributions
+permalink: /licenses/
+---
+```
+
+Page content replaces the default introduction. Jackal lists its bundled
+resources and build tools, then the libraries it can load on individual pages.
+The optional section includes comment providers configured for the site.
+Jackal reads the Lucide, Font Awesome and MathJax versions from the same
+[cdnjs tags](../_includes/jackal/cdn.html) that load those libraries.
+
+Add site dependencies to [`_data/licenses.yml`](../example/_data/licenses.yml)
+as a mapping keyed by dependency ID. For example, a site that enables pagination
+can credit the plugin it uses.
+
+```yaml
+---
+jekyll-paginate:
+  name: Jekyll Paginate
+  url: https://github.com/jekyll/jekyll-paginate
+  license: MIT
+```
+
+Each entry accepts an optional quoted `version` and `license_url`. Local URLs
+respect `baseurl`. The layout skips IDs already in [Jackal's catalog](../_data/jackal/licenses.yml)
+so an old site entry cannot replace a theme version. Remove those entries and
+their Renovate annotations when migrating. The site section appears only when
+there are additional credits.
 
 ## Standalone pages and navigation
 

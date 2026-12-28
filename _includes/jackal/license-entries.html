@@ -1,0 +1,35 @@
+{% capture rows %}
+  {% for entry in include.entries %}
+    {% assign key = entry[0] %}
+    {% assign item = entry[1] %}
+    {% assign version = item.version %}
+    {% if include.local %}
+      {% if site.data.jackal.licenses.theme[key] or site.data.jackal.licenses.optional[key] %}{% continue %}{% endif %}
+    {% elsif item.provider %}
+      {% unless site.jackal[item.provider].repo %}{% continue %}{% endunless %}
+    {% elsif key == 'jekyll' %}
+      {% assign version = jekyll.version %}
+    {% elsif item.cdn %}
+      {% comment %}Read the pinned version without loading the library on this page.{% endcomment %}
+      {% capture tag %}{% include jackal/cdn.html library=key %}{% endcapture %}
+      {% assign prefix = '/ajax/libs/' | append: key | append: '/' %}
+      {% assign version = tag | split: prefix | last | split: '/' | first %}
+    {% endif %}
+    <li>
+      <span>
+        <a href="{% include jackal/url.html url=item.url %}">{{ item.name | escape }}</a>
+        {% if version %}<small>{{ version | escape }}</small>{% endif %}
+      </span>
+      {% if item.license_url %}
+        <a href="{% include jackal/url.html url=item.license_url %}">{{ item.license | escape }}</a>
+      {% else %}
+        <span>{{ item.license | escape }}</span>
+      {% endif %}
+    </li>
+  {% endfor %}
+{% endcapture %}
+{% assign rows = rows | strip %}
+{% unless rows == empty %}
+  <h2>{{ include.title | escape }}</h2>
+  <ul class="jackal-licenses" translate="no">{{ rows }}</ul>
+{% endunless %}

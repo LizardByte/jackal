@@ -1,0 +1,15 @@
+{%- comment -%}Keep each URL and integrity hash together for Renovate's HTML manager.{%- endcomment -%}
+{%- case include.library -%}
+  {%- when 'font-awesome' -%}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+          integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+          crossorigin="anonymous">
+  {%- when 'lucide' -%}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.96.0/lucide.min.js"
+            integrity="sha512-DBkEhPMBboG/og8w5XuJkzi9OuKKwrRW+AyNw6rEh6NKjgzX4QDu7z53bqr9hyAUBMo1e04ellPN3HCGA+E98Q=="
+            crossorigin="anonymous" defer></script>
+  {%- when 'mathjax' -%}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/4.1.3/tex-mml-chtml.min.js"
+            integrity="sha512-dIA8zPW3e858jn06fyN+BsrCjFQW/NTVR6j9HblR6b26+0m9DTH/mTE2b0z57xkHSrVC4R1RwmmN3edTsfi6Mg=="
+            crossorigin="anonymous" defer></script>
+{%- endcase -%}

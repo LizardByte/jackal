@@ -21,7 +21,7 @@ end
 post_path = "2026-01-01-a-home-for-each-project/"
 showcase_path = "blog/markdown-showcase/"
 pages = [INDEX_FILE] + %w[catalog/index.html
-           blog/index.html about/index.html getting-started/index.html examples/index.html
+           blog/index.html about/index.html licenses/index.html getting-started/index.html examples/index.html
            examples/community/index.html examples/product/index.html
            search/index.html tags/index.html 404.html] + ["#{post_path}index.html", "#{showcase_path}index.html"]
 
@@ -53,6 +53,7 @@ pages.each do |path|
   require_fragment(html, 'class="umbrella"')
   require_fragment(html, %(src="#{baseurl}/assets/example/lizardbyte.svg"))
   require_fragment(html, 'href="https://app.lizardbyte.dev/support/"')
+  require_fragment(html, %(href="#{baseurl}/licenses/"))
   social = html[%r{</div>\s*(<nav class="jackal-social".*?</nav>)\s*</footer>}m, 1]
   abort "Expected a separate social row in the footer on #{path}" unless social
   %w[rss discord facebook github patreon reddit x youtube].each do |icon|
@@ -85,6 +86,10 @@ require_fragment(about, "jackal-section--callout")
 require_fragment(about, "jackal-section--named-callout")
 require_fragment(about, "Try Jackal on your site")
 require_fragment(about, %(href="#{baseurl}/getting-started/">Read the setup guide))
+licenses = read_page(site_dir, "licenses/index.html")
+require_fragment(licenses, %(href="#{baseurl}/assets/jackal/fonts/OFL-Manrope.txt"))
+require_fragment(licenses, %(href="#{baseurl}/assets/jackal/landing/AGPL-3.0.txt"))
+require_fragment(licenses, "Jekyll Paginate")
 guide = read_page(site_dir, "getting-started/index.html")
 abort "Callout leaked onto an unrelated page" if guide.include?("Try Jackal on your site")
 require_fragment(guide, 'data-jackal-gallery="Example layouts"')
@@ -292,6 +297,7 @@ abort "Catalog JSON contains unexpected organizations" unless orgs.sort == %w[Ko
 
 %w[assets/jackal/jackal.css assets/jackal/components.css assets/jackal/landing/theme.js assets/jackal/landing.css
    assets/jackal/landing/chrome.css assets/jackal/landing/sections.css assets/jackal/fonts/manrope.woff2
+   assets/jackal/landing/AGPL-3.0.txt assets/jackal/fonts/OFL-Manrope.txt
    assets/example/404.gif assets/example/sunshine.svg assets/example/koko.svg assets/example/themerr-icon.png
    assets/example/jackal.svg assets/example/catalog.js assets/example/maple-makers.css
    assets/example/trail-ledger.css assets/example/jackal-theme.jpg assets/jackal/search.js

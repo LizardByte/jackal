@@ -1,0 +1,60 @@
+---
+theme:
+  beautiful-jekyll:
+    name: Beautiful Jekyll Next code themes
+    url: https://github.com/LizardByte/beautiful-jekyll-next/
+    license: MIT
+    license_url: https://github.com/LizardByte/jackal/blob/master/_includes/jackal/code-themes/LICENSE
+  bundler:
+    name: Bundler
+    url: https://bundler.io/
+    license: MIT
+  font-awesome-brands:
+    name: Font Awesome Free social icons
+    url: https://github.com/LizardByte/jackal/blob/master/docs/landing-notices.md#brand-icons
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+  landing-styles:
+    name: Jackal landing styles
+    url: https://github.com/LizardByte/jackal/blob/master/docs/landing-notices.md
+    license: AGPL-3.0-only
+    license_url: /assets/jackal/landing/AGPL-3.0.txt
+  jekyll:
+    name: Jekyll
+    url: https://jekyllrb.com/
+    license: MIT
+  manrope:
+    name: Manrope
+    url: https://github.com/googlefonts/manrope
+    license: OFL-1.1
+    license_url: /assets/jackal/fonts/OFL-Manrope.txt
+optional:
+  font-awesome:
+    name: Font Awesome Free CSS and fonts
+    cdn: true
+    url: https://fontawesome.com/
+    license: MIT and OFL-1.1
+    license_url: https://fontawesome.com/license/free
+  giscus:
+    name: Giscus
+    provider: giscus
+    url: https://giscus.app/
+    license: MIT
+    license_url: https://github.com/giscus/giscus/blob/main/LICENSE
+  lucide:
+    name: Lucide
+    cdn: true
+    url: https://lucide.dev/
+    license: ISC and MIT
+    license_url: https://lucide.dev/license
+  mathjax:
+    name: MathJax
+    cdn: true
+    url: https://www.mathjax.org/
+    license: Apache-2.0
+    license_url: https://github.com/mathjax/MathJax/blob/master/LICENSE
+  utterances:
+    name: Utterances
+    provider: utterances
+    url: https://utteranc.es/
+    license: MIT

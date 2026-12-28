@@ -103,7 +103,6 @@ jackal:
       scope: umbrella
       url: /terms/
     - label: Licenses
-      scope: umbrella
       url: /licenses/
   copyright: LizardByte
   callouts:

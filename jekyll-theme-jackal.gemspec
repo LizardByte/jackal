@@ -6,6 +6,7 @@ Gem::Specification.new do |spec|
   spec.authors = ["LizardByte"]
   spec.summary = "A shared Jekyll theme for organizations and their project sites."
   spec.homepage = "https://github.com/LizardByte/jackal"
+  spec.licenses = %w[MIT AGPL-3.0-only CC-BY-4.0 OFL-1.1]
   spec.files = Dir.chdir(__dir__) do
     Dir.glob("{_data,_layouts,_includes,assets}/**/*").select { |path| File.file?(path) } +
       %w[README.md LICENSE docs/landing-notices.md docs/publishing.md]

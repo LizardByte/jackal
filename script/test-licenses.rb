@@ -1,0 +1,63 @@
+# frozen_string_literal: true
+
+require "jekyll"
+require "tmpdir"
+
+Dir.mktmpdir("jackal-licenses") do |dir|
+  output = File.join(dir, "_site")
+  config = Jekyll.configuration(
+    "source" => dir, "destination" => output, "quiet" => true,
+    "theme" => "jekyll-theme-jackal", "baseurl" => "/project"
+  )
+  File.write(File.join(dir, "licenses.html"), "---\nlayout: licenses\ntitle: Credits\n---\n")
+  File.write(File.join(dir, "assets.html"), <<~HTML)
+    ---
+    layout: page
+    mathjax: true
+    ---
+    {% include jackal/icon.html name="search" %}
+    {% include jackal/icon.html library="fontawesome" name="tag" %}
+  HTML
+  build = lambda do
+    Jekyll::Site.new(config).process
+    File.read(File.join(output, "licenses.html"))
+  end
+
+  html = build.call
+  abort "Missing default introduction" unless html.include?("This site uses the")
+  abort "Empty site section" if html.include?("Site dependencies")
+  abort "Unconfigured comment provider" if html.match?(/Giscus|Utterances/)
+  abort "Licenses loaded an optional library" if html.include?("cdnjs.cloudflare.com")
+  abort "Wrong Jekyll version" unless html.include?("<small>#{Jekyll::VERSION}</small>")
+  assets = File.read(File.join(output, "assets.html"))
+  rows = html.scan(%r{<li>.*?</li>}m)
+  libraries = { "lucide" => "Lucide", "font-awesome" => "Font Awesome Free CSS and fonts", "mathjax" => "MathJax" }
+  libraries.each do |id, name|
+    version = assets[%r{cdnjs\.cloudflare\.com/ajax/libs/#{id}/([^/]+)/}, 1]
+    abort "Missing #{name} asset" unless version
+    row = rows.find { |item| item.include?(">#{name}</a>") }
+    abort "Wrong #{name} attribution" unless row&.include?("<small>#{version}</small>")
+  end
+
+  Dir.mkdir(File.join(dir, "_data"))
+  File.write(File.join(dir, "licenses.html"), "<p>Our credits</p>", mode: "a")
+  File.write(File.join(dir, "_data/licenses.yml"), <<~YAML)
+    lucide:
+      name: Stale version
+      version: '0.0.1'
+    widget:
+      name: Widgets & more
+      url: /widget/
+      version: '1.0'
+      license: MIT
+      license_url: /widget/LICENSE
+  YAML
+  config["jackal"] = { "giscus" => { "repo" => "group/forum", "repo_id" => "abc", "category_id" => "def" } }
+  html = build.call
+  abort "Site shadowed a theme entry" if html.include?("Stale version") || html.scan(">Lucide</a>").size != 1
+  abort "Default introduction was not replaced" if html.include?("This site uses the")
+  ["<p>Our credits</p>", "Giscus", "Site dependencies", 'href="/project/widget/">Widgets &amp; more</a>',
+   "<small>1.0</small>", 'href="/project/widget/LICENSE">MIT</a>'].each do |fragment|
+    abort "Missing #{fragment}" unless html.include?(fragment)
+  end
+end
