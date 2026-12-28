@@ -4,9 +4,11 @@ require "jekyll"
 require "rubygems/package"
 require "tmpdir"
 
+CONTRAST_DARK = "contrast-dark"
+
 catalog = "_data/jackal/code_themes.yml"
 aliases = YAML.safe_load_file(catalog)
-palettes = %w[ayu slate paper midnight contrast-light contrast-dark]
+palettes = %w[ayu slate paper midnight contrast-light] + [CONTRAST_DARK]
 abort "Unexpected compatibility palette" unless (aliases.values - palettes).empty?
 
 package = Gem::Package.new(ARGV.fetch(0))
@@ -18,7 +20,7 @@ abort "Bundled a superseded stylesheet, font or notice" if package.contents.any?
 Dir.mktmpdir("jackal-code-themes") do |dir|
   pages = {
     "site" => [{}, "ayu", "midnight"],
-    "override" => [{ "dark" => "contrast-dark" }, "ayu", "contrast-dark"],
+    "override" => [{ "dark" => CONTRAST_DARK }, "ayu", CONTRAST_DARK],
     "unknown" => [{ "light" => "missing", "dark" => "slate" }, "default", "slate"],
   }
   aliases.each_with_index do |(name, palette), i|
