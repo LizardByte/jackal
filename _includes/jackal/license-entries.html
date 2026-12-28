@@ -1,18 +1,28 @@
-{% assign has_entries = false %}
-{% capture license_list %}
+{% assign licenses = site.data.jackal.licenses %}
+{% assign entries = '' | split: '' %}
+{% for entry in licenses.theme %}
+  {% assign entries = entries | push: entry[1] %}
+{% endfor %}
+{% for entry in licenses.optional %}
+  {% assign item = entry[1] %}
+  {% if item.provider %}
+    {% unless site.jackal[item.provider].repo %}{% continue %}{% endunless %}
+  {% endif %}
+  {% assign entries = entries | push: item %}
+{% endfor %}
+{% for entry in site.data.licenses %}
+  {% assign key = entry[0] %}
+  {% unless licenses.theme[key] or licenses.optional[key] %}
+    {% assign entries = entries | push: entry[1] %}
+  {% endunless %}
+{% endfor %}
+{% if entries.size > 0 %}
+  <h2>Dependencies</h2>
+  {% assign sorted_entries = entries | sort_natural: 'name' %}
   <ul class="jackal-licenses" translate="no">
-    {% for entry in include.entries %}
-      {% assign key = entry[0] %}
-      {% assign item = entry[1] %}
+    {% for item in sorted_entries %}
       {% assign version = item.version %}
-      {% if include.local %}
-        {% if site.data.jackal.licenses.theme[key] or site.data.jackal.licenses.optional[key] %}{% continue %}{% endif %}
-      {% elsif item.provider %}
-        {% unless site.jackal[item.provider].repo %}{% continue %}{% endunless %}
-      {% elsif key == 'jekyll' %}
-        {% assign version = jekyll.version %}
-      {% endif %}
-      {% assign has_entries = true %}
+      {% if item == licenses.theme.jekyll %}{% assign version = jekyll.version %}{% endif %}
       <li>
         <span>
           <a href="{% include jackal/url.html url=item.url %}">{{ item.name | escape }}</a>
@@ -26,8 +36,4 @@
       </li>
     {% endfor %}
   </ul>
-{% endcapture %}
-{% if has_entries %}
-  <h2>{{ include.title | escape }}</h2>
-  {{ license_list }}
 {% endif %}

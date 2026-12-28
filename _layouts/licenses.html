@@ -8,7 +8,4 @@ layout: page
 {% else %}
   {{ content }}
 {% endif %}
-{% assign licenses = site.data.jackal.licenses %}
-{% include jackal/license-entries.html title="Theme dependencies" entries=licenses.theme %}
-{% include jackal/license-entries.html title="Optional libraries" entries=licenses.optional %}
-{% include jackal/license-entries.html title="Site dependencies" entries=site.data.licenses local=true %}
+{% include jackal/license-entries.html %}

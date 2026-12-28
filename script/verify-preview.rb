@@ -87,6 +87,7 @@ require_fragment(about, "jackal-section--named-callout")
 require_fragment(about, "Try Jackal on your site")
 require_fragment(about, %(href="#{baseurl}/getting-started/">Read the setup guide))
 licenses = read_page(site_dir, "licenses/index.html")
+abort "Expected one dependencies list" unless licenses.scan('class="jackal-licenses"').one?
 require_fragment(licenses, %(href="#{baseurl}/assets/jackal/fonts/OFL-Manrope.txt"))
 require_fragment(licenses, ">Pygments Styles</a>")
 require_fragment(licenses, "Jekyll Paginate")

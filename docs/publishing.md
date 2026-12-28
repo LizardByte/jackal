@@ -102,9 +102,9 @@ permalink: /licenses/
 ---
 ```
 
-Page content replaces the default introduction. Jackal lists its build tools,
-bundled resources, and optional libraries.
-The optional section includes comment providers configured for the site.
+Page content replaces the default introduction. Jackal puts its dependencies
+and the site's entries in one alphabetical list. Comment providers appear
+when configured for the site.
 Jackal lists the pinned Lucide, Font Awesome, and MathJax versions from
 [its license data](../_data/jackal/licenses.yml). Renovate updates each version
 alongside its [cdnjs tag and integrity hash](../_includes/jackal/cdn.html).
@@ -127,8 +127,7 @@ jekyll-paginate:
 Each entry accepts an optional quoted `version` and `license_url`. Local URLs
 respect `baseurl`. The layout skips IDs already in [Jackal's catalog](../_data/jackal/licenses.yml)
 so an old site entry cannot replace a theme version. Remove those entries and
-their Renovate annotations when migrating. The site section appears only when
-there are additional credits.
+their Renovate annotations when migrating.
 
 ## Standalone pages and navigation
 

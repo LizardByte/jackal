@@ -13,6 +13,16 @@ def cdn_paths(html)
   end
 end
 
+def license_rows(html)
+  lists = html.scan(%r{<ul class="jackal-licenses" translate="no">(.*?)</ul>}m)
+  abort "Expected one dependencies list" unless lists.one?
+
+  rows = lists.first.first.scan(%r{<li>.*?</li>}m)
+  names = rows.map { |row| row[%r{<a [^>]*>([^<]+)</a>}, 1] }
+  abort "Dependencies are out of order" unless names.all? && names == names.sort_by(&:downcase)
+  rows
+end
+
 Dir.mktmpdir("jackal-licenses") do |dir|
   output = File.join(dir, "_site")
   config = Jekyll.configuration(
@@ -35,12 +45,11 @@ Dir.mktmpdir("jackal-licenses") do |dir|
 
   html = build.call
   abort "Missing default introduction" unless html.include?("This site uses the")
-  abort "Empty site section" if html.include?("Site dependencies")
   abort "Unconfigured comment provider" if html.match?(/Giscus|Utterances/)
   abort "Licenses loaded an optional library" unless cdn_paths(html).empty?
   abort "Wrong Jekyll version" unless html.include?("<small>#{Jekyll::VERSION}</small>")
   paths = cdn_paths(File.read(File.join(output, "assets.html")))
-  rows = html.scan(%r{<li>.*?</li>}m)
+  rows = license_rows(html)
   libraries = { "lucide" => "Lucide", "font-awesome" => "Font Awesome", "mathjax" => "MathJax" }
   libraries.each do |id, name|
     pattern = %r{\A/ajax/libs/#{id}/([^/]+)/}
@@ -58,7 +67,7 @@ Dir.mktmpdir("jackal-licenses") do |dir|
       name: Stale version
       version: '0.0.1'
     widget:
-      name: Widgets & more
+      name: Archive Widgets & more
       url: /widget/
       version: '1.0'
       license: MIT
@@ -68,8 +77,10 @@ Dir.mktmpdir("jackal-licenses") do |dir|
   html = build.call
   abort "Site shadowed a theme entry" if html.include?("Stale version") || html.scan(">Lucide</a>").size != 1
   abort "Default introduction was not replaced" if html.include?("This site uses the")
-  ["<p>Our credits</p>", "Giscus", "Site dependencies", 'href="/project/widget/">Widgets &amp; more</a>',
+  abort "Missing custom introduction" unless html.include?("<p>Our credits</p>")
+  list = license_rows(html).join
+  [">Bundler</a>", ">Giscus</a>", ">Lucide</a>", 'href="/project/widget/">Archive Widgets &amp; more</a>',
    "<small>1.0</small>", 'href="/project/widget/LICENSE">MIT</a>'].each do |fragment|
-    abort "Missing #{fragment}" unless html.include?(fragment)
+    abort "Missing #{fragment} in the dependencies list" unless list.include?(fragment)
   end
 end
