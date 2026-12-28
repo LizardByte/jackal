@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: AGPL-3.0-only */
+/* SPDX-License-Identifier: MIT */
 @layer foundation, chrome, sections;
 @import url("./landing/chrome.css") layer(chrome);
 @import url("./landing/sections.css") layer(sections);

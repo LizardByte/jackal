@@ -233,6 +233,8 @@ Callouts in `home` and `product` sections keep their usual width and side gutter
 - `landing` provides a shared header, footer, theme switcher, and reusable styles
   for product landing pages.
 - `page` and `post` provide a reading layout. Use `blog` for a post index.
+- `licenses` lists Jackal's dependencies and optional libraries alongside
+  [your site's own credits](docs/publishing.md#licenses-and-attributions).
 - `minimal` keeps the page content and a home link without the main navigation.
 - `catalog` provides a full-width layout for a data browser. Catalogs can use the
   theme's grid, table, and toolbar styles with their own data and JavaScript.
@@ -344,9 +346,16 @@ to its dark-mode `source` and supply the default image in the `img` element.
 - [libvirtualhid](https://app.lizardbyte.dev/libvirtualhid/) pairs a library overview with a Windows driver page.
 
 Each project supplies its own logos, icons, colors, and content. The landing CSS
-and layout ship in the theme package. Shared styles and example files adapted
-from the original sites retain their source attribution in [the landing notices](docs/landing-notices.md).
+and layout ship in the theme package.
 
 When migrating a site, keep its existing `url`, `baseurl`, permalinks, feeds, and redirects.
 Keep generated data, release assets, and downloads at their existing public paths.
 Build and compare the new output before changing a site's publishing workflow.
+
+## License
+
+Jackal's original code, documentation, and assets use the [MIT License](LICENSE).
+The [bundled notices](docs/landing-notices.md) cover the third-party syntax
+styles, font, and brand glyphs. The
+[example licenses page](https://app.lizardbyte.dev/jackal/licenses/) lists
+dependencies and their licenses.

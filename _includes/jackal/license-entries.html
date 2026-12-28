@@ -1,0 +1,39 @@
+{% assign licenses = site.data.jackal.licenses %}
+{% assign entries = '' | split: '' %}
+{% for entry in licenses.theme %}
+  {% assign entries = entries | push: entry[1] %}
+{% endfor %}
+{% for entry in licenses.optional %}
+  {% assign item = entry[1] %}
+  {% if item.provider %}
+    {% unless site.jackal[item.provider].repo %}{% continue %}{% endunless %}
+  {% endif %}
+  {% assign entries = entries | push: item %}
+{% endfor %}
+{% for entry in site.data.licenses %}
+  {% assign key = entry[0] %}
+  {% unless licenses.theme[key] or licenses.optional[key] %}
+    {% assign entries = entries | push: entry[1] %}
+  {% endunless %}
+{% endfor %}
+{% if entries.size > 0 %}
+  <h2>Dependencies</h2>
+  {% assign sorted_entries = entries | sort_natural: 'name' %}
+  <ul class="jackal-licenses" translate="no">
+    {% for item in sorted_entries %}
+      {% assign version = item.version %}
+      {% if item == licenses.theme.jekyll %}{% assign version = jekyll.version %}{% endif %}
+      <li>
+        <span>
+          <a href="{% include jackal/url.html url=item.url %}">{{ item.name | escape }}</a>
+          {% if version %}<small>{{ version | escape }}</small>{% endif %}
+        </span>
+        {% if item.license_url %}
+          <a href="{% include jackal/url.html url=item.license_url %}">{{ item.license | escape }}</a>
+        {% else %}
+          <span>{{ item.license | escape }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

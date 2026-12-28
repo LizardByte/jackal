@@ -9,7 +9,10 @@ styles = YAML.safe_load_file(catalog)
 abort "Unexpected Pygments catalog" unless styles.uniq.size == 79 &&
   styles.grep(%r{\Apygments/}).size == 48 && styles.grep(%r{\Apygments-styles/}).size == 31
 
-files = Gem::Package.new(ARGV.fetch(0)).contents
+package = Gem::Package.new(ARGV.fetch(0))
+files = package.contents
+abort "Missing MIT license" unless package.spec.licenses.include?("MIT") && files.include?("LICENSE")
+abort "Missing syntax stylesheet license notices" unless files.include?("_includes/jackal/code-themes/LICENSE")
 abort "Missing style catalog in gem" unless files.include?(catalog)
 directory = "_includes/jackal/code-themes"
 expected = styles.map { |name| "#{directory}/#{name}.css" }

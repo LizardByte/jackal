@@ -1,0 +1,5 @@
+---
+jekyll-paginate:
+  name: Jekyll Paginate
+  url: https://github.com/jekyll/jekyll-paginate
+  license: MIT

@@ -1,0 +1,11 @@
+---
+layout: page
+---
+{% assign introduction = content | strip %}
+{% if introduction == empty %}
+  <p>This site uses the <a href="https://github.com/LizardByte/jackal">Jackal</a> theme.
+    Optional libraries load only on pages that need them.</p>
+{% else %}
+  {{ content }}
+{% endif %}
+{% include jackal/license-entries.html %}

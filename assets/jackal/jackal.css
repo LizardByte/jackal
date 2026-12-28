@@ -232,6 +232,27 @@
   color: var(--jackal-code-literal);
 }
 :where(.jackal-prose) .highlight :is(.c, .c1, .ch, .cm, .cp, .cs) { color: var(--jackal-code-comment); }
+
+.jackal-licenses {
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--jackal-border);
+  border-radius: var(--jackal-radius);
+  background: var(--jackal-surface);
+}
+.jackal-licenses li {
+  display: grid;
+  grid-template-columns: 1fr fit-content(42%);
+  gap: 1rem;
+  padding: .85rem 1rem;
+  overflow-wrap: anywhere;
+}
+.jackal-licenses li + li { border-top: 1px solid var(--jackal-border); }
+.jackal-licenses li > :last-child { text-align: end; }
+.jackal-licenses li > :first-child { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .5rem; }
+.jackal-licenses li > :first-child a { font-weight: 700; }
+.jackal-licenses small { color: var(--jackal-muted); }
+
 .jackal-catalog-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin-block: 1.5rem; }
 .jackal-catalog-toolbar[hidden] { display: none; }
 .jackal-catalog-toolbar > :is(div, label) { display: grid; gap: 0.25rem; flex: 1 1 18rem; }

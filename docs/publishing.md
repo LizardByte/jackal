@@ -12,6 +12,7 @@ permalink, plus a title for HTML pages. See the working files in the [example si
 | `search-index.json` | `search-index` | `/search-index.json` | `jackal.search_index` for custom URLs |
 | `search.html`       | `search`       | `/search/`           | `jackal.search: /search/`             |
 | `tags.html`         | `tags`         | `/tags/`             | `jackal.tags: /tags/`                 |
+| `licenses.md`       | `licenses`     | `/licenses/`         | Optional `_data/licenses.yml`         |
 | `404.html`          | `404`          | `/404.html`          | Excluded from search and sitemap      |
 
 The `404` layout accepts an optional `image` URL or site-relative path and
@@ -87,6 +88,46 @@ For pagination, enable `jekyll-paginate` under `plugins` and put the blog layout
 in `blog/index.html`. The example uses `paginate: 10` and
 `paginate_path: /blog/page:num/` in `_config.yml`. Adjust `paginate` to change
 the number of posts on each page. Without the plugin all posts remain accessible.
+
+## Licenses and attributions
+
+Create [a licenses page](../example/licenses.md) and link to its permalink
+from `jackal.footer`. The page works with just this front matter.
+
+```yaml
+---
+layout: licenses
+title: Licenses & Attributions
+permalink: /licenses/
+---
+```
+
+Page content replaces the default introduction. Jackal puts its dependencies
+and the site's entries in one alphabetical list. Comment providers appear
+when configured for the site.
+Jackal lists the pinned Lucide, Font Awesome, and MathJax versions from
+[its license data](../_data/jackal/licenses.yml). Renovate updates each version
+alongside its [cdnjs tag and integrity hash](../_includes/jackal/cdn.html).
+The Font Awesome entry covers the bundled brand icons and optional CDN files.
+Its version is the CDN release. Jackal uses the running Jekyll version for
+the Jekyll entry.
+
+Add site dependencies to [`_data/licenses.yml`](../example/_data/licenses.yml)
+as a mapping keyed by dependency ID. For example, a site that enables pagination
+can credit the plugin it uses.
+
+```yaml
+---
+jekyll-paginate:
+  name: Jekyll Paginate
+  url: https://github.com/jekyll/jekyll-paginate
+  license: MIT
+```
+
+Each entry accepts an optional quoted `version` and `license_url`. Local URLs
+respect `baseurl`. The layout skips IDs already in [Jackal's catalog](../_data/jackal/licenses.yml)
+so an old site entry cannot replace a theme version. Remove those entries and
+their Renovate annotations when migrating.
 
 ## Standalone pages and navigation
 
@@ -207,8 +248,9 @@ blocks. Selecting the same style twice emits it once. Styles without a base
 text color use dark text on their light backgrounds. Site and page stylesheets
 load afterward, so a rule like `.highlight .mf` can override numeric literals.
 
-Jackal adapts the [Pygments styles from Beautiful Jekyll Next](https://github.com/LizardByte/beautiful-jekyll-next/tree/8de303e7982859cef0fba8f3f32a81ef009aedd7/_includes/pygment_highlights)
-and includes their [license](../_includes/jackal/code-themes/LICENSE).
+The bundled [Pygments](https://pygments.org/docs/styles/) and
+[Pygments Styles](https://pygments-styles.org/) collections have separate terms.
+Jackal includes their [license notices](../_includes/jackal/code-themes/LICENSE).
 Some foreground colors differ from the originals to improve contrast.
 For example, Vim uses a lighter blue for comments, headings, and prompts on
 black. Everforest Light line numbers inherit the code block's text color.

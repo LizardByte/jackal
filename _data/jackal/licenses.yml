@@ -1,0 +1,58 @@
+---
+theme:
+  bundler:
+    name: Bundler
+    url: https://bundler.io/
+    license: MIT
+  font-awesome:
+    name: Font Awesome
+    # renovate: datasource=cdnjs depName=font-awesome packageName=font-awesome/css/all.min.css versioning=semver
+    version: '7.3.1'
+    url: https://fontawesome.com/
+    license: CC BY 4.0, MIT and OFL-1.1
+    license_url: https://fontawesome.com/license/free
+  jekyll:
+    name: Jekyll
+    url: https://jekyllrb.com/
+    license: MIT
+  manrope:
+    name: Manrope
+    url: https://github.com/googlefonts/manrope
+    license: OFL-1.1
+    license_url: /assets/jackal/fonts/OFL-Manrope.txt
+  pygments:
+    name: Pygments
+    url: https://pygments.org/docs/styles/
+    license: BSD-2-Clause
+    license_url: https://github.com/pygments/pygments/blob/master/LICENSE
+  pygments-styles:
+    name: Pygments Styles
+    url: https://pygments-styles.org/
+    license: BSD-3-Clause
+    license_url: https://github.com/lepture/pygments-styles/blob/main/LICENSE
+optional:
+  giscus:
+    name: Giscus
+    provider: giscus
+    url: https://giscus.app/
+    license: MIT
+    license_url: https://github.com/giscus/giscus/blob/main/LICENSE
+  lucide:
+    name: Lucide
+    # renovate: datasource=cdnjs depName=lucide packageName=lucide/lucide.min.js versioning=semver
+    version: '1.96.0'
+    url: https://lucide.dev/
+    license: ISC and MIT
+    license_url: https://lucide.dev/license
+  mathjax:
+    name: MathJax
+    # renovate: datasource=cdnjs depName=mathjax packageName=mathjax/tex-mml-chtml.min.js versioning=semver
+    version: '4.1.3'
+    url: https://www.mathjax.org/
+    license: Apache-2.0
+    license_url: https://github.com/mathjax/MathJax/blob/master/LICENSE
+  utterances:
+    name: Utterances
+    provider: utterances
+    url: https://utteranc.es/
+    license: MIT

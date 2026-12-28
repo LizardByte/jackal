@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: AGPL-3.0-only */
+/* SPDX-License-Identifier: MIT */
 .site-header { border-bottom: 1px solid var(--jackal-border); }
 .header-inner {
   width: min(100% - 2 * clamp(1rem, 4vw, 3rem), 80rem);
