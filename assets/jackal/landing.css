@@ -1,18 +1,10 @@
-/* SPDX-License-Identifier: AGPL-3.0-only */
+/* SPDX-License-Identifier: MIT */
 @layer foundation, chrome, sections;
 @import url("./landing/chrome.css") layer(chrome);
 @import url("./landing/sections.css") layer(sections);
 
 @layer foundation {
   .jackal-icon, [data-lucide] { width: 1em; height: 1em; vertical-align: -.1em; }
-
-  @font-face {
-  font-family: Manrope;
-  src: url("./fonts/manrope.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 200 800;
-  font-display: swap;
-}
 
   :root {
     color-scheme: light dark;
@@ -42,7 +34,7 @@
     --jackal-dot-ring: var(--jackal-accent-soft);
     --jackal-landing-width: 78rem;
     --jackal-landing-gutter: 2rem;
-    font-family: Manrope, system-ui, sans-serif;
+    font-family: system-ui, sans-serif;
     color: var(--jackal-ink);
     background: var(--jackal-paper);
   }
@@ -156,7 +148,7 @@
   }
 
   :root[data-jackal-type="editorial"] {
-  font-family: Manrope, sans-serif;
+  font-family: system-ui, sans-serif;
   font-synthesis: none;
 }
 

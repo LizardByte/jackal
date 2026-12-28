@@ -194,7 +194,7 @@ Dir.mktmpdir("jackal-posts") do |dir|
   blog = File.read(File.join(dest, "blog.html"))
   anonymous = post.call("anonymous")
   if anonymous.match?(/data-jackal-cover|legacy-|Legacy |jackal-full-width|min read|Updated <time/)
-    abort "Unexpected Beautiful Jekyll Next front matter"
+    abort "Unexpected legacy front matter"
   end
   abort "Legacy front matter produced a thumbnail" if blog.include?("legacy-")
   news = post.call("news")

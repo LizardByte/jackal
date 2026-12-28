@@ -87,8 +87,8 @@ require_fragment(about, "jackal-section--named-callout")
 require_fragment(about, "Try Jackal on your site")
 require_fragment(about, %(href="#{baseurl}/getting-started/">Read the setup guide))
 licenses = read_page(site_dir, "licenses/index.html")
-require_fragment(licenses, %(href="#{baseurl}/assets/jackal/fonts/OFL-Manrope.txt"))
-require_fragment(licenses, %(href="#{baseurl}/assets/jackal/landing/AGPL-3.0.txt"))
+require_fragment(licenses, "Theme dependencies")
+require_fragment(licenses, "Optional libraries")
 require_fragment(licenses, "Jekyll Paginate")
 guide = read_page(site_dir, "getting-started/index.html")
 abort "Callout leaked onto an unrelated page" if guide.include?("Try Jackal on your site")
@@ -210,7 +210,7 @@ not_found = read_page(site_dir, "404.html")
 require_fragment(not_found, 'name="robots" content="noindex"')
 require_fragment(not_found, '<h1>Page not found</h1>')
 require_fragment(not_found, 'class="jackal-error-copy"')
-require_fragment(not_found, %(class="jackal-error-image" src="#{baseurl}/assets/example/404.gif"))
+require_fragment(not_found, %(class="jackal-error-image" src="#{baseurl}/assets/example/404.svg"))
 require_fragment(not_found, %(href="#{baseurl}/">Return home</a>))
 require_fragment(not_found, %(href="#{baseurl}/search/"))
 search = read_page(site_dir, "search/index.html")
@@ -296,9 +296,8 @@ orgs = JSON.parse(File.read(File.join(site_dir, "catalog/index.json"))).map { |e
 abort "Catalog JSON contains unexpected organizations" unless orgs.sort == %w[KokoStreamTV SunshineStream Themerr]
 
 %w[assets/jackal/jackal.css assets/jackal/components.css assets/jackal/landing/theme.js assets/jackal/landing.css
-   assets/jackal/landing/chrome.css assets/jackal/landing/sections.css assets/jackal/fonts/manrope.woff2
-   assets/jackal/landing/AGPL-3.0.txt assets/jackal/fonts/OFL-Manrope.txt
-   assets/example/404.gif assets/example/sunshine.svg assets/example/koko.svg assets/example/themerr-icon.png
+   assets/jackal/landing/chrome.css assets/jackal/landing/sections.css
+   assets/example/404.svg assets/example/sunshine.svg assets/example/koko.svg assets/example/themerr-icon.png
    assets/example/jackal.svg assets/example/catalog.js assets/example/maple-makers.css
    assets/example/trail-ledger.css assets/example/jackal-theme.jpg assets/jackal/search.js
    assets/example/maple.svg assets/example/trail.svg assets/example/lizardbyte.svg

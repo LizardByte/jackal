@@ -102,8 +102,8 @@ permalink: /licenses/
 ---
 ```
 
-Page content replaces the default introduction. Jackal lists its bundled
-resources and build tools, then the libraries it can load on individual pages.
+Page content replaces the default introduction. Jackal lists its build tools,
+then the external libraries it can load on individual pages.
 The optional section includes comment providers configured for the site.
 Jackal reads the Lucide, Font Awesome and MathJax versions from the same
 [cdnjs tags](../_includes/jackal/cdn.html) that load those libraries.
@@ -216,40 +216,30 @@ The built-in choices are `default`, `ayu`, `slate`, `paper`, `midnight`,
 `contrast-light`, and `contrast-dark`. Unknown names fall back to `default`,
 which follows the site palette.
 
-The gem also includes [79 Pygments styles](../_data/jackal/code_themes.yml).
-Use the full name, including the `pygments/` or `pygments-styles/` prefix.
+Existing `pygments/` and `pygments-styles/` settings are
+[aliases](../_data/jackal/code_themes.yml) for the closest built-in palettes.
 
 ```yaml
 jackal:
   code:
-    light: pygments-styles/ayu-light
-    dark: pygments-styles/ayu-dark
+    light: ayu
+    dark: midnight
 ```
 
-| Ayu Light | Ayu Dark |
-| --- | --- |
-| ![C++ code in Ayu Light](syntax/ayu-light.png) | ![C++ code in Ayu Dark](syntax/ayu-dark.png) |
-
 Override either mode in a page or post's front matter. With the site settings
-above, this page keeps Ayu Light and uses black and white in dark mode.
+above, this page keeps `ayu` in light mode and uses `contrast-light` in dark mode.
 
 ```yaml
 ---
 code:
-  dark: pygments/bw
+  dark: contrast-light
 ---
 ```
 
-Jekyll inlines only the selected Pygments styles on pages with highlighted
-blocks. Selecting the same style twice emits it once. Styles without a base
-text color use dark text on their light backgrounds. Site and page stylesheets
-load afterward, so a rule like `.highlight .mf` can override numeric literals.
-
-Jackal adapts the [Pygments styles from Beautiful Jekyll Next](https://github.com/LizardByte/beautiful-jekyll-next/tree/8de303e7982859cef0fba8f3f32a81ef009aedd7/_includes/pygment_highlights)
-and includes their [license](../_includes/jackal/code-themes/LICENSE).
-Some foreground colors differ from the originals to improve contrast.
-For example, Vim uses a lighter blue for comments, headings, and prompts on
-black. Everforest Light line numbers inherit the code block's text color.
+Site and page stylesheets load afterward. Override the
+`--jackal-code-background`, `--jackal-code-text`, `--jackal-code-keyword`,
+`--jackal-code-literal`, and `--jackal-code-comment` variables to supply a custom
+palette.
 
 ## Covers and screenshot galleries
 
@@ -462,7 +452,7 @@ jackal:
 ```
 
 In `assets/js/crowdin-init.js`, call `globalThis.initCrowdIn('LizardByte', 'jekyll');`.
-Sites migrating from Beautiful Jekyll Next can keep those two scripts and
+Sites migrating from an older setup can keep those two scripts and
 remove `crowdin-bootstrap-css.css`. Jackal makes no requests to Crowdin on
 its own.
 
@@ -488,7 +478,7 @@ Only production builds include the loader. Set `jackal.analytics: false`
 to disable every provider or `analytics: false` on a single page. For a
 migration, move the selected provider settings under `jackal` explicitly.
 
-## Moving a Beautiful Jekyll Next site
+## Migrating an existing Jekyll site
 
 ### 1. Preserve the public addresses
 
@@ -517,7 +507,7 @@ as in the [example project](#example-project-configuration).
 
 #### Navigation and branding
 
-| Beautiful Jekyll Next setting | Jackal destination |
+| Previous setting | Jackal destination |
 | --- | --- |
 | `navbar-links` | `jackal.nav` entries with `label` and `url`. Use `items` for a dropdown. A configured `jackal.product.nav` takes priority. |
 | `navbar-extra` | `jackal.navbar_extra`, a list of include filenames |
@@ -526,7 +516,7 @@ as in the [example project](#example-project-configuration).
 | `theme-switcher`, `theme-switcher-style` | `jackal.theme_switcher.enabled`, `jackal.theme_switcher.style` (`button` or `dropdown`) |
 | `page-col`, `text-col`, `link-col` | `background`, `text`, `accent` under `jackal.colors.light`. Move the `dark-` variants under `jackal.colors.dark`. |
 | `page-img`, `navbar-img`, `footer-img` | `page`, `navbar`, `footer` under `jackal.backgrounds` |
-| `pygments-theme-light`, `pygments-theme-dark` | `jackal.code.light`, `jackal.code.dark`. Keep the `pygments/` or `pygments-styles/` prefix. |
+| `pygments-theme-light`, `pygments-theme-dark` | `jackal.code.light`, `jackal.code.dark`. Choose a [built-in palette](#syntax-highlighting). |
 | `post_search` | Publish the [search page and index](#publishing-routes), set `jackal.search` and add a navigation link. Use `jackal.search_mode: overlay` for live search. |
 | `site-css`, `site-js` | `jackal.styles`, `jackal.scripts` |
 
@@ -536,13 +526,9 @@ under `jackal` to disable either behavior. There is no per-page equivalent
 of `nav-short`. Check any
 custom header or footer CSS against the [branding options](../README.md#branding-overrides).
 
-Jackal bundles the 79 [Pygments styles](#syntax-highlighting) from the two
-collections above. If you used `beautiful-jekyll-og`, omit that mode's setting
-to follow the site palette or explicitly choose another style.
-
 #### Metadata, blog and sharing
 
-| Beautiful Jekyll Next setting | Jackal destination |
+| Previous setting | Jackal destination |
 | --- | --- |
 | `language`, `title-on-all-pages` | Top-level `lang` and `jackal.append_site_title` |
 | `author` | For footer credit use `jackal.copyright`. Set `author` or `authors` on posts or in post defaults for bylines. |
@@ -599,8 +585,8 @@ jackal:
     logo: /assets/mark.svg
     palette: forest
   code:
-    light: pygments-styles/ayu-light
-    dark: pygments-styles/ayu-dark
+    light: ayu
+    dark: midnight
   search: /search/
   search_mode: overlay
   umbrella:
@@ -645,7 +631,7 @@ skip the theme's `sitemap.xml` stub.
 Convert these settings in front matter, site defaults, and any generators
 that write pages. Jackal ignores the old keys.
 
-| Beautiful Jekyll Next | Jackal |
+| Previous setting | Jackal |
 | --- | --- |
 | `cover-img` | `cover` with paths or [image records](#covers-and-screenshot-galleries) |
 | `thumbnail-img`, `share-img` | `thumbnail`, `share_image` |

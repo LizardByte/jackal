@@ -41,7 +41,7 @@ for the reusable workflow, GitHub Pages publishing, and generated catalogs.
 See [Publishing and migration](docs/publishing.md) for feeds, search, pagination,
 post metadata, opt-in integrations, and hooks for existing project pages.
 If you're switching themes, follow the
-[Beautiful Jekyll Next migration checklist](docs/publishing.md#moving-a-beautiful-jekyll-next-site)
+[migration checklist](docs/publishing.md#migrating-an-existing-jekyll-site)
 to map settings and test the site before switching publishing workflows.
 
 ## Use Jackal
@@ -228,8 +228,7 @@ Callouts in `home` and `product` sections keep their usual width and side gutter
   is centered by default. Set
   `show_posts: false` to hide the post list, or use `posts_title` and
   `posts_limit` to customize it.
-- `product` displays a branded hero, page content, and reusable sections. It uses
-  [Manrope](assets/jackal/fonts/OFL-Manrope.txt) for product pages.
+- `product` displays a branded hero, page content, and reusable sections.
 - `landing` provides a shared header, footer, theme switcher, and reusable styles
   for product landing pages.
 - `page` and `post` provide a reading layout. Use `blog` for a post index.
@@ -346,8 +345,7 @@ to its dark-mode `source` and supply the default image in the `img` element.
 - [libvirtualhid](https://app.lizardbyte.dev/libvirtualhid/) pairs a library overview with a Windows driver page.
 
 Each project supplies its own logos, icons, colors, and content. The landing CSS
-and layout ship in the theme package. Shared styles and example files adapted
-from the original sites retain their source attribution in [the landing notices](docs/landing-notices.md).
+and layout ship in the theme package.
 
 When migrating a site, keep its existing `url`, `baseurl`, permalinks, feeds, and redirects.
 Keep generated data, release assets, and downloads at their existing public paths.
@@ -355,10 +353,7 @@ Build and compare the new output before changing a site's publishing workflow.
 
 ## License
 
-Jackal's original code and documentation are available under the
-[MIT License](LICENSE), except where a file or its attribution specifies another
-license. The [landing notices](docs/landing-notices.md) identify the adapted
-styles and icons. The bundled [Manrope font](assets/jackal/fonts/OFL-Manrope.txt)
-and [code themes](_includes/jackal/code-themes/LICENSE) include their own notices.
-The [example licenses page](https://app.lizardbyte.dev/jackal/licenses/) lists
-the theme's dependencies and attributions.
+Jackal is available under the [MIT License](LICENSE). The example gallery uses
+the branding of the projects it showcases. The
+[example licenses page](https://app.lizardbyte.dev/jackal/licenses/) lists the
+build tools and optional external libraries, which have their own licenses.

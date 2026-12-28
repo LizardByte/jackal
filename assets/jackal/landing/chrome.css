@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: AGPL-3.0-only */
+/* SPDX-License-Identifier: MIT */
 .site-header { border-bottom: 1px solid var(--jackal-border); }
 .header-inner {
   width: min(100% - 2 * clamp(1rem, 4vw, 3rem), 80rem);
@@ -143,7 +143,7 @@
   content: "↗\FE0E" / "";
   display: inline-block;
   flex: none;
-  font: 650 .85rem/1.5 Manrope, system-ui, sans-serif;
+  font: 650 .85rem/1.5 system-ui, sans-serif;
   font-synthesis: none;
   margin-inline-start: .35em;
   color-scheme: var(--jackal-arrow-scheme, inherit);
