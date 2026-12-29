@@ -2,6 +2,8 @@
 theme:
   bundler:
     name: Bundler
+    # Matches the BUNDLED WITH entry in Gemfile.lock.
+    version: '4.1.4'
     url: https://bundler.io/
     license: MIT
   font-awesome:
@@ -17,6 +19,8 @@ theme:
     license: MIT
   manrope:
     name: Manrope
+    # Version embedded in the bundled font.
+    version: '4.505'
     url: https://github.com/googlefonts/manrope
     license: OFL-1.1
     license_url: /assets/jackal/fonts/OFL-Manrope.txt
