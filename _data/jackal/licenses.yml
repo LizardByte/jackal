@@ -2,7 +2,7 @@
 theme:
   bundler:
     name: Bundler
-    # Matches the BUNDLED WITH entry in Gemfile.lock.
+    # renovate: datasource=rubygems depName=bundler versioning=ruby
     version: '4.1.4'
     url: https://bundler.io/
     license: MIT

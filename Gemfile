@@ -3,6 +3,9 @@ source "https://rubygems.org"
 # The gemspec pins Jekyll for both site builds and consumers of the theme.
 gemspec
 
+# Track the build tool with Renovate alongside its license entry.
+gem "bundler", "4.1.4"
+
 # Pin upstream until a release supports Ruby 4.1 without the removed untyped data API.
 # https://github.com/eventmachine/eventmachine/issues/1032
 # TODO: Remove this pin once we upgrade to a Jekyll release that no longer depends on EventMachine.
