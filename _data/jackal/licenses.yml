@@ -44,7 +44,7 @@ optional:
   lucide:
     name: Lucide
     # renovate: datasource=cdnjs depName=lucide packageName=lucide/lucide.min.js versioning=semver
-    version: '1.96.0'
+    version: '1.98.0'
     url: https://lucide.dev/
     license: ISC and MIT
     license_url: https://lucide.dev/license
